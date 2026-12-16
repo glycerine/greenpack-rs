@@ -98,6 +98,16 @@ impl ::greenpack::Msg for Times {
     }
 }
 
+impl ::greenpack::random::Random for Times {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Times {
+            at: ::greenpack::random::Random::random(rng, s),
+            dur: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `Pair`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct Pair {
@@ -168,6 +178,16 @@ impl ::greenpack::Msg for Pair {
             }
         }
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for Pair {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Pair {
+            a: ::greenpack::random::Random::random(rng, s),
+            s: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -515,6 +535,45 @@ impl ::greenpack::Msg for Every {
     }
 }
 
+impl ::greenpack::random::Random for Every {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Every {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            u8: ::greenpack::random::Random::random(rng, s),
+            u16: ::greenpack::random::Random::random(rng, s),
+            u32: ::greenpack::random::Random::random(rng, s),
+            u64: ::greenpack::random::Random::random(rng, s),
+            by: ::greenpack::random::Random::random(rng, s),
+            b: ::greenpack::random::Random::random(rng, s),
+            s: ::greenpack::random::Random::random(rng, s),
+            bin: ::greenpack::random::Random::random(rng, s),
+            fix: ::greenpack::random::Random::random(rng, s),
+            big: ::greenpack::random::Random::random(rng, s),
+            empty: ::greenpack::random::Random::random(rng, s),
+            at: ::greenpack::random::Random::random(rng, s),
+            dur: ::greenpack::random::Random::random(rng, s),
+            p: ::greenpack::random::Random::random(rng, s),
+            ps: ::greenpack::random::random_vec(rng, s, <Pair as ::greenpack::random::Random>::random),
+            bins: ::greenpack::random::random_vec(rng, s, <::greenpack::Vec<u8> as ::greenpack::random::Random>::random),
+            hashes: ::greenpack::random::random_vec(rng, s, <[u8; 32] as ::greenpack::random::Random>::random),
+            strs: ::greenpack::random::random_vec(rng, s, <::greenpack::String as ::greenpack::random::Random>::random),
+            bools: ::greenpack::random::random_vec(rng, s, <bool as ::greenpack::random::Random>::random),
+            u64s: ::greenpack::random::random_vec(rng, s, <u64 as ::greenpack::random::Random>::random),
+            ats: ::greenpack::random::random_vec(rng, s, <::greenpack::GoTime as ::greenpack::random::Random>::random),
+            durs: ::greenpack::random::random_vec(rng, s, <::greenpack::GoDuration as ::greenpack::random::Random>::random),
+            nested: ::greenpack::random::random_vec(rng, s, |rng, s| ::greenpack::random::random_vec(rng, s, <u16 as ::greenpack::random::Random>::random)),
+            renamed: ::greenpack::random::Random::random(rng, s),
+            l: ::greenpack::random::Random::random(rng, s),
+            bl: ::greenpack::random::Random::random(rng, s),
+            h: ::greenpack::random::Random::random(rng, s),
+            z: ::greenpack::random::random_vec(rng, s, <u16 as ::greenpack::random::Random>::random),
+            kinds: ::greenpack::random::random_vec(rng, s, <Kind as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `NoZids`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct NoZids {
@@ -596,6 +655,17 @@ impl ::greenpack::Msg for NoZids {
     }
 }
 
+impl ::greenpack::random::Random for NoZids {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        NoZids {
+            a: ::greenpack::random::Random::random(rng, s),
+            s: ::greenpack::random::Random::random(rng, s),
+            p: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `Outer`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct Outer {
@@ -674,6 +744,17 @@ impl ::greenpack::Msg for Outer {
             }
         }
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for Outer {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Outer {
+            e: ::greenpack::random::Random::random(rng, s),
+            es: ::greenpack::random::random_vec(rng, s, <Every as ::greenpack::random::Random>::random),
+            t: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -1539,5 +1620,114 @@ impl ::greenpack::Msg for Wide {
             }
         }
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for Wide {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Wide {
+            f0: ::greenpack::random::Random::random(rng, s),
+            f1: ::greenpack::random::Random::random(rng, s),
+            f2: ::greenpack::random::Random::random(rng, s),
+            f3: ::greenpack::random::Random::random(rng, s),
+            f4: ::greenpack::random::Random::random(rng, s),
+            f5: ::greenpack::random::Random::random(rng, s),
+            f6: ::greenpack::random::Random::random(rng, s),
+            f7: ::greenpack::random::Random::random(rng, s),
+            f8: ::greenpack::random::Random::random(rng, s),
+            f9: ::greenpack::random::Random::random(rng, s),
+            f10: ::greenpack::random::Random::random(rng, s),
+            f11: ::greenpack::random::Random::random(rng, s),
+            f12: ::greenpack::random::Random::random(rng, s),
+            f13: ::greenpack::random::Random::random(rng, s),
+            f14: ::greenpack::random::Random::random(rng, s),
+            f15: ::greenpack::random::Random::random(rng, s),
+            f16: ::greenpack::random::Random::random(rng, s),
+            f17: ::greenpack::random::Random::random(rng, s),
+            f18: ::greenpack::random::Random::random(rng, s),
+            f19: ::greenpack::random::Random::random(rng, s),
+            f20: ::greenpack::random::Random::random(rng, s),
+            f21: ::greenpack::random::Random::random(rng, s),
+            f22: ::greenpack::random::Random::random(rng, s),
+            f23: ::greenpack::random::Random::random(rng, s),
+            f24: ::greenpack::random::Random::random(rng, s),
+            f25: ::greenpack::random::Random::random(rng, s),
+            f26: ::greenpack::random::Random::random(rng, s),
+            f27: ::greenpack::random::Random::random(rng, s),
+            f28: ::greenpack::random::Random::random(rng, s),
+            f29: ::greenpack::random::Random::random(rng, s),
+            f30: ::greenpack::random::Random::random(rng, s),
+            f31: ::greenpack::random::Random::random(rng, s),
+            f32: ::greenpack::random::Random::random(rng, s),
+            f33: ::greenpack::random::Random::random(rng, s),
+            f34: ::greenpack::random::Random::random(rng, s),
+            f35: ::greenpack::random::Random::random(rng, s),
+            f36: ::greenpack::random::Random::random(rng, s),
+            f37: ::greenpack::random::Random::random(rng, s),
+            f38: ::greenpack::random::Random::random(rng, s),
+            f39: ::greenpack::random::Random::random(rng, s),
+            f40: ::greenpack::random::Random::random(rng, s),
+            f41: ::greenpack::random::Random::random(rng, s),
+            f42: ::greenpack::random::Random::random(rng, s),
+            f43: ::greenpack::random::Random::random(rng, s),
+            f44: ::greenpack::random::Random::random(rng, s),
+            f45: ::greenpack::random::Random::random(rng, s),
+            f46: ::greenpack::random::Random::random(rng, s),
+            f47: ::greenpack::random::Random::random(rng, s),
+            f48: ::greenpack::random::Random::random(rng, s),
+            f49: ::greenpack::random::Random::random(rng, s),
+            f50: ::greenpack::random::Random::random(rng, s),
+            f51: ::greenpack::random::Random::random(rng, s),
+            f52: ::greenpack::random::Random::random(rng, s),
+            f53: ::greenpack::random::Random::random(rng, s),
+            f54: ::greenpack::random::Random::random(rng, s),
+            f55: ::greenpack::random::Random::random(rng, s),
+            f56: ::greenpack::random::Random::random(rng, s),
+            f57: ::greenpack::random::Random::random(rng, s),
+            f58: ::greenpack::random::Random::random(rng, s),
+            f59: ::greenpack::random::Random::random(rng, s),
+            f60: ::greenpack::random::Random::random(rng, s),
+            f61: ::greenpack::random::Random::random(rng, s),
+            f62: ::greenpack::random::Random::random(rng, s),
+            f63: ::greenpack::random::Random::random(rng, s),
+            f64: ::greenpack::random::Random::random(rng, s),
+            f65: ::greenpack::random::Random::random(rng, s),
+            f66: ::greenpack::random::Random::random(rng, s),
+            f67: ::greenpack::random::Random::random(rng, s),
+            f68: ::greenpack::random::Random::random(rng, s),
+            f69: ::greenpack::random::Random::random(rng, s),
+            f70: ::greenpack::random::Random::random(rng, s),
+            f71: ::greenpack::random::Random::random(rng, s),
+            f72: ::greenpack::random::Random::random(rng, s),
+            f73: ::greenpack::random::Random::random(rng, s),
+            f74: ::greenpack::random::Random::random(rng, s),
+            f75: ::greenpack::random::Random::random(rng, s),
+            f76: ::greenpack::random::Random::random(rng, s),
+            f77: ::greenpack::random::Random::random(rng, s),
+            f78: ::greenpack::random::Random::random(rng, s),
+            f79: ::greenpack::random::Random::random(rng, s),
+            f80: ::greenpack::random::Random::random(rng, s),
+            f81: ::greenpack::random::Random::random(rng, s),
+            f82: ::greenpack::random::Random::random(rng, s),
+            f83: ::greenpack::random::Random::random(rng, s),
+            f84: ::greenpack::random::Random::random(rng, s),
+            f85: ::greenpack::random::Random::random(rng, s),
+            f86: ::greenpack::random::Random::random(rng, s),
+            f87: ::greenpack::random::Random::random(rng, s),
+            f88: ::greenpack::random::Random::random(rng, s),
+            f89: ::greenpack::random::Random::random(rng, s),
+            f90: ::greenpack::random::Random::random(rng, s),
+            f91: ::greenpack::random::Random::random(rng, s),
+            f92: ::greenpack::random::Random::random(rng, s),
+            f93: ::greenpack::random::Random::random(rng, s),
+            f94: ::greenpack::random::Random::random(rng, s),
+            f95: ::greenpack::random::Random::random(rng, s),
+            f96: ::greenpack::random::Random::random(rng, s),
+            f97: ::greenpack::random::Random::random(rng, s),
+            f98: ::greenpack::random::Random::random(rng, s),
+            f99: ::greenpack::random::Random::random(rng, s),
+            f100: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }

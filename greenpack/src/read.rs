@@ -33,6 +33,10 @@ pub struct Reader<'a> {
     depth: u32,
     /// Bytes of element storage slices may still allocate.
     budget: usize,
+    /// Lenient mode: where the first invalid UTF-8 string was. Decoding
+    /// goes on, as in Go, so that any other error is found first; the
+    /// string is reported only if nothing else fails.
+    bad_utf8: Option<usize>,
 }
 
 impl<'a> Reader<'a> {
@@ -46,6 +50,7 @@ impl<'a> Reader<'a> {
             nil_depth: 0,
             depth: 0,
             budget: buf.len().saturating_mul(64).saturating_add(1 << 20),
+            bad_utf8: None,
         }
     }
 
@@ -276,8 +281,10 @@ impl<'a> Reader<'a> {
         self.take(n, start)
     }
 
-    /// A string; nil is "" in lenient mode. Invalid UTF-8 is rejected in
-    /// both modes (Go's lenient reader accepts it; see PLAN.md §4.5).
+    /// A string; nil is "" in lenient mode. Invalid UTF-8 is an error in
+    /// both modes (Go's lenient reader accepts it; see PLAN.md §4.5). In
+    /// lenient mode it is reported by [`Reader::finish`], after the rest of
+    /// the input decodes, so that every other verdict matches Go's.
     pub fn read_string(&mut self) -> Result<String, Error> {
         if self.nil()? {
             return Ok(String::new());
@@ -286,7 +293,19 @@ impl<'a> Reader<'a> {
         let b = self.str_bytes()?;
         match core::str::from_utf8(b) {
             Ok(s) => Ok(String::from(s)),
-            Err(_) => Err(self.err_at(ErrorKind::Utf8, start)),
+            Err(_) if self.strict => Err(self.err_at(ErrorKind::Utf8, start)),
+            Err(_) => {
+                self.bad_utf8.get_or_insert(start);
+                Ok(String::new())
+            }
+        }
+    }
+
+    /// Ends a decode: reports a deferred invalid-UTF-8 error.
+    pub fn finish(&self) -> Result<(), Error> {
+        match self.bad_utf8 {
+            Some(at) => Err(self.err_at(ErrorKind::Utf8, at)),
+            None => Ok(()),
         }
     }
 

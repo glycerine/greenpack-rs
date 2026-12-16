@@ -4,11 +4,12 @@ use std::path::Path;
 
 fn check(schema: &str, generated: &str) {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    let want = greenpack_gen::generate(&root.join(schema)).unwrap();
+    let opts = greenpack_gen::emit::Options { random: true };
+    let want = greenpack_gen::generate(&root.join(schema), opts).unwrap();
     let have = std::fs::read_to_string(root.join(generated)).unwrap();
     assert!(
         want == have,
-        "{generated} is stale; run: cargo run -p greenpack-gen -- -file {schema} -o {generated}"
+        "{generated} is stale; run: cargo run -p greenpack-gen -- -random -file {schema} -o {generated}"
     );
 }
 

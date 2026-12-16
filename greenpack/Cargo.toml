@@ -13,3 +13,5 @@ repository.workspace = true
 default = []
 # Conversions between GoTime and std::time::SystemTime.
 std = []
+# Random values for property tests; generated code uses it with -random.
+random = []

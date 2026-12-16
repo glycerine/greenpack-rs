@@ -8,7 +8,7 @@ license.workspace = true
 publish = false
 
 [dependencies]
-greenpack = { path = "../greenpack" }
+greenpack = { path = "../greenpack", features = ["random"] }
 
 [dev-dependencies]
 greenpack-gen = { path = "../greenpack-gen" }

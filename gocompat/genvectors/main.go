@@ -18,7 +18,7 @@
 //	    marks inputs Go accepts with invalid UTF-8 in a string, which Rust
 //	    rejects (PLAN.md §4.5).
 //
-// The output is deterministic. registry.go lists the types; regenerate it
+// The output is deterministic. gocompat/registry lists the types; update it
 // when the schemas gain or lose a struct (the Rust tests check coverage).
 package main
 
@@ -33,18 +33,9 @@ import (
 	"reflect"
 	"strings"
 	"time"
-	"unicode/utf8"
+
+	"github.com/glycerine/greenpack-rs/gocompat/registry"
 )
-
-type msg interface {
-	MarshalMsg([]byte) ([]byte, error)
-	UnmarshalMsg([]byte) ([]byte, error)
-}
-
-type entry struct {
-	name string
-	make func() msg
-}
 
 var durationType = reflect.TypeOf(time.Duration(0))
 var timeType = reflect.TypeOf(time.Time{})
@@ -154,60 +145,6 @@ func randString(r *rand.Rand, full bool) string {
 	return b.String()
 }
 
-// hasBadUTF8 reports whether any string in v is invalid UTF-8.
-func hasBadUTF8(v reflect.Value) bool {
-	switch v.Kind() {
-	case reflect.String:
-		return !utf8.ValidString(v.String())
-	case reflect.Ptr:
-		return !v.IsNil() && hasBadUTF8(v.Elem())
-	case reflect.Struct:
-		for i := 0; i < v.NumField(); i++ {
-			if v.Type().Field(i).IsExported() && hasBadUTF8(v.Field(i)) {
-				return true
-			}
-		}
-	case reflect.Slice, reflect.Array:
-		if v.Type().Elem().Kind() == reflect.Uint8 {
-			return false
-		}
-		for i := 0; i < v.Len(); i++ {
-			if hasBadUTF8(v.Index(i)) {
-				return true
-			}
-		}
-	}
-	return false
-}
-
-// sane reports whether every array header in b claims no more elements
-// than bytes remain. Go allocates an array's elements before reading
-// them, so a huge claimed count could exhaust memory; such inputs are left
-// out (both Go and Rust reject them, Rust before allocating).
-func sane(b []byte) bool {
-	for i := 0; i < len(b); i++ {
-		var n uint64
-		switch b[i] {
-		case 0xdc:
-			if i+3 > len(b) {
-				return true
-			}
-			n = uint64(b[i+1])<<8 | uint64(b[i+2])
-		case 0xdd:
-			if i+5 > len(b) {
-				return true
-			}
-			n = uint64(b[i+1])<<24 | uint64(b[i+2])<<16 | uint64(b[i+3])<<8 | uint64(b[i+4])
-		default:
-			continue
-		}
-		if n > uint64(len(b)-i) {
-			return false
-		}
-	}
-	return true
-}
-
 var interestingBytes = []byte{0x00, 0x01, 0x7f, 0x80, 0x81, 0x8f, 0x90, 0x9f, 0xa0, 0xbf, 0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc7, 0xca, 0xcc, 0xcd, 0xcf, 0xd0, 0xd3, 0xd7, 0xd9, 0xdc, 0xde, 0xdf, 0xe0, 0xff}
 
 func mutate(in []byte, r *rand.Rand) []byte {
@@ -256,22 +193,22 @@ func main() {
 	}
 	var golden, lenient strings.Builder
 	r := rand.New(rand.NewSource(20261216))
-	for _, e := range registry {
+	for _, e := range registry.All {
 		var inputs [][]byte
 		randoms := 4
-		if strings.HasPrefix(e.name, "deleg3.") {
+		if strings.HasPrefix(e.Name, "deleg3.") {
 			randoms = 1
 		}
 		for k := 0; k < 2+randoms; k++ {
-			v := e.make()
+			v := e.Make()
 			if k > 0 {
 				fill(reflect.ValueOf(v).Elem(), r, k == 1, 0)
 			}
 			b, err := v.MarshalMsg(nil)
 			if err != nil {
-				panic(fmt.Sprintf("%s: %v", e.name, err))
+				panic(fmt.Sprintf("%s: %v", e.Name, err))
 			}
-			fmt.Fprintf(&golden, "%s %x\n", e.name, b)
+			fmt.Fprintf(&golden, "%s %x\n", e.Name, b)
 			inputs = append(inputs, b)
 		}
 		for _, in := range inputs {
@@ -283,22 +220,22 @@ func main() {
 				if r.Intn(3) == 0 {
 					m = mutate(m, r)
 				}
-				if !sane(m) {
+				if !registry.Sane(m) {
 					continue
 				}
-				v := e.make()
+				v := e.Make()
 				rest, err := v.UnmarshalMsg(m)
 				switch {
 				case err != nil:
-					fmt.Fprintf(&lenient, "%s %x err\n", e.name, m)
-				case hasBadUTF8(reflect.ValueOf(v).Elem()):
-					fmt.Fprintf(&lenient, "%s %x utf8\n", e.name, m)
+					fmt.Fprintf(&lenient, "%s %x err\n", e.Name, m)
+				case registry.HasBadUTF8(reflect.ValueOf(v).Elem()):
+					fmt.Fprintf(&lenient, "%s %x utf8\n", e.Name, m)
 				default:
 					re, err := v.MarshalMsg(nil)
 					if err != nil {
 						panic(err)
 					}
-					fmt.Fprintf(&lenient, "%s %x ok %d %s\n", e.name, m, len(rest), hex.EncodeToString(re))
+					fmt.Fprintf(&lenient, "%s %x ok %d %s\n", e.Name, m, len(rest), hex.EncodeToString(re))
 				}
 			}
 		}

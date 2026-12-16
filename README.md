@@ -75,6 +75,17 @@ beyond the struct's fields. Lenient decoding, like Go greenpack, reads
 
 ```sh
 cargo test                       # everything, no Go needed
+go test ./gocompat/...           # Go reads Rust's vectors (Rust -> Go)
+```
+
+Compatibility is tested both ways. Go → Rust: Go's encodings, and Go's
+verdicts on mutated inputs, in `golden.txt` and `lenient.txt`. Rust → Go:
+Rust's encodings of its own random values, and its verdicts on mutations of
+them, in `rust_golden.txt` and `rust_lenient.txt`. Regenerate the Rust ones
+after changing the Rust (a test fails if they are stale):
+
+```sh
+cargo run -p greenpack-compat --example rust_vectors
 ```
 
 Regenerate the vectors (needs Go and greenpack v0.544.0's generated code,
@@ -88,8 +99,8 @@ Regenerate the compat crate's Rust after changing a schema (a test fails
 if it is stale):
 
 ```sh
-cargo run -p greenpack-gen -- -file gocompat/types.go -o compat/src/gocompat_gen.rs
-cargo run -p greenpack-gen -- -file gocompat/deleg3/delegate3_schema.go -o compat/src/deleg3_gen.rs
+cargo run -p greenpack-gen -- -random -file gocompat/types.go -o compat/src/gocompat_gen.rs
+cargo run -p greenpack-gen -- -random -file gocompat/deleg3/delegate3_schema.go -o compat/src/deleg3_gen.rs
 ```
 
 Fuzz:

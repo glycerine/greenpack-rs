@@ -198,6 +198,18 @@ impl ::greenpack::Msg for RootSigned {
     }
 }
 
+impl ::greenpack::random::Random for RootSigned {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        RootSigned {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig_mldsa87: ::greenpack::random::Random::random(rng, s),
+            sig_slh192s: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `NodeSig`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NodeSig {
@@ -290,6 +302,17 @@ impl ::greenpack::Msg for NodeSig {
     }
 }
 
+impl ::greenpack::random::Random for NodeSig {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        NodeSig {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            az_cert_serial: ::greenpack::random::Random::random(rng, s),
+            sig: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `QuorumSigned`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct QuorumSigned {
@@ -377,6 +400,18 @@ impl ::greenpack::Msg for QuorumSigned {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for QuorumSigned {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        QuorumSigned {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig_a: ::greenpack::random::Random::random(rng, s),
+            sig_b: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -481,6 +516,18 @@ impl ::greenpack::Msg for DeviceSigned {
     }
 }
 
+impl ::greenpack::random::Random for DeviceSigned {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DeviceSigned {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig_dsa: ::greenpack::random::Random::random(rng, s),
+            sig_slh: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `SLHSigned`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SLHSigned {
@@ -570,6 +617,17 @@ impl ::greenpack::Msg for SLHSigned {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for SLHSigned {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        SLHSigned {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -719,6 +777,25 @@ impl ::greenpack::Msg for ServiceCertTBS {
     }
 }
 
+impl ::greenpack::random::Random for ServiceCertTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ServiceCertTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            role: ::greenpack::random::Random::random(rng, s),
+            node_index: ::greenpack::random::Random::random(rng, s),
+            serial: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            issuer_root_id: ::greenpack::random::Random::random(rng, s),
+            not_before: ::greenpack::random::Random::random(rng, s),
+            not_after: ::greenpack::random::Random::random(rng, s),
+            key_alg: ::greenpack::random::Random::random(rng, s),
+            public_key: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `CapabilityEntry`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct CapabilityEntry {
@@ -814,6 +891,19 @@ impl ::greenpack::Msg for CapabilityEntry {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for CapabilityEntry {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        CapabilityEntry {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            id: ::greenpack::random::Random::random(rng, s),
+            sensitive: ::greenpack::random::Random::random(rng, s),
+            name: ::greenpack::random::Random::random(rng, s),
+            display_text: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -971,6 +1061,26 @@ impl ::greenpack::Msg for TrustBundleTBS {
     }
 }
 
+impl ::greenpack::random::Random for TrustBundleTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TrustBundleTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            root_id: ::greenpack::random::Random::random(rng, s),
+            root_epoch: ::greenpack::random::Random::random(rng, s),
+            bundle_seq: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            bank_name: ::greenpack::random::Random::random(rng, s),
+            certs: ::greenpack::random::random_vec(rng, s, <RootSigned as ::greenpack::random::Random>::random),
+            revoked_serials: ::greenpack::random::random_vec(rng, s, <::greenpack::Vec<u8> as ::greenpack::random::Random>::random),
+            capabilities: ::greenpack::random::random_vec(rng, s, <CapabilityEntry as ::greenpack::random::Random>::random),
+            wordlist_hash: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `WitnessEntry`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct WitnessEntry {
@@ -1058,6 +1168,18 @@ impl ::greenpack::Msg for WitnessEntry {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for WitnessEntry {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        WitnessEntry {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            witness_id: ::greenpack::random::Random::random(rng, s),
+            operator: ::greenpack::random::Random::random(rng, s),
+            public_key: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -1167,6 +1289,20 @@ impl ::greenpack::Msg for WitnessSetTBS {
     }
 }
 
+impl ::greenpack::random::Random for WitnessSetTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        WitnessSetTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            set_seq: ::greenpack::random::Random::random(rng, s),
+            k: ::greenpack::random::Random::random(rng, s),
+            witnesses: ::greenpack::random::random_vec(rng, s, <WitnessEntry as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `WitnessSig`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct WitnessSig {
@@ -1259,6 +1395,17 @@ impl ::greenpack::Msg for WitnessSig {
     }
 }
 
+impl ::greenpack::random::Random for WitnessSig {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        WitnessSig {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            witness_id: ::greenpack::random::Random::random(rng, s),
+            sig: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `WitnessSet`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct WitnessSet {
@@ -1338,6 +1485,17 @@ impl ::greenpack::Msg for WitnessSet {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for WitnessSet {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        WitnessSet {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            root: ::greenpack::random::Random::random(rng, s),
+            cosigs: ::greenpack::random::random_vec(rng, s, <WitnessSig as ::greenpack::random::Random>::random),
+        }
     }
 }
 
@@ -1478,6 +1636,22 @@ impl ::greenpack::Msg for RootRotationTBS {
     }
 }
 
+impl ::greenpack::random::Random for RootRotationTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        RootRotationTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            new_root_epoch: ::greenpack::random::Random::random(rng, s),
+            new_mldsa87_pk: ::greenpack::random::Random::random(rng, s),
+            new_slh192s_pk: ::greenpack::random::Random::random(rng, s),
+            new_next_root_hash: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `RootRotation`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RootRotation {
@@ -1594,6 +1768,20 @@ impl ::greenpack::Msg for RootRotation {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for RootRotation {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        RootRotation {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            new_sig_mldsa87: ::greenpack::random::Random::random(rng, s),
+            new_sig_slh192s: ::greenpack::random::Random::random(rng, s),
+            old_sig_mldsa87: ::greenpack::random::Random::random(rng, s),
+            old_sig_slh192s: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -1761,6 +1949,25 @@ impl ::greenpack::Msg for TrustState {
     }
 }
 
+impl ::greenpack::random::Random for TrustState {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TrustState {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            root_epoch: ::greenpack::random::Random::random(rng, s),
+            root_mldsa87_pk: ::greenpack::random::Random::random(rng, s),
+            root_slh192s_pk: ::greenpack::random::Random::random(rng, s),
+            next_root_hash: ::greenpack::random::Random::random(rng, s),
+            witness_set: ::greenpack::random::Random::random(rng, s),
+            bundle: ::greenpack::random::Random::random(rng, s),
+            last_tree_head: ::greenpack::random::Random::random(rng, s),
+            pending_rotation: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `LogEntry`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct LogEntry {
@@ -1859,6 +2066,19 @@ impl ::greenpack::Msg for LogEntry {
     }
 }
 
+impl ::greenpack::random::Random for LogEntry {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        LogEntry {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            entry_type: ::greenpack::random::Random::random(rng, s),
+            logged_at: ::greenpack::random::Random::random(rng, s),
+            body: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `InclusionProof`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct InclusionProof {
@@ -1949,6 +2169,18 @@ impl ::greenpack::Msg for InclusionProof {
     }
 }
 
+impl ::greenpack::random::Random for InclusionProof {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        InclusionProof {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            leaf_index: ::greenpack::random::Random::random(rng, s),
+            tree_size: ::greenpack::random::Random::random(rng, s),
+            path: ::greenpack::random::random_vec(rng, s, <::greenpack::Vec<u8> as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `ConsistencyProof`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct ConsistencyProof {
@@ -2036,6 +2268,18 @@ impl ::greenpack::Msg for ConsistencyProof {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for ConsistencyProof {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ConsistencyProof {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            first_size: ::greenpack::random::Random::random(rng, s),
+            second_size: ::greenpack::random::Random::random(rng, s),
+            path: ::greenpack::random::random_vec(rng, s, <::greenpack::Vec<u8> as ::greenpack::random::Random>::random),
+        }
     }
 }
 
@@ -2153,6 +2397,21 @@ impl ::greenpack::Msg for TreeHeadTBS {
     }
 }
 
+impl ::greenpack::random::Random for TreeHeadTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TreeHeadTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            log_cert_serial: ::greenpack::random::Random::random(rng, s),
+            tree_size: ::greenpack::random::Random::random(rng, s),
+            root_hash: ::greenpack::random::Random::random(rng, s),
+            bank_time: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `SignedTreeHead`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SignedTreeHead {
@@ -2254,6 +2513,18 @@ impl ::greenpack::Msg for SignedTreeHead {
     }
 }
 
+impl ::greenpack::random::Random for SignedTreeHead {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        SignedTreeHead {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            log_sig: ::greenpack::random::Random::random(rng, s),
+            cosigs: ::greenpack::random::random_vec(rng, s, <WitnessSig as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `Logged`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct Logged {
@@ -2349,6 +2620,19 @@ impl ::greenpack::Msg for Logged {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for Logged {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Logged {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            entry: ::greenpack::random::Random::random(rng, s),
+            proof: ::greenpack::random::Random::random(rng, s),
+            sth: ::greenpack::random::Random::random(rng, s),
+            cons: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -2525,6 +2809,26 @@ impl ::greenpack::Msg for ClientHello {
     }
 }
 
+impl ::greenpack::random::Random for ClientHello {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ClientHello {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            protocol: ::greenpack::random::Random::random(rng, s),
+            suite: ::greenpack::random::Random::random(rng, s),
+            purpose: ::greenpack::random::Random::random(rng, s),
+            nonce_c: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            root_epoch: ::greenpack::random::Random::random(rng, s),
+            bundle_seq: ::greenpack::random::Random::random(rng, s),
+            last_tree_size: ::greenpack::random::Random::random(rng, s),
+            ek_mlkem: ::greenpack::random::Random::random(rng, s),
+            pk_frodo: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ServerHelloBody`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ServerHelloBody {
@@ -2680,6 +2984,24 @@ impl ::greenpack::Msg for ServerHelloBody {
     }
 }
 
+impl ::greenpack::random::Random for ServerHelloBody {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ServerHelloBody {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            nonce_b: ::greenpack::random::Random::random(rng, s),
+            ct_mlkem: ::greenpack::random::Random::random(rng, s),
+            ct_frodo: ::greenpack::random::Random::random(rng, s),
+            fe_cert: ::greenpack::random::Random::random(rng, s),
+            root_epoch: ::greenpack::random::Random::random(rng, s),
+            bundle_seq: ::greenpack::random::Random::random(rng, s),
+            sth: ::greenpack::random::Random::random(rng, s),
+            cons: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ServerHello`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ServerHello {
@@ -2781,6 +3103,18 @@ impl ::greenpack::Msg for ServerHello {
     }
 }
 
+impl ::greenpack::random::Random for ServerHello {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ServerHello {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            body: ::greenpack::random::Random::random(rng, s),
+            sig_fe: ::greenpack::random::Random::random(rng, s),
+            mac_fe: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ClientFinishBody`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct ClientFinishBody {
@@ -2868,6 +3202,18 @@ impl ::greenpack::Msg for ClientFinishBody {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for ClientFinishBody {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ClientFinishBody {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            device_id: ::greenpack::random::Random::random(rng, s),
+            epoch: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -2981,6 +3327,19 @@ impl ::greenpack::Msg for EnrollFinishBody {
     }
 }
 
+impl ::greenpack::random::Random for EnrollFinishBody {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        EnrollFinishBody {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            enroll_ref: ::greenpack::random::Random::random(rng, s),
+            sign_pk: ::greenpack::random::Random::random(rng, s),
+            approve_pk: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ClientFinish`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ClientFinish {
@@ -3091,6 +3450,19 @@ impl ::greenpack::Msg for ClientFinish {
     }
 }
 
+impl ::greenpack::random::Random for ClientFinish {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ClientFinish {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            body: ::greenpack::random::Random::random(rng, s),
+            sig_dsa: ::greenpack::random::Random::random(rng, s),
+            sig_slh: ::greenpack::random::Random::random(rng, s),
+            mac: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ServerFinishBody`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct ServerFinishBody {
@@ -3181,6 +3553,18 @@ impl ::greenpack::Msg for ServerFinishBody {
     }
 }
 
+impl ::greenpack::random::Random for ServerFinishBody {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ServerFinishBody {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            device_id: ::greenpack::random::Random::random(rng, s),
+            epoch: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ServerFinish`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct ServerFinish {
@@ -3260,6 +3644,17 @@ impl ::greenpack::Msg for ServerFinish {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for ServerFinish {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ServerFinish {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            body: ::greenpack::random::Random::random(rng, s),
+            mac: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -3353,6 +3748,18 @@ impl ::greenpack::Msg for ControlMsg {
     }
 }
 
+impl ::greenpack::random::Random for ControlMsg {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ControlMsg {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            op: ::greenpack::random::Random::random(rng, s),
+            payload: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `FetchRequest`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct FetchRequest {
@@ -3424,6 +3831,16 @@ impl ::greenpack::Msg for FetchRequest {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for FetchRequest {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        FetchRequest {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            what: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -3509,6 +3926,17 @@ impl ::greenpack::Msg for HeartbeatRequest {
     }
 }
 
+impl ::greenpack::random::Random for HeartbeatRequest {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        HeartbeatRequest {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            app_nonce: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `CallRef`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct CallRef {
@@ -3583,6 +4011,16 @@ impl ::greenpack::Msg for CallRef {
     }
 }
 
+impl ::greenpack::random::Random for CallRef {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        CallRef {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            call_id: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `StartCall`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct StartCall {
@@ -3654,6 +4092,16 @@ impl ::greenpack::Msg for StartCall {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for StartCall {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        StartCall {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            medium: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -3763,6 +4211,20 @@ impl ::greenpack::Msg for EnrollPrompt {
     }
 }
 
+impl ::greenpack::random::Random for EnrollPrompt {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        EnrollPrompt {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            enroll_binding: ::greenpack::random::Random::random(rng, s),
+            keys_hash: ::greenpack::random::Random::random(rng, s),
+            device_label: ::greenpack::random::Random::random(rng, s),
+            approx_location: ::greenpack::random::Random::random(rng, s),
+            candidates: ::greenpack::random::random_vec(rng, s, <FingerprintSet as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `FingerprintSet`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct FingerprintSet {
@@ -3834,6 +4296,16 @@ impl ::greenpack::Msg for FingerprintSet {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for FingerprintSet {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        FingerprintSet {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            words: ::greenpack::random::random_vec(rng, s, <u16 as ::greenpack::random::Random>::random),
+        }
     }
 }
 
@@ -4015,6 +4487,29 @@ impl ::greenpack::Msg for CallAttestationTBS {
     }
 }
 
+impl ::greenpack::random::Random for CallAttestationTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        CallAttestationTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            serial: ::greenpack::random::Random::random(rng, s),
+            initial_serial: ::greenpack::random::Random::random(rng, s),
+            heartbeat_seq: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            call_origin: ::greenpack::random::Random::random(rng, s),
+            medium: ::greenpack::random::Random::random(rng, s),
+            session_binding: ::greenpack::random::Random::random(rng, s),
+            pseudonym: ::greenpack::random::Random::random(rng, s),
+            app_nonce: ::greenpack::random::Random::random(rng, s),
+            capabilities: ::greenpack::random::random_vec(rng, s, <u32 as ::greenpack::random::Random>::random),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            not_after: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `CallEndTBS`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct CallEndTBS {
@@ -4134,6 +4629,22 @@ impl ::greenpack::Msg for CallEndTBS {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for CallEndTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        CallEndTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            serial: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            session_binding: ::greenpack::random::Random::random(rng, s),
+            reason: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -4331,6 +4842,31 @@ impl ::greenpack::Msg for TxnRequestTBS {
     }
 }
 
+impl ::greenpack::random::Random for TxnRequestTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TxnRequestTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            txn_id: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            attestation_initial_serial: ::greenpack::random::Random::random(rng, s),
+            session_binding: ::greenpack::random::Random::random(rng, s),
+            txn_kind: ::greenpack::random::Random::random(rng, s),
+            account_masked: ::greenpack::random::Random::random(rng, s),
+            amount_minor: ::greenpack::random::Random::random(rng, s),
+            currency: ::greenpack::random::Random::random(rng, s),
+            payee_name: ::greenpack::random::Random::random(rng, s),
+            payee_account: ::greenpack::random::Random::random(rng, s),
+            purpose: ::greenpack::random::Random::random(rng, s),
+            created_at: ::greenpack::random::Random::random(rng, s),
+            expires_at: ::greenpack::random::Random::random(rng, s),
+            nonce: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `TxnCommit`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct TxnCommit {
@@ -4434,6 +4970,20 @@ impl ::greenpack::Msg for TxnCommit {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for TxnCommit {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TxnCommit {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            txn_id: ::greenpack::random::Random::random(rng, s),
+            request_hash: ::greenpack::random::Random::random(rng, s),
+            sig_a: ::greenpack::random::Random::random(rng, s),
+            sig_b: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -4551,6 +5101,21 @@ impl ::greenpack::Msg for TxnApprovalTBS {
     }
 }
 
+impl ::greenpack::random::Random for TxnApprovalTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TxnApprovalTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            request_hash: ::greenpack::random::Random::random(rng, s),
+            decision: ::greenpack::random::Random::random(rng, s),
+            device_id: ::greenpack::random::Random::random(rng, s),
+            epoch: ::greenpack::random::Random::random(rng, s),
+            session_binding: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `TxnOffer`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct TxnOffer {
@@ -4630,6 +5195,17 @@ impl ::greenpack::Msg for TxnOffer {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for TxnOffer {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TxnOffer {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            logged: ::greenpack::random::Random::random(rng, s),
+            request: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -4779,6 +5355,23 @@ impl ::greenpack::Msg for DeviceCredential {
     }
 }
 
+impl ::greenpack::random::Random for DeviceCredential {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DeviceCredential {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            device_kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            device_id: ::greenpack::random::Random::random(rng, s),
+            epoch: ::greenpack::random::Random::random(rng, s),
+            sign_seed: ::greenpack::random::Random::random(rng, s),
+            approve_seeds: ::greenpack::random::Random::random(rng, s),
+            psk: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `EnrollQR`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct EnrollQR {
@@ -4882,6 +5475,20 @@ impl ::greenpack::Msg for EnrollQR {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for EnrollQR {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        EnrollQR {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            path: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            enroll_ref: ::greenpack::random::Random::random(rng, s),
+            es: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -5004,6 +5611,22 @@ impl ::greenpack::Msg for EnrollApprovalTBS {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for EnrollApprovalTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        EnrollApprovalTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            enroll_binding: ::greenpack::random::Random::random(rng, s),
+            keys_hash: ::greenpack::random::Random::random(rng, s),
+            device_label: ::greenpack::random::Random::random(rng, s),
+            approver_device_id: ::greenpack::random::Random::random(rng, s),
+            approver_epoch: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -5137,6 +5760,23 @@ impl ::greenpack::Msg for BranchEnrollAuthTBS {
     }
 }
 
+impl ::greenpack::random::Random for BranchEnrollAuthTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        BranchEnrollAuthTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            enroll_ref: ::greenpack::random::Random::random(rng, s),
+            customer_ref: ::greenpack::random::Random::random(rng, s),
+            device_kind: ::greenpack::random::Random::random(rng, s),
+            officer_pseudonym: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            expires_at: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `BranchEnrollConfirmTBS`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct BranchEnrollConfirmTBS {
@@ -5240,6 +5880,20 @@ impl ::greenpack::Msg for BranchEnrollConfirmTBS {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for BranchEnrollConfirmTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        BranchEnrollConfirmTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            enroll_ref: ::greenpack::random::Random::random(rng, s),
+            keys_hash: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -5416,6 +6070,26 @@ impl ::greenpack::Msg for DeviceEnrollment {
     }
 }
 
+impl ::greenpack::random::Random for DeviceEnrollment {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DeviceEnrollment {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            customer_ref: ::greenpack::random::Random::random(rng, s),
+            device_kind: ::greenpack::random::Random::random(rng, s),
+            device_id: ::greenpack::random::Random::random(rng, s),
+            epoch: ::greenpack::random::Random::random(rng, s),
+            sign_pk: ::greenpack::random::Random::random(rng, s),
+            approve_pk: ::greenpack::random::Random::random(rng, s),
+            path: ::greenpack::random::Random::random(rng, s),
+            authorization_hash: ::greenpack::random::Random::random(rng, s),
+            active_from: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `DeviceRevokeTBS`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct DeviceRevokeTBS {
@@ -5546,6 +6220,23 @@ impl ::greenpack::Msg for DeviceRevokeTBS {
     }
 }
 
+impl ::greenpack::random::Random for DeviceRevokeTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DeviceRevokeTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            customer_ref: ::greenpack::random::Random::random(rng, s),
+            target_device_id: ::greenpack::random::Random::random(rng, s),
+            target_epoch: ::greenpack::random::Random::random(rng, s),
+            reason: ::greenpack::random::Random::random(rng, s),
+            by_device_id: ::greenpack::random::Random::random(rng, s),
+            by_epoch: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `DeviceRevoke`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DeviceRevoke {
@@ -5647,6 +6338,18 @@ impl ::greenpack::Msg for DeviceRevoke {
     }
 }
 
+impl ::greenpack::random::Random for DeviceRevoke {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DeviceRevoke {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig_dsa: ::greenpack::random::Random::random(rng, s),
+            sig_slh: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `DeviceList`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct DeviceList {
@@ -5718,6 +6421,16 @@ impl ::greenpack::Msg for DeviceList {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for DeviceList {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DeviceList {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            entries: ::greenpack::random::random_vec(rng, s, <Logged as ::greenpack::random::Random>::random),
+        }
     }
 }
 
@@ -5819,6 +6532,19 @@ impl ::greenpack::Msg for SasMismatchTBS {
     }
 }
 
+impl ::greenpack::random::Random for SasMismatchTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        SasMismatchTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            initial_serial: ::greenpack::random::Random::random(rng, s),
+            session_binding: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `SasMismatch`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SasMismatch {
@@ -5911,6 +6637,17 @@ impl ::greenpack::Msg for SasMismatch {
     }
 }
 
+impl ::greenpack::random::Random for SasMismatch {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        SasMismatch {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig_dsa: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `PseudonymCommit`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct PseudonymCommit {
@@ -5998,6 +6735,18 @@ impl ::greenpack::Msg for PseudonymCommit {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for PseudonymCommit {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        PseudonymCommit {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            pseudonym: ::greenpack::random::Random::random(rng, s),
+            commitment: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }
 
@@ -6123,6 +6872,22 @@ impl ::greenpack::Msg for ReleaseManifestTBS {
     }
 }
 
+impl ::greenpack::random::Random for ReleaseManifestTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ReleaseManifestTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            bank_id: ::greenpack::random::Random::random(rng, s),
+            component: ::greenpack::random::Random::random(rng, s),
+            version: ::greenpack::random::Random::random(rng, s),
+            module_sha3: ::greenpack::random::Random::random(rng, s),
+            sbomsha3: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `ReleaseManifest`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReleaseManifest {
@@ -6215,6 +6980,17 @@ impl ::greenpack::Msg for ReleaseManifest {
     }
 }
 
+impl ::greenpack::random::Random for ReleaseManifest {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        ReleaseManifest {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            sig: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `EvidenceMac`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct EvidenceMac {
@@ -6297,6 +7073,17 @@ impl ::greenpack::Msg for EvidenceMac {
     }
 }
 
+impl ::greenpack::random::Random for EvidenceMac {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        EvidenceMac {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            recipient: ::greenpack::random::Random::random(rng, s),
+            mac: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `Evidence`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct Evidence {
@@ -6376,6 +7163,17 @@ impl ::greenpack::Msg for Evidence {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for Evidence {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        Evidence {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            tbs: ::greenpack::random::Random::random(rng, s),
+            macs: ::greenpack::random::random_vec(rng, s, <EvidenceMac as ::greenpack::random::Random>::random),
+        }
     }
 }
 
@@ -6541,6 +7339,27 @@ impl ::greenpack::Msg for IdpEvidenceTBS {
     }
 }
 
+impl ::greenpack::random::Random for IdpEvidenceTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        IdpEvidenceTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            request_id: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            expires_at: ::greenpack::random::Random::random(rng, s),
+            emp_tag: ::greenpack::random::Random::random(rng, s),
+            pseudonym: ::greenpack::random::Random::random(rng, s),
+            device_class: ::greenpack::random::Random::random(rng, s),
+            employee_device_id: ::greenpack::random::Random::random(rng, s),
+            last_strong_auth: ::greenpack::random::Random::random(rng, s),
+            status: ::greenpack::random::Random::random(rng, s),
+            on_shift: ::greenpack::random::Random::random(rng, s),
+            role_max_capabilities: ::greenpack::random::random_vec(rng, s, <u32 as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `TelEvidenceTBS`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct TelEvidenceTBS {
@@ -6695,6 +7514,26 @@ impl ::greenpack::Msg for TelEvidenceTBS {
     }
 }
 
+impl ::greenpack::random::Random for TelEvidenceTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TelEvidenceTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            request_id: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            expires_at: ::greenpack::random::Random::random(rng, s),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            emp_tag: ::greenpack::random::Random::random(rng, s),
+            call_origin: ::greenpack::random::Random::random(rng, s),
+            medium: ::greenpack::random::Random::random(rng, s),
+            customer_ref: ::greenpack::random::Random::random(rng, s),
+            state: ::greenpack::random::Random::random(rng, s),
+            call_allowance: ::greenpack::random::random_vec(rng, s, <u32 as ::greenpack::random::Random>::random),
+        }
+    }
+}
+
 /// Go type `DaEvidenceTBS`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct DaEvidenceTBS {
@@ -6833,6 +7672,24 @@ impl ::greenpack::Msg for DaEvidenceTBS {
     }
 }
 
+impl ::greenpack::random::Random for DaEvidenceTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        DaEvidenceTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            request_id: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            expires_at: ::greenpack::random::Random::random(rng, s),
+            session_binding: ::greenpack::random::Random::random(rng, s),
+            customer_ref: ::greenpack::random::Random::random(rng, s),
+            device_id: ::greenpack::random::Random::random(rng, s),
+            epoch: ::greenpack::random::Random::random(rng, s),
+            live: ::greenpack::random::Random::random(rng, s),
+        }
+    }
+}
+
 /// Go type `TxnEvidenceTBS`.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct TxnEvidenceTBS {
@@ -6952,5 +7809,21 @@ impl ::greenpack::Msg for TxnEvidenceTBS {
         }
         ::greenpack::check_critical(r, &self.critical, Self::NUM_ZIDS)?;
         Ok(())
+    }
+}
+
+impl ::greenpack::random::Random for TxnEvidenceTBS {
+    fn random(rng: &mut ::greenpack::random::Rng, s: ::greenpack::random::Shape) -> Self {
+        let s = ::greenpack::random::Shape { depth: s.depth + 1, full: s.full };
+        TxnEvidenceTBS {
+            critical: ::greenpack::random::random_critical(rng, s, Self::NUM_ZIDS),
+            kind: ::greenpack::random::Random::random(rng, s),
+            request_id: ::greenpack::random::Random::random(rng, s),
+            issued_at: ::greenpack::random::Random::random(rng, s),
+            expires_at: ::greenpack::random::Random::random(rng, s),
+            request_hash: ::greenpack::random::Random::random(rng, s),
+            call_id: ::greenpack::random::Random::random(rng, s),
+            txn_id: ::greenpack::random::Random::random(rng, s),
+        }
     }
 }

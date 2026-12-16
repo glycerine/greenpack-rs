@@ -281,8 +281,9 @@ The lenient reader matches Go on every vector in `lenient.txt`. It
 differs, deliberately, in these cases only:
 
 1. **Invalid UTF-8 in a string:** Go accepts it; Rust rejects it (`Utf8`),
-   since a Rust `String` cannot hold it. The vectors mark these inputs
-   `utf8`.
+   since a Rust `String` cannot hold it. Rust notes the string and keeps
+   decoding, reporting `Utf8` only if the rest succeeds, so on every other
+   input its verdict is Go's. The vectors mark these inputs `utf8`.
 2. **Resource limits:** Rust rejects nesting deeper than 512 and slices
    past the allocation budget (rule 10). Go has neither limit; it may run
    out of memory instead.
@@ -394,6 +395,18 @@ vectors.
 - `regenerate.rs`: the committed generated code is current.
 - The `gocompat` Go tests pin time and duration bytes (`ext_test.go`).
 
+**Rust → Go:** Rust builds its own values (runtime feature `random`;
+generated with `greenpack-rs -random`) and writes
+`test_vectors/greenpack/rust_golden.txt` and `rust_lenient.txt` (same
+formats, Rust's encodings and Rust's lenient verdicts on its own
+mutations), via `cargo run -p greenpack-compat --example rust_vectors`.
+`compat/tests/rust_vectors.rs` fails if they are stale, and
+`gocompat/registry/reverse_test.go` (`go test ./gocompat/...`) checks that
+Go decodes every Rust encoding and re-encodes the same bytes, and gives
+Rust's verdict, trailing count and value on every mutation. This found
+that Rust's lenient reader stopped at invalid UTF-8 where Go read on to a
+later error (§4.5, item 1, now fixed).
+
 **Fuzzing:** `fuzz/` (`cargo +nightly fuzz run decode`, seeded by
 `fuzz/seed.sh`) decodes as any type in both modes and checks no panics,
 strict ⇒ lenient with the same value, and fixed points.
@@ -401,9 +414,8 @@ strict ⇒ lenient with the same value, and fixed points.
 **wasm:** the tests also pass on `wasm32-wasip1` under wasmtime (README).
 
 **Still to do:**
-- reverse vectors (Rust → Go) and a Go replay of the fuzz corpus, once Go
-  has the strict profile, so that Go strict and Rust strict are compared
-  directly;
+- a Go replay of the strict vectors once Go has the strict profile, so
+  that Go strict and Rust strict are compared directly;
 - port each row of rpc_hybrid's `TestGoLenientDecoding` as a vector.
 
 ## 8. Milestones
@@ -411,8 +423,9 @@ strict ⇒ lenient with the same value, and fixed points.
 1. **The runtime crate:** done.
 2. **Go greenpack strict profile:** to do (section 6); the user tags.
 3. **The generator:** done, in Rust (section 5).
-4. **Vectors and differential tests:** Go → Rust done (section 7); Rust →
-   Go waits for 2.
+4. **Vectors and differential tests:** both directions done for encoding
+   and lenient decoding (section 7); comparing the two strict decoders
+   waits for 2.
 5. **Integration:**
    - crusty depends on this crate and generates `wire3` from the schema;
    - the old `wire.rs` (cryptobyte) is deleted. There is no back-compat

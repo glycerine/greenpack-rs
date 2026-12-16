@@ -1,6 +1,7 @@
 //! Type-erased access to every generated type by name ("gocompat.Every",
 //! "deleg3.ClientHello"), for the vector tests and the fuzz target.
 
+use greenpack::random::{Random, Rng, Shape};
 use greenpack::{Error, Msg, decode_lenient, decode_strict, encode};
 
 /// Lenient decode: trailing byte count and re-encoding.
@@ -12,6 +13,18 @@ pub struct Ops {
     pub strict: fn(&[u8]) -> Result<Vec<u8>, Error>,
     /// Lenient decode: trailing byte count and re-encoding.
     pub lenient: LenientFn,
+    /// The encoding of the zero value.
+    pub zero: fn() -> Vec<u8>,
+    /// The encoding of a random value.
+    pub random: fn(&mut Rng, Shape) -> Vec<u8>,
+}
+
+fn zero<T: Msg>() -> Vec<u8> {
+    encode(&T::default())
+}
+
+fn random<T: Msg + Random>(rng: &mut Rng, shape: Shape) -> Vec<u8> {
+    encode(&T::random(rng, shape))
 }
 
 fn strict<T: Msg>(b: &[u8]) -> Result<Vec<u8>, Error> {
@@ -31,7 +44,12 @@ macro_rules! registry {
         pub fn ops(name: &str) -> Option<Ops> {
             $(
                 if name == concat!(stringify!($m), ".", stringify!($t)) {
-                    return Some(Ops { strict: strict::<crate::$m::$t>, lenient: lenient::<crate::$m::$t> });
+                    return Some(Ops {
+                        strict: strict::<crate::$m::$t>,
+                        lenient: lenient::<crate::$m::$t>,
+                        zero: zero::<crate::$m::$t>,
+                        random: random::<crate::$m::$t>,
+                    });
                 }
             )*
             None

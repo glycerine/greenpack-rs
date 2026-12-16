@@ -4,8 +4,8 @@
 //! Regenerate with:
 //!
 //! ```text
-//! cargo run -p greenpack-gen -- -file gocompat/types.go -o compat/src/gocompat_gen.rs
-//! cargo run -p greenpack-gen -- -file gocompat/deleg3/delegate3_schema.go -o compat/src/deleg3_gen.rs
+//! cargo run -p greenpack-gen -- -random -file gocompat/types.go -o compat/src/gocompat_gen.rs
+//! cargo run -p greenpack-gen -- -random -file gocompat/deleg3/delegate3_schema.go -o compat/src/deleg3_gen.rs
 //! ```
 //!
 //! `tests/regenerate.rs` fails if these files are stale.
@@ -19,3 +19,4 @@ pub mod deleg3 {
 }
 
 pub mod registry;
+pub mod rust_vectors;

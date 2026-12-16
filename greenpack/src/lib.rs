@@ -22,6 +22,8 @@ extern crate std;
 
 mod error;
 mod key;
+#[cfg(feature = "random")]
+pub mod random;
 mod read;
 mod time;
 mod write;
@@ -49,7 +51,8 @@ pub trait Msg: Default {
 
     /// Decodes into `self`, as Go's `UnmarshalMsg` decodes into an
     /// existing value. Use [`decode_strict`] or [`decode_lenient`] instead,
-    /// which start from a zero value.
+    /// which start from a zero value (and, when lenient, call
+    /// [`Reader::finish`]).
     fn decode_into(&mut self, r: &mut Reader<'_>) -> Result<(), Error>;
 }
 
@@ -87,5 +90,6 @@ pub fn decode_lenient<T: Msg>(input: &[u8]) -> Result<(T, &[u8]), Error> {
     let mut r = Reader::new(input, false);
     let mut v = T::default();
     v.decode_into(&mut r)?;
+    r.finish()?;
     Ok((v, r.rest()))
 }

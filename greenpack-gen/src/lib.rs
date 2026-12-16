@@ -11,18 +11,22 @@ use std::path::Path;
 
 /// Generates Rust from Go sources: (file name, source text) pairs, all of
 /// one package. `label` names the input in the generated header.
-pub fn generate_from_sources(sources: &[(&str, &str)], label: &str) -> Result<String, String> {
+pub fn generate_from_sources(
+    sources: &[(&str, &str)],
+    label: &str,
+    opts: emit::Options,
+) -> Result<String, String> {
     let mut files = Vec::new();
     for (name, src) in sources {
         files.push(parser::parse(src).map_err(|e| format!("{name}: {e}"))?);
     }
     let schema = model::build(&files)?;
-    emit::emit(&schema, label)
+    emit::emit(&schema, label, opts)
 }
 
 /// Generates Rust from a Go file, or from every non-test, non-generated
 /// `.go` file of a directory.
-pub fn generate(path: &Path) -> Result<String, String> {
+pub fn generate(path: &Path, opts: emit::Options) -> Result<String, String> {
     let mut names = Vec::new();
     if path.is_dir() {
         for e in std::fs::read_dir(path).map_err(|e| format!("{}: {e}", path.display()))? {
@@ -45,5 +49,5 @@ pub fn generate(path: &Path) -> Result<String, String> {
     }
     let refs: Vec<(&str, &str)> = texts.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
     let label = path.file_name().and_then(|n| n.to_str()).unwrap_or("schema");
-    generate_from_sources(&refs, label)
+    generate_from_sources(&refs, label, opts)
 }
