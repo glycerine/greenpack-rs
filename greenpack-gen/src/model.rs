@@ -260,9 +260,12 @@ impl<'a> Ctx<'a> {
                 excluded(&mut fields);
                 continue;
             }
+            // deprecated, as msg:",deprecated" or deprecated:"true", is
+            // accepted and changes nothing, as in Go greenpack (where it is
+            // only schema metadata). Retiring a field is its type struct{}.
             for opt in parts {
                 match opt.trim() {
-                    "" | "omitempty" => {}
+                    "" | "omitempty" | "deprecated" => {}
                     o => {
                         return Err(format!(
                             "{}: msg tag option {o:?} is not supported",
@@ -270,12 +273,6 @@ impl<'a> Ctx<'a> {
                         ));
                     }
                 }
-            }
-            if tag_get(&tag, "deprecated").is_some() {
-                return Err(format!(
-                    "{}: the deprecated tag is not supported; change the type to struct{{}} to retire a field",
-                    at(&d.names[0])
-                ));
             }
             let zid = match tag_get(&tag, "zid") {
                 None => None,
