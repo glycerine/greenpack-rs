@@ -11,9 +11,10 @@ import (
 	"testing"
 )
 
-// The Rust → Go direction. Rust wrote these files
-// (cargo run -p greenpack-compat --example rust_vectors); a Rust test
-// keeps them current.
+// The Rust → Go and JavaScript → Go directions. Rust wrote the rust_*
+// files (cargo run -p greenpack-compat --example rust_vectors), and
+// greenpack-js the js_* files (node test/js_vectors.js there); each side's
+// own tests keep its files current.
 
 func vectorLines(t *testing.T, file string) [][]string {
 	t.Helper()
@@ -48,16 +49,21 @@ func entry(t *testing.T, name string) Entry {
 
 // TestRustGoldenDecodesInGo: Go decodes every value Rust encoded, with no
 // trailing bytes, and re-encodes exactly Rust's bytes.
-func TestRustGoldenDecodesInGo(t *testing.T) {
+func TestRustGoldenDecodesInGo(t *testing.T) { checkGolden(t, "rust_golden.txt") }
+
+// TestJSGoldenDecodesInGo: the same for what JavaScript encoded.
+func TestJSGoldenDecodesInGo(t *testing.T) { checkGolden(t, "js_golden.txt") }
+
+func checkGolden(t *testing.T, file string) {
 	seen := map[string]bool{}
-	for _, l := range vectorLines(t, "rust_golden.txt") {
+	for _, l := range vectorLines(t, file) {
 		e := entry(t, l[0])
 		seen[l[0]] = true
 		in := unhex(t, l[1])
 		v := e.Make()
 		rest, err := v.UnmarshalMsg(in)
 		if err != nil {
-			t.Fatalf("%s: Go rejects Rust's encoding: %v\n %s", l[0], err, l[1])
+			t.Fatalf("%s: Go rejects %s: %v\n %s", l[0], file, err, l[1])
 		}
 		if len(rest) != 0 {
 			t.Fatalf("%s: %d trailing bytes", l[0], len(rest))
@@ -67,12 +73,12 @@ func TestRustGoldenDecodesInGo(t *testing.T) {
 			t.Fatal(err)
 		}
 		if !bytes.Equal(re, in) {
-			t.Fatalf("%s: Go re-encodes Rust's bytes differently\n rust %s\n go   %x", l[0], l[1], re)
+			t.Fatalf("%s: Go re-encodes %s differently\n want %s\n go   %x", l[0], file, l[1], re)
 		}
 	}
 	for _, e := range All {
 		if !seen[e.Name] {
-			t.Errorf("rust_golden.txt has no %s", e.Name)
+			t.Errorf("%s has no %s", file, e.Name)
 		}
 	}
 }
@@ -81,13 +87,18 @@ func TestRustGoldenDecodesInGo(t *testing.T) {
 // encodings, Go's UnmarshalMsg gives Rust's lenient verdict, trailing
 // count and value (compared by re-encoding). "utf8": Go accepts a string
 // Rust cannot hold (PLAN.md §4.5).
-func TestRustLenientMatchesGo(t *testing.T) {
+func TestRustLenientMatchesGo(t *testing.T) { checkLenient(t, "rust_lenient.txt") }
+
+// TestJSLenientMatchesGo: the same for JavaScript's lenient verdicts.
+func TestJSLenientMatchesGo(t *testing.T) { checkLenient(t, "js_lenient.txt") }
+
+func checkLenient(t *testing.T, file string) {
 	counts := map[string]int{}
-	for _, l := range vectorLines(t, "rust_lenient.txt") {
+	for _, l := range vectorLines(t, file) {
 		e := entry(t, l[0])
 		in := unhex(t, l[1])
 		if !Sane(in) {
-			t.Fatalf("%s %s: Rust recorded an input Go could not safely decode", l[0], l[1])
+			t.Fatalf("%s %s: recorded an input Go could not safely decode", l[0], l[1])
 		}
 		v := e.Make()
 		rest, err := v.UnmarshalMsg(in)
@@ -96,11 +107,11 @@ func TestRustLenientMatchesGo(t *testing.T) {
 		switch verdict {
 		case "ok":
 			if err != nil {
-				t.Fatalf("%s %s: Rust accepts, Go rejects: %v", l[0], l[1], err)
+				t.Fatalf("%s %s: they accept, Go rejects: %v", l[0], l[1], err)
 			}
 			want, _ := strconv.Atoi(l[3])
 			if len(rest) != want {
-				t.Fatalf("%s %s: trailing %d, Rust says %d", l[0], l[1], len(rest), want)
+				t.Fatalf("%s %s: trailing %d, they say %d", l[0], l[1], len(rest), want)
 			}
 			re, _ := v.MarshalMsg(nil)
 			wantRe := ""
@@ -108,15 +119,15 @@ func TestRustLenientMatchesGo(t *testing.T) {
 				wantRe = l[4]
 			}
 			if hex.EncodeToString(re) != wantRe {
-				t.Fatalf("%s %s: value differs\n rust %s\n go   %x", l[0], l[1], wantRe, re)
+				t.Fatalf("%s %s: value differs\n want %s\n go   %x", l[0], l[1], wantRe, re)
 			}
 		case "err":
 			if err == nil {
-				t.Fatalf("%s %s: Rust rejects, Go accepts", l[0], l[1])
+				t.Fatalf("%s %s: they reject, Go accepts", l[0], l[1])
 			}
 		case "utf8":
 			if err != nil || !HasBadUTF8(reflect.ValueOf(v).Elem()) {
-				t.Fatalf("%s %s: Rust saw invalid UTF-8; Go: err=%v", l[0], l[1], err)
+				t.Fatalf("%s %s: they saw invalid UTF-8; Go: err=%v", l[0], l[1], err)
 			}
 		default:
 			t.Fatalf("bad verdict %q", verdict)
@@ -169,6 +180,12 @@ func checkStrict(t *testing.T, verdicts string, inputFiles ...string) {
 // the same error kind at the same offset.
 func TestRustStrictMatchesGo(t *testing.T) {
 	checkStrict(t, "rust_strict.txt", "rust_golden.txt", "rust_lenient.txt")
+}
+
+// TestJSStrictMatchesGo (JavaScript → Go, strict): the same for
+// JavaScript's strict verdicts.
+func TestJSStrictMatchesGo(t *testing.T) {
+	checkStrict(t, "js_strict.txt", "js_golden.txt", "js_lenient.txt")
 }
 
 // TestGoStrictVectorsCurrent: strict.txt is what Go's strict decoder says
