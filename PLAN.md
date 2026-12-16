@@ -1,12 +1,15 @@
 # greenpack-rs: plan for a Rust port of greenpack
 
-Status: plan, 2026-12-16. Nothing is implemented yet.
+Status, 2026-12-16: milestones 1, 3 and 4 are implemented (section 8). The
+Go strict mode (section 6) and crusty's integration remain. The README
+covers usage.
 
 ## 1. Why
 
 deleg3 moved from hand-written TLS-style layouts to greenpack
 (DELEGATE3.md draft 3 §1.1). The wire schema is
-`crusty/deleg3/delegate3_schema.go`. The bank side is Go and uses greenpack
+`crusty/deleg3/delegate3_schema.go` in rpc_hybrid; a copy for testing is in
+`gocompat/deleg3/`. The bank side is Go and uses greenpack
 directly. The client core, `crusty` (Rust, `no_std` + `alloc`,
 `forbid(unsafe_code)`, compiled to wasm32), needs a Rust implementation that:
 
@@ -120,7 +123,7 @@ Each becomes a golden-vector test (section 7).
 
 ### 4.1 What Go v0.544.0 accepts (lenient mode)
 
-**Settled by test.** `crusty/deleg3/lenient_go_test.go`
+**Settled by test.** rpc_hybrid's `crusty/deleg3/lenient_go_test.go`
 (`TestGoLenientDecoding`) runs each case below against the generated Go
 decoders. It fails if a greenpack upgrade changes any verdict. The Rust
 lenient mode must give the same verdict and value on every row. It is used
@@ -177,10 +180,14 @@ These are the rules in DELEGATE3.md §1.1, repeated here as implementation
 requirements. Each violation is an error, never a skip:
 
 1. trailing bytes after the top-level object;
-2. a key that is not a `str`, or not of the form `<Name>_zid<NN>_<clue>`
-   (the name is ASCII `[A-Za-z0-9]+`, and NN is decimal with no sign and no
-   leading zeros beyond the two-digit minimum);
-3. two keys with the same zid, even with different names or clues;
+2. a key that is not a `str`, or not of the form `<Name>_zid<NN>_<clue>`:
+   the key is parsed from the right; the clue is three of `[a-z0-9]`; NN is
+   decimal with no sign and no leading zeros beyond the two-digit minimum;
+   the name is non-empty ASCII `[A-Za-z0-9_]`. (A struct without zids
+   uses `<Name>__<clue>` keys and accepts only its own.)
+3. keys whose zids are not strictly increasing. This rejects two keys with
+   the same zid (whatever their names or clues) and any order but the
+   writer's;
 4. a key with a known zid whose name or clue differs from the schema's;
 5. `nil` anywhere;
 6. a `[N]byte` field of the wrong length, or whose bytes run past the end;
@@ -192,6 +199,9 @@ requirements. Each violation is an error, never a skip:
 10. nesting deeper than 64 levels, a top-level object over 1 MiB, or a
     declared length (map, array, string or binary) larger than the
     remaining input. The last check must happen before any allocation.
+    Slices are also charged against an allocation budget (both modes): 64
+    bytes of element storage per input byte, plus 1 MiB; a slice whose
+    elements would exceed it fails with `TooLarge` before allocating.
 11. a non-shortest encoding of an integer, or of a map, array, `str` or
     `bin` length. The writer always uses the shortest form (section 3), so
     every value has exactly one accepted encoding.
@@ -205,22 +215,31 @@ requirements. Each violation is an error, never a skip:
     as rule 11 gives for integers. Go's normalization of out-of-range
     nanoseconds, and its loose duration payloads, both stay in lenient
     mode.
+13. a field present with the value the writer omits: an integer 0, `false`,
+    an empty string, `[]byte` or slice, Go's zero time. Fields the writer
+    always writes (`[N]byte`, nested structs, durations) may hold zero.
+
+With rules 3, 11, 12 and 13, a strict reader accepts exactly the writer's
+bytes, except for whole fields left out (an older writer) or added (a
+newer one). `compat/tests/vectors.rs` checks this on every vector.
 
 Then the deleg3 layer applies:
 - **`Critical`:** if any listed zid is greater than the highest zid the
-  reader knows for that struct, reject with `version`.
+  reader knows for that struct, reject with `version`. The generated code
+  does this for any struct whose zid-0 field is `Critical []uint16`.
 - **`Kind`:** it must equal the expected type code, or the error is
-  `version`.
+  `version`. This is the application's check (crusty's).
 
 Unknown zids that are not listed in `Critical` are skipped. That is how the
 schema evolves.
 
 ### 4.3 Borrowed decoding
 
-- `TBS`, `Body`, `Entry` and other opaque `[]byte` fields decode to
-  `&'a [u8]` slices borrowed from the input. There is no copy, and the
-  exact bytes remain available for signature checks and hashing.
-- Owned variants (`Vec<u8>`) exist for state the app stores.
+**Not in v1.** Generated structs own their data (`Vec<u8>`, `String`). An
+owned `Vec<u8>` holds exactly the input bytes, so `TBS` and `Body` fields
+can still be verified and hashed as received; the cost is one copy.
+`Reader::read_bin_borrowed` exists for hand-written code. Borrowed struct
+forms can be added to the generator if profiling shows the copies matter.
 
 ### 4.4 Rust types for time and duration
 
@@ -256,43 +275,72 @@ pub struct GoDuration(pub i64);
 
   `TestExtLenientRead` gives the expected results.
 
+### 4.5 Where Rust's lenient reader differs from Go's
+
+The lenient reader matches Go on every vector in `lenient.txt`. It
+differs, deliberately, in these cases only:
+
+1. **Invalid UTF-8 in a string:** Go accepts it; Rust rejects it (`Utf8`),
+   since a Rust `String` cannot hold it. The vectors mark these inputs
+   `utf8`.
+2. **Resource limits:** Rust rejects nesting deeper than 512 and slices
+   past the allocation budget (rule 10). Go has neither limit; it may run
+   out of memory instead.
+3. **A slice key repeated, shorter then longer:** on the third occurrence
+   Go reuses elements it hid when the slice shrank (`s[:n]` within
+   capacity); Rust starts from zero values. Only inputs with duplicate
+   keys reach this, and only struct elements with missing fields show it.
+
 ## 5. Code generation
 
-**Decision: extend the Go generator to emit Rust.** The alternative is a
-Rust derive macro over hand-written Rust structs.
+**Decision: the generator is Rust, and needs no Go.** `greenpack-gen`
+(binary `greenpack-rs`) parses the Go schema file itself: a lexer with Go's
+semicolon rules, and a parser for package, imports, `type` and `const`
+declarations (`var` and `func` are skipped). It applies greenpack's rules:
+- keys `fmt.Sprintf("%s_zid%02d_%s")`, or `%s__%s` without zids;
+- clues as in greenpack's `prim2clue` (`byte` is `byt`; named types and
+  structs are `rct`);
+- zids start at 0 with no gaps; either every field has one or none does;
+- `msg:"name"` renames; `msg:"-"` and negative zids exclude a field;
+  `struct{}` holds a zid. Excluded fields stay in Go's field table as
+  placeholders, at the end (or in place without zids), because Go's
+  missing-field arithmetic counts them;
+- unexported fields are ignored;
+- array lengths may be constant expressions (`iota`, `<<`, ...).
 
-- The Go file stays the only schema: there are no mirror structs to keep in
-  sync.
-- `greenpack -file delegate3_schema.go -rust ../src/wire3/gen.rs` reuses
-  greenpack's existing Go parser, zid checks and clue logic.
-- The emitter lives in a new `gen/rust/` package in the greenpack repo.
-  It refuses types outside section 2's table, with a clear error.
+It refuses anything outside section 2 with an error naming the field: for
+example `[]uint8` (greenpack writes it as an array of integers; `[]byte` is
+binary), pointers, maps, signed integers, floats, embedded fields.
+
+    greenpack-rs -file schema.go -o schema_gen.rs
 
 **Generated Rust per struct:**
-- a struct with borrowed (`'a`) and owned forms;
-- `encode(&self, out: &mut Vec<u8>)`;
-- `decode_strict(input: &'a [u8]) -> Result<(Self, &'a [u8])>` and a
-  top-level `decode_strict_all` that rejects trailing bytes;
-- `decode_lenient`, for tests only, behind a feature flag;
-- `const MAX_ZID: u16` and the exact key strings as `&'static [u8]`
-  constants;
-- a `match` on the key bytes, with no hashing and no allocation per key.
+- a struct with owned fields, `Clone, Debug, PartialEq, Eq` and `Default`
+  (derived, or written out when a field is `[u8; N]` with N > 32);
+- an implementation of `greenpack::Msg`: `encode`, `decode_into`, and a
+  `StructSchema` constant with the keys;
+- `NUM_ZIDS`;
+- exported unsigned constants (`KIND_CLIENT_HELLO`) and named types
+  (`pub type Kind = u8;`).
 
-**The runtime crate** (`crusty/greenpack-rs`, crate name `greenpack`):
-- msgpack primitives: read and write headers, unsigned integers, bool,
-  str, bin, and the `ext8` forms of `GoTime` and `GoDuration` (section 4.4);
-- key parsing and the strict-profile checks;
-- a skip function that skips an unknown value with the same bounds checks;
-- error types.
+**The runtime crate** (`greenpack/`):
+- the writer: shortest forms, as Go's `Append*`;
+- `Reader`, with both modes, and `StructDecoder`, the per-struct loop
+  that mirrors Go's generated `UnmarshalMsg`;
+- `decode_strict`, `decode_lenient`, `encode`;
+- key parsing, `GoTime`, `GoDuration`, errors.
 
-Its constraints:
+Its constraints, all met:
 - `no_std` + `alloc`, `#![forbid(unsafe_code)]`;
 - no panics on any input (fuzzed);
-- no recursion deeper than the limit;
-- no dependencies beyond `core` and `alloc`. In particular no `rmp`
-  (msgpack for Rust), whose acceptance rules we do not control.
+- bounded recursion;
+- no dependencies. It is written from greenpack's Go source and the
+  msgpack spec; no other msgpack implementation was used or consulted.
 
 ## 6. Changes needed in Go greenpack
+
+The bank side is Go, so Go needs the strict profile too. These changes
+are still to do; the Rust port does not depend on them.
 
 1. **Strict profile.** Generate an `UnmarshalMsgStrict` per type, or add a
    `RuntimeConfig.Strict` flag honored by the generated code. It enforces
@@ -300,10 +348,13 @@ Its constraints:
    - duplicate zids, `nil`, `bin` keys;
    - a known zid with a different key;
    - signed forms and non-shortest forms;
-   - UTF-8 validation, size limits and trailing bytes. It must not change the lenient path that other users rely on.
+   - UTF-8 validation, size limits and trailing bytes;
+   - zid order (rule 3) and present-but-empty fields (rule 13).
+
+   It must not change the lenient path that other users rely on.
 2. **Expose each struct's highest zid** (`MaxZid() int`) and its key
    strings, for the `Critical` check.
-3. **The Rust emitter** (section 5).
+3. ~~The Rust emitter~~: not needed; the generator is in Rust (section 5).
 4. **Truncation fix** (done in v0.544.0). Keep `TestReadExactBytesTruncated`
    in `msgp/`.
 5. Audit the other `Read*Bytes` functions in `msgp/read_bytes.go` for the
@@ -313,84 +364,57 @@ Its constraints:
 
 ## 7. Tests
 
-**Golden vectors (Go → Rust):**
-- A Go program under `crusty/deleg3/genvectors` builds, from a
-  deterministic seed, populated values of **every** schema type:
-  - one minimal (all empty);
-  - one maximal (every field set, long slices, 3-digit zids where present);
-  - several random.
-- It writes `crusty/test_vectors/greenpack/<Type>.json`, holding the
-  hex-encoded bytes and a JSON rendering of the values.
-- Rust decodes each one and compares the values field by field, then
-  re-encodes and compares the bytes. Both must be identical.
+`cargo test` runs everything without Go. The Go side only regenerates the
+vectors.
 
-Besides the schema's types, the vectors cover `gocompat.Times`:
-- zero time;
-- the Unix epoch;
-- pre-1970 instants;
-- `i64` extremes of seconds;
-- the largest allowed nanoseconds, 999999999;
-- negative, zero and extreme durations.
+**Vectors** (`test_vectors/greenpack/`, written by
+`go run ./gocompat/genvectors`):
+- `golden.txt`: Go's encoding of a zero, a fully populated and several
+  random values of every type in `gocompat/types.go` (every supported
+  field shape, named types, `struct{}`, `msg:"-"`, 101 fields for
+  three-digit zids, no-zid structs, time extremes) and of every deleg3
+  type.
+- `lenient.txt`: about 7,000 mutations of those (bit flips, interesting
+  bytes, truncations, deletions, insertions, splices), each with Go's
+  verdict and, if accepted, its trailing count and re-encoding.
 
-**Reverse vectors (Rust → Go):**
-- Rust writes the same structure of vectors from its own values.
-- A Go test decodes them with v0.544.0 and re-encodes, requiring identical
-  bytes.
+**Tests** (`compat/tests/`):
+- `vectors.rs`:
+  - golden vectors decode (both modes) and re-encode identically;
+  - the lenient reader gives Go's verdict, trailing count and
+    re-encoding on every mutation;
+  - strict acceptance implies Go's acceptance, no trailing bytes, and a
+    canonical encoding (the input is the re-encoding minus or plus whole
+    fields, at any depth), and the re-encoding is a fixed point;
+  - every prefix of every golden vector is rejected in both modes;
+  - the type registry covers the vectors.
+- `strict_rules.rs`: hand-built cases for each strict rule, with Go's
+  lenient verdict where it differs.
+- `budget.rs`: the allocation budget.
+- `regenerate.rs`: the committed generated code is current.
+- The `gocompat` Go tests pin time and duration bytes (`ext_test.go`).
 
-**Negative vectors:** one hand-built case per strict rule in section 4.2,
-plus:
-- every truncated prefix of each golden vector;
-- a duplicate zid with a different name;
-- `nil` in each field kind;
-- a `bin` key;
-- a signed integer form;
-- invalid UTF-8;
-- an over-long declared length;
-- a non-shortest integer, and a non-shortest map, array, `str` and `bin`
-  length;
-- every row of `TestGoLenientDecoding` (section 4.1), whose last column
-  gives the expected strict verdict.
+**Fuzzing:** `fuzz/` (`cargo +nightly fuzz run decode`, seeded by
+`fuzz/seed.sh`) decodes as any type in both modes and checks no panics,
+strict ⇒ lenient with the same value, and fixed points.
 
-Go strict and Rust strict must give the same verdict and the same error
-class on every one.
+**wasm:** the tests also pass on `wasm32-wasip1` under wasmtime (README).
 
-**Differential fuzzing:**
-- A `cargo fuzz` target decodes arbitrary bytes as each top-level type and
-  writes `(input, verdict, canonical re-encoding)` for interesting inputs
-  into a corpus directory.
-- A Go test replays that corpus with the Go strict decoder and fails on any
-  disagreement.
-- Go's native fuzzer runs the reverse direction. Its corpus stays in
-  `testdata/`, which the Go fuzzer owns; committed corpus seeds go in
-  `crusty/test_vectors/`.
-
-**Round-trip property:** for any value, `decode_strict(encode(v)) == v`.
-For any accepted input, `encode(decode_strict(b)) == b` holds only when `b`
-contains no unknown zids; with unknown zids, re-encoding drops them.
-
-**wasm:** run the vector tests under `wasm32-unknown-unknown` with
-wasmtime, as crusty does today.
+**Still to do:**
+- reverse vectors (Rust → Go) and a Go replay of the fuzz corpus, once Go
+  has the strict profile, so that Go strict and Rust strict are compared
+  directly;
+- port each row of rpc_hybrid's `TestGoLenientDecoding` as a vector.
 
 ## 8. Milestones
 
-1. **The runtime crate:**
-   - primitives, strict and lenient readers, skip, and writer;
-   - `GoTime` and `GoDuration`;
-   - unit tests against hand-written byte strings for every rule in
-     sections 3 and 4.
-2. **Go greenpack changes:**
-   - the strict profile, `MaxZid` and key constants;
-   - tests in the greenpack repo;
-   - a new tag, which the user cuts.
-3. **The Rust emitter in greenpack:**
-   - generate `crusty/src/wire3/gen.rs` from the schema;
-   - compile-check it under `no_std`.
-4. **Vectors and differential tests:**
-   - golden, reverse and negative vectors;
-   - the differential fuzz loop;
-   - both directions green against v0.544.0, or its successor.
+1. **The runtime crate:** done.
+2. **Go greenpack strict profile:** to do (section 6); the user tags.
+3. **The generator:** done, in Rust (section 5).
+4. **Vectors and differential tests:** Go → Rust done (section 7); Rust →
+   Go waits for 2.
 5. **Integration:**
-   - crusty's deleg3 code uses `wire3`;
+   - crusty depends on this crate and generates `wire3` from the schema;
    - the old `wire.rs` (cryptobyte) is deleted. There is no back-compat
      (deleg2 is gone).
 
@@ -402,13 +426,16 @@ wasmtime, as crusty does today.
 2. **`Critical` stays per struct.** A new field inside a nested struct is
    listed in that nested struct's own `Critical`, which every reader checks
    when decoding it. No path syntax is needed.
-3. **Generated code is committed,** both the Rust `gen.rs` and the Go
-   `delegate3_schema_gen.go`. A CI check, to be added in milestone 3,
-   regenerates both from the schema and fails if either changes.
+3. **Generated code is committed,** both Rust and Go. In this repository,
+   `compat/tests/regenerate.rs` fails if the Rust is stale; crusty should
+   do the same.
 4. **User-registered extensions wait for a Go generator fix.** Section 3,
    item 12 has the details. Time and duration are in v1.
-5. **Field names in the deleg3 schema are `[A-Za-z0-9]+`,** with no
-   underscores. Strict rule 2 can then parse any key, including unknown
-   future ones, by splitting on its last two underscores. Go greenpack
-   allows underscores in names, so this is a schema convention, enforced by
-   the generator's deleg3 mode.
+5. **Field names may contain underscores.** Keys are parsed from the right
+   (the clue, then `zid` and digits), which is unambiguous, so no schema
+   convention is needed.
+6. **Strict mode requires the writer's field order** (rule 3) and rejects
+   present-but-empty fields (rule 13). Both make the strict encoding
+   canonical. DELEGATE3.md §1.1 should list them too.
+7. **The lenient reader is always compiled,** not behind a feature: the
+   mode is a runtime flag, so it costs no generated code.
