@@ -119,7 +119,7 @@ CARGO_TARGET_WASM32_WASIP1_RUNNER="wasmtime run --dir=$R::$R" \
   cargo test -p greenpack -p greenpack-compat --target wasm32-wasip1 --tests
 ```
 
-## License
+----------
+Copyright (C) 2026 Jason E. Aten, Ph.D.
 
-MIT; see [LICENSE](LICENSE). Written from greenpack's Go source and the
-msgpack specification.
+License: MIT (see the LICENSE file).
