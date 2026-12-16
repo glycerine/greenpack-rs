@@ -27,7 +27,7 @@
 // Sizes of fixed arrays come from the single suite (DELEGATE3.md §1.4).
 package deleg3
 
-//go:generate greenpack
+//go:generate greenpack -strict
 
 // Type codes for the Kind field of top-level structs (DELEGATE3.md §17.3).
 // Kind fields are declared as plain uint8, so their keys carry the clue

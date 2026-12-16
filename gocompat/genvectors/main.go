@@ -1,4 +1,4 @@
-// Command genvectors records what Go greenpack v0.544.0 writes and accepts,
+// Command genvectors records what Go greenpack v0.545.0 writes and accepts,
 // for greenpack-rs's tests. Run from the repository root:
 //
 //	go run ./gocompat/genvectors -out test_vectors/greenpack
@@ -187,12 +187,30 @@ func main() {
 	out := flag.String("out", "test_vectors/greenpack", "output directory")
 	mutations := flag.Int("mutations", 60, "mutations per small golden vector")
 	maxMutate := flag.Int("max-mutate-len", 2048, "mutate golden vectors up to this length")
+	structural := flag.Int("structural", 30, "structural mutations per small golden vector")
 	flag.Parse()
 	if err := os.MkdirAll(*out, 0o755); err != nil {
 		panic(err)
 	}
 	var golden, lenient strings.Builder
 	r := rand.New(rand.NewSource(20261216))
+	rs := rand.New(rand.NewSource(20261217)) // structural mutations
+	record := func(e registry.Entry, m []byte) {
+		v := e.Make()
+		rest, err := v.UnmarshalMsg(m)
+		switch {
+		case err != nil:
+			fmt.Fprintf(&lenient, "%s %x err\n", e.Name, m)
+		case registry.HasBadUTF8(reflect.ValueOf(v).Elem()):
+			fmt.Fprintf(&lenient, "%s %x utf8\n", e.Name, m)
+		default:
+			re, err := v.MarshalMsg(nil)
+			if err != nil {
+				panic(err)
+			}
+			fmt.Fprintf(&lenient, "%s %x ok %d %s\n", e.Name, m, len(rest), hex.EncodeToString(re))
+		}
+	}
 	for _, e := range registry.All {
 		var inputs [][]byte
 		randoms := 4
@@ -223,24 +241,26 @@ func main() {
 				if !registry.Sane(m) {
 					continue
 				}
-				v := e.Make()
-				rest, err := v.UnmarshalMsg(m)
-				switch {
-				case err != nil:
-					fmt.Fprintf(&lenient, "%s %x err\n", e.Name, m)
-				case registry.HasBadUTF8(reflect.ValueOf(v).Elem()):
-					fmt.Fprintf(&lenient, "%s %x utf8\n", e.Name, m)
-				default:
-					re, err := v.MarshalMsg(nil)
-					if err != nil {
-						panic(err)
-					}
-					fmt.Fprintf(&lenient, "%s %x ok %d %s\n", e.Name, m, len(rest), hex.EncodeToString(re))
+				record(e, m)
+			}
+			for k := 0; k < *structural; k++ {
+				m := structMutate(rs, in)
+				if rs.Intn(3) == 0 {
+					m = structMutate(rs, m)
 				}
+				record(e, m)
 			}
 		}
 	}
-	for name, body := range map[string]string{"golden.txt": golden.String(), "lenient.txt": lenient.String()} {
+	// strict.txt: the strict decoder's verdict on each input above, one
+	// line per line of golden.txt then lenient.txt.
+	var strict strings.Builder
+	names, inputs := registry.VectorInputs(golden.String(), lenient.String())
+	for i, name := range names {
+		e, _ := registry.Lookup(name)
+		fmt.Fprintln(&strict, registry.StrictVerdict(e, inputs[i]))
+	}
+	for name, body := range map[string]string{"golden.txt": golden.String(), "lenient.txt": lenient.String(), "strict.txt": strict.String()} {
 		if err := os.WriteFile(filepath.Join(*out, name), []byte(body), 0o644); err != nil {
 			panic(err)
 		}

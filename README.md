@@ -6,12 +6,13 @@ stable field number (zid) and a type clue: `BankID_zid05_ary`. Fields can
 be added over time without breaking old readers.
 
 greenpack-rs stands alone: it needs no Go to build, generate code or run
-its tests. It writes **the same bytes** as Go greenpack v0.544.0, and reads
+its tests. It writes **the same bytes** as Go greenpack v0.545.0, and reads
 in two modes:
 
 - **strict**: the security profile. Exactly one encoding of each value is
   accepted, so a message cannot be re-encoded into a different byte string
-  with the same meaning ([PLAN.md](PLAN.md) §4.2).
+  with the same meaning ([PLAN.md](PLAN.md) §4.2). Go has the same
+  decoder: `greenpack -strict` generates `UnmarshalMsgStrict`.
 - **lenient**: accepts what Go greenpack's decoders accept, with the values
   they produce (§4.1; the few deliberate differences are in §4.5).
 
@@ -78,18 +79,19 @@ cargo test                       # everything, no Go needed
 go test ./gocompat/...           # Go reads Rust's vectors (Rust -> Go)
 ```
 
-Compatibility is tested both ways. Go → Rust: Go's encodings, and Go's
-verdicts on mutated inputs, in `golden.txt` and `lenient.txt`. Rust → Go:
-Rust's encodings of its own random values, and its verdicts on mutations of
-them, in `rust_golden.txt` and `rust_lenient.txt`. Regenerate the Rust ones
+Compatibility is tested both ways, for encoding and for both decoders.
+Go → Rust: Go's encodings, and Go's lenient and strict verdicts on mutated
+inputs, in `golden.txt`, `lenient.txt` and `strict.txt`. Rust → Go: Rust's
+encodings of its own random values, and its verdicts on mutations of them,
+in `rust_golden.txt`, `rust_lenient.txt` and `rust_strict.txt`. Regenerate the Rust ones
 after changing the Rust (a test fails if they are stale):
 
 ```sh
 cargo run -p greenpack-compat --example rust_vectors
 ```
 
-Regenerate the vectors (needs Go and greenpack v0.544.0's generated code,
-already committed in `gocompat/`):
+Regenerate the Go vectors (needs Go; the code `greenpack -strict` v0.545.0
+generated is committed in `gocompat/`):
 
 ```sh
 go run ./gocompat/genvectors -out test_vectors/greenpack

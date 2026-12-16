@@ -20,3 +20,4 @@ pub mod deleg3 {
 
 pub mod registry;
 pub mod rust_vectors;
+pub mod structmut;

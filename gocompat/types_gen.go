@@ -2498,6 +2498,424 @@ func (z *Every) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaEvery is Every's field table for strict decoding.
+var zstrictSchemaEvery = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_rct", "U8_zid02_u08", "U16_zid03_u16", "U32_zid04_u32", "U64_zid05_u64", "By_zid06_byt", "B_zid07_boo", "S_zid08_str", "Bin_zid09_bin", "Fix_zid10_ary", "Big_zid11_ary", "Empty_zid12_ary", "At_zid13_tim", "Dur_zid14_dur", "P_zid15_rct", "Ps_zid16_slc", "Bins_zid17_slc", "Hashes_zid18_slc", "Strs_zid19_slc", "Bools_zid20_slc", "U64s_zid21_slc", "Ats_zid22_slc", "Durs_zid23_slc", "Nested_zid24_slc", "", "other_zid26_u32", "L_zid27_rct", "Bl_zid28_rct", "H_zid29_rct", "Z_zid30_rct", "Kinds_zid31_slc", ""},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, true},
+	HasZids: true,
+	NumZids: 32,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Every, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Every) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Every from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Every) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Every{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEvery, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			{
+				var v uint8
+				v, bts, err = st.Uint8(bts)
+				if err != nil {
+					return
+				}
+				z.Kind = Kind(v)
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.U8, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.U8 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.U16, bts, err = st.Uint16(bts)
+			if err != nil {
+				return
+			}
+			if z.U16 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.U32, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.U32 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.U64, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.U64 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.By, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.By == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.B, bts, err = st.Bool(bts)
+			if err != nil {
+				return
+			}
+			if !z.B {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.S, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.S) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.Bin, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Bin) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			bts, err = st.Exact(bts, z.Fix[:])
+			if err != nil {
+				return
+			}
+			if len(z.Fix) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			bts, err = st.Exact(bts, z.Big[:])
+			if err != nil {
+				return
+			}
+			if len(z.Big) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 12:
+			bts, err = st.Exact(bts, z.Empty[:])
+			if err != nil {
+				return
+			}
+			if len(z.Empty) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 13:
+			z.At, bts, err = st.Time(bts)
+			if err != nil {
+				return
+			}
+			if z.At.IsZero() {
+				err = st.Present(key)
+				return
+			}
+		case 14:
+			z.Dur, bts, err = st.Duration(bts)
+			if err != nil {
+				return
+			}
+		case 15:
+			bts, err = z.P.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 16:
+			z.Ps, bts, err = msgp.MakeSlice[[]Pair](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Ps {
+				bts, err = z.Ps[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Ps) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 17:
+			z.Bins, bts, err = msgp.MakeSlice[[][]byte](st, bts)
+			if err != nil {
+				return
+			}
+			for zi3 := range z.Bins {
+				z.Bins[zi3], bts, err = st.Bytes(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Bins) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 18:
+			z.Hashes, bts, err = msgp.MakeSlice[[][32]byte](st, bts)
+			if err != nil {
+				return
+			}
+			for zi4 := range z.Hashes {
+				bts, err = st.Exact(bts, z.Hashes[zi4][:])
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Hashes) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 19:
+			z.Strs, bts, err = msgp.MakeSlice[[]string](st, bts)
+			if err != nil {
+				return
+			}
+			for zi5 := range z.Strs {
+				z.Strs[zi5], bts, err = st.String(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Strs) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 20:
+			z.Bools, bts, err = msgp.MakeSlice[[]bool](st, bts)
+			if err != nil {
+				return
+			}
+			for zi6 := range z.Bools {
+				z.Bools[zi6], bts, err = st.Bool(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Bools) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 21:
+			z.U64s, bts, err = msgp.MakeSlice[[]uint64](st, bts)
+			if err != nil {
+				return
+			}
+			for zi7 := range z.U64s {
+				z.U64s[zi7], bts, err = st.Uint64(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.U64s) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 22:
+			z.Ats, bts, err = msgp.MakeSlice[[]time.Time](st, bts)
+			if err != nil {
+				return
+			}
+			for zi8 := range z.Ats {
+				z.Ats[zi8], bts, err = st.Time(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Ats) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 23:
+			z.Durs, bts, err = msgp.MakeSlice[[]time.Duration](st, bts)
+			if err != nil {
+				return
+			}
+			for zi9 := range z.Durs {
+				z.Durs[zi9], bts, err = st.Duration(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Durs) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 24:
+			z.Nested, bts, err = msgp.MakeSlice[[][]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi10 := range z.Nested {
+				z.Nested[zi10], bts, err = msgp.MakeSlice[[]uint16](st, bts)
+				if err != nil {
+					return
+				}
+				for zi11 := range z.Nested[zi10] {
+					z.Nested[zi10][zi11], bts, err = st.Uint16(bts)
+					if err != nil {
+						return
+					}
+				}
+			}
+			if len(z.Nested) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 26:
+			z.Renamed, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Renamed == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 27:
+			{
+				var v string
+				v, bts, err = st.String(bts)
+				if err != nil {
+					return
+				}
+				z.L = Label(v)
+			}
+			if len(z.L) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 28:
+			{
+				var v []byte
+				v, bts, err = st.Bytes(bts)
+				if err != nil {
+					return
+				}
+				z.Bl = Blob(v)
+			}
+			if len(z.Bl) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 29:
+			bts, err = st.Exact(bts, z.H[:])
+			if err != nil {
+				return
+			}
+			if len(z.H) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 30:
+			z.Z, bts, err = msgp.MakeSlice[Zids](st, bts)
+			if err != nil {
+				return
+			}
+			for zi12 := range z.Z {
+				z.Z[zi12], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Z) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 31:
+			z.Kinds, bts, err = msgp.MakeSlice[[]Kind](st, bts)
+			if err != nil {
+				return
+			}
+			for zi13 := range z.Kinds {
+				{
+					var v uint8
+					v, bts, err = st.Uint8(bts)
+					if err != nil {
+						return
+					}
+					z.Kinds[zi13] = Kind(v)
+				}
+			}
+			if len(z.Kinds) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 32); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *Hash) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -3345,6 +3763,79 @@ func (z *NoZids) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaNoZids is NoZids's field table for strict decoding.
+var zstrictSchemaNoZids = msgp.StrictSchema{
+	Keys:    []string{"A__u08", "S__str", "P__rct"},
+	Skip:    []bool{false, false, false},
+	HasZids: false,
+	NumZids: 0,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one NoZids, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *NoZids) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one NoZids from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *NoZids) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = NoZids{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaNoZids, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.A, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.A == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.S, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.S) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = z.P.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *Outer) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -3954,6 +4445,81 @@ func (z *Outer) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaOuter is Outer's field table for strict decoding.
+var zstrictSchemaOuter = msgp.StrictSchema{
+	Keys:    []string{"E_zid00_rct", "Es_zid01_slc", "T_zid02_rct"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Outer, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Outer) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Outer from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Outer) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Outer{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaOuter, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			bts, err = z.E.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 1:
+			z.Es, bts, err = msgp.MakeSlice[[]Every](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Es {
+				bts, err = z.Es[zi1].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Es) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = z.T.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *Pair) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -4275,6 +4841,74 @@ func (z *Pair) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaPair is Pair's field table for strict decoding.
+var zstrictSchemaPair = msgp.StrictSchema{
+	Keys:    []string{"A_zid00_u08", "S_zid01_str"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Pair, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Pair) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Pair from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Pair) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Pair{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaPair, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.A, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.A == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.S, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.S) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *Times) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -4593,6 +5227,70 @@ func (z *Times) Gstring() (r string) {
 	r += fmt.Sprintf(" At: %v,\n", z.At)
 	r += fmt.Sprintf("Dur: %v,\n", z.Dur)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaTimes is Times's field table for strict decoding.
+var zstrictSchemaTimes = msgp.StrictSchema{
+	Keys:    []string{"At_zid00_tim", "Dur_zid01_dur"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Times, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Times) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Times from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Times) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Times{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTimes, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.At, bts, err = st.Time(bts)
+			if err != nil {
+				return
+			}
+			if z.At.IsZero() {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Dur, bts, err = st.Duration(bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	o = bts
 	return
 }
 
@@ -8478,6 +9176,965 @@ func (z *Wide) Gstring() (r string) {
 	r += fmt.Sprintf(" F99: %v,\n", z.F99)
 	r += fmt.Sprintf("F100: %v,\n", z.F100)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaWide is Wide's field table for strict decoding.
+var zstrictSchemaWide = msgp.StrictSchema{
+	Keys:    []string{"F0_zid00_u08", "F1_zid01_u08", "F2_zid02_u08", "F3_zid03_u08", "F4_zid04_u08", "F5_zid05_u08", "F6_zid06_u08", "F7_zid07_u08", "F8_zid08_u08", "F9_zid09_u08", "F10_zid10_u08", "F11_zid11_u08", "F12_zid12_u08", "F13_zid13_u08", "F14_zid14_u08", "F15_zid15_u08", "F16_zid16_u08", "F17_zid17_u08", "F18_zid18_u08", "F19_zid19_u08", "F20_zid20_u08", "F21_zid21_u08", "F22_zid22_u08", "F23_zid23_u08", "F24_zid24_u08", "F25_zid25_u08", "F26_zid26_u08", "F27_zid27_u08", "F28_zid28_u08", "F29_zid29_u08", "F30_zid30_u08", "F31_zid31_u08", "F32_zid32_u08", "F33_zid33_u08", "F34_zid34_u08", "F35_zid35_u08", "F36_zid36_u08", "F37_zid37_u08", "F38_zid38_u08", "F39_zid39_u08", "F40_zid40_u08", "F41_zid41_u08", "F42_zid42_u08", "F43_zid43_u08", "F44_zid44_u08", "F45_zid45_u08", "F46_zid46_u08", "F47_zid47_u08", "F48_zid48_u08", "F49_zid49_u08", "F50_zid50_u08", "F51_zid51_u08", "F52_zid52_u08", "F53_zid53_u08", "F54_zid54_u08", "F55_zid55_u08", "F56_zid56_u08", "F57_zid57_u08", "F58_zid58_u08", "F59_zid59_u08", "F60_zid60_u08", "F61_zid61_u08", "F62_zid62_u08", "F63_zid63_u08", "F64_zid64_u08", "F65_zid65_u08", "F66_zid66_u08", "F67_zid67_u08", "F68_zid68_u08", "F69_zid69_u08", "F70_zid70_u08", "F71_zid71_u08", "F72_zid72_u08", "F73_zid73_u08", "F74_zid74_u08", "F75_zid75_u08", "F76_zid76_u08", "F77_zid77_u08", "F78_zid78_u08", "F79_zid79_u08", "F80_zid80_u08", "F81_zid81_u08", "F82_zid82_u08", "F83_zid83_u08", "F84_zid84_u08", "F85_zid85_u08", "F86_zid86_u08", "F87_zid87_u08", "F88_zid88_u08", "F89_zid89_u08", "F90_zid90_u08", "F91_zid91_u08", "F92_zid92_u08", "F93_zid93_u08", "F94_zid94_u08", "F95_zid95_u08", "F96_zid96_u08", "F97_zid97_u08", "F98_zid98_u08", "F99_zid99_u08", "F100_zid100_u08"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 101,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Wide, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Wide) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Wide from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Wide) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Wide{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaWide, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.F0, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F0 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.F1, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F1 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.F2, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F2 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.F3, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F3 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.F4, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F4 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.F5, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F5 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.F6, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F6 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.F7, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F7 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.F8, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F8 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.F9, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F9 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			z.F10, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F10 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			z.F11, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F11 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 12:
+			z.F12, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F12 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 13:
+			z.F13, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F13 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 14:
+			z.F14, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F14 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 15:
+			z.F15, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F15 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 16:
+			z.F16, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F16 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 17:
+			z.F17, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F17 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 18:
+			z.F18, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F18 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 19:
+			z.F19, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F19 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 20:
+			z.F20, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F20 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 21:
+			z.F21, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F21 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 22:
+			z.F22, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F22 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 23:
+			z.F23, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F23 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 24:
+			z.F24, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F24 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 25:
+			z.F25, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F25 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 26:
+			z.F26, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F26 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 27:
+			z.F27, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F27 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 28:
+			z.F28, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F28 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 29:
+			z.F29, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F29 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 30:
+			z.F30, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F30 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 31:
+			z.F31, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F31 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 32:
+			z.F32, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F32 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 33:
+			z.F33, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F33 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 34:
+			z.F34, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F34 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 35:
+			z.F35, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F35 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 36:
+			z.F36, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F36 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 37:
+			z.F37, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F37 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 38:
+			z.F38, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F38 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 39:
+			z.F39, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F39 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 40:
+			z.F40, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F40 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 41:
+			z.F41, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F41 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 42:
+			z.F42, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F42 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 43:
+			z.F43, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F43 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 44:
+			z.F44, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F44 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 45:
+			z.F45, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F45 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 46:
+			z.F46, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F46 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 47:
+			z.F47, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F47 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 48:
+			z.F48, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F48 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 49:
+			z.F49, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F49 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 50:
+			z.F50, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F50 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 51:
+			z.F51, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F51 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 52:
+			z.F52, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F52 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 53:
+			z.F53, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F53 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 54:
+			z.F54, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F54 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 55:
+			z.F55, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F55 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 56:
+			z.F56, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F56 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 57:
+			z.F57, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F57 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 58:
+			z.F58, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F58 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 59:
+			z.F59, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F59 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 60:
+			z.F60, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F60 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 61:
+			z.F61, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F61 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 62:
+			z.F62, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F62 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 63:
+			z.F63, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F63 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 64:
+			z.F64, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F64 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 65:
+			z.F65, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F65 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 66:
+			z.F66, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F66 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 67:
+			z.F67, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F67 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 68:
+			z.F68, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F68 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 69:
+			z.F69, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F69 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 70:
+			z.F70, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F70 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 71:
+			z.F71, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F71 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 72:
+			z.F72, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F72 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 73:
+			z.F73, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F73 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 74:
+			z.F74, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F74 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 75:
+			z.F75, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F75 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 76:
+			z.F76, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F76 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 77:
+			z.F77, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F77 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 78:
+			z.F78, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F78 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 79:
+			z.F79, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F79 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 80:
+			z.F80, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F80 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 81:
+			z.F81, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F81 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 82:
+			z.F82, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F82 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 83:
+			z.F83, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F83 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 84:
+			z.F84, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F84 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 85:
+			z.F85, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F85 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 86:
+			z.F86, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F86 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 87:
+			z.F87, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F87 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 88:
+			z.F88, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F88 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 89:
+			z.F89, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F89 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 90:
+			z.F90, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F90 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 91:
+			z.F91, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F91 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 92:
+			z.F92, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F92 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 93:
+			z.F93, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F93 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 94:
+			z.F94, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F94 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 95:
+			z.F95, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F95 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 96:
+			z.F96, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F96 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 97:
+			z.F97, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F97 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 98:
+			z.F98, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F98 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 99:
+			z.F99, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F99 == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 100:
+			z.F100, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.F100 == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	o = bts
 	return
 }
 

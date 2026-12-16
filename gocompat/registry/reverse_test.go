@@ -126,3 +126,53 @@ func TestRustLenientMatchesGo(t *testing.T) {
 		t.Fatalf("corpus too small: %v", counts)
 	}
 }
+
+func readVectors(t *testing.T, file string) string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("..", "..", "test_vectors", "greenpack", file))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+// checkStrict compares Go's strict verdict on each input of the input
+// files with the line of the verdict file.
+func checkStrict(t *testing.T, verdicts string, inputFiles ...string) {
+	t.Helper()
+	var bodies []string
+	for _, f := range inputFiles {
+		bodies = append(bodies, readVectors(t, f))
+	}
+	names, inputs := VectorInputs(bodies...)
+	want := strings.Split(strings.TrimRight(readVectors(t, verdicts), "\n"), "\n")
+	if len(want) != len(inputs) {
+		t.Fatalf("%s has %d lines for %d inputs: regenerate it", verdicts, len(want), len(inputs))
+	}
+	ok := 0
+	for i, name := range names {
+		e := entry(t, name)
+		if got := StrictVerdict(e, inputs[i]); got != want[i] {
+			t.Fatalf("%s %x\n %s: %s\n go: %s", name, inputs[i], verdicts, want[i], got)
+		}
+		if strings.HasPrefix(want[i], "ok") {
+			ok++
+		}
+	}
+	if ok < 1000 || len(inputs)-ok < 5000 {
+		t.Fatalf("corpus too small: %d accepted of %d", ok, len(inputs))
+	}
+}
+
+// TestRustStrictMatchesGo (Rust → Go, strict): on every input Rust wrote,
+// Go's UnmarshalMsgStrict gives Rust's strict verdict: the same value, or
+// the same error kind at the same offset.
+func TestRustStrictMatchesGo(t *testing.T) {
+	checkStrict(t, "rust_strict.txt", "rust_golden.txt", "rust_lenient.txt")
+}
+
+// TestGoStrictVectorsCurrent: strict.txt is what Go's strict decoder says
+// now (genvectors wrote it); Rust's strict_matches_go compares against it.
+func TestGoStrictVectorsCurrent(t *testing.T) {
+	checkStrict(t, "strict.txt", "golden.txt", "lenient.txt")
+}

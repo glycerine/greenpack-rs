@@ -1,8 +1,9 @@
 # greenpack-rs: plan for a Rust port of greenpack
 
-Status, 2026-12-16: milestones 1, 3 and 4 are implemented (section 8). The
-Go strict mode (section 6) and crusty's integration remain. The README
-covers usage.
+Status, 2026-12-16: milestones 1 to 4 are implemented (section 8): Go
+greenpack v0.545.0 has the strict profile (`greenpack -strict`), and Go
+and Rust are compared in both directions, in both modes. crusty's
+integration remains. The README covers usage.
 
 ## 1. Why
 
@@ -20,9 +21,11 @@ directly. The client core, `crusty` (Rust, `no_std` + `alloc`,
 Any difference between the two decoders is a security bug: a parser
 differential.
 
-**Reference implementation:** greenpack **v0.544.0** (commit `4bbf5a9`).
-It includes the fix for truncated fixed-size arrays. All compatibility
-tests pin this version, and the version is bumped deliberately.
+**Reference implementation:** greenpack **v0.545.0** (commit `0f4a604`).
+Its writer and lenient decoder are v0.544.0's, which this plan cites
+below; v0.545.0 adds the strict profile (`greenpack -strict`,
+`msgp/strict.go`). All compatibility tests pin this version, and the
+version is bumped deliberately.
 
 ## 2. Scope
 
@@ -341,21 +344,17 @@ Its constraints, all met:
 
 ## 6. Changes needed in Go greenpack
 
-The bank side is Go, so Go needs the strict profile too. These changes
-are still to do; the Rust port does not depend on them.
+The bank side is Go, so Go needs the strict profile too.
 
-1. **Strict profile.** Generate an `UnmarshalMsgStrict` per type, or add a
-   `RuntimeConfig.Strict` flag honored by the generated code. It enforces
-   section 4.2:
-   - duplicate zids, `nil`, `bin` keys;
-   - a known zid with a different key;
-   - signed forms and non-shortest forms;
-   - UTF-8 validation, size limits and trailing bytes;
-   - zid order (rule 3) and present-but-empty fields (rule 13).
-
-   It must not change the lenient path that other users rely on.
-2. **Expose each struct's highest zid** (`MaxZid() int`) and its key
-   strings, for the `Critical` check.
+1. **Strict profile** (done in v0.545.0). `greenpack -strict` generates
+   `UnmarshalMsgStrict` (and `UnmarshalMsgStrictState`, for nesting) per
+   struct, beside the unchanged lenient `UnmarshalMsg`. The runtime is
+   `msgp/strict.go`, a port of this crate's strict reader: same rules,
+   same error kinds and offsets. Present-but-empty fields are tested with
+   the writer's own emptiness test.
+2. **The `Critical` check** (done in v0.545.0): the generated strict
+   decoder checks a struct's `Critical []uint16` at zid 0 against its
+   zid count.
 3. ~~The Rust emitter~~: not needed; the generator is in Rust (section 5).
 4. **Truncation fix** (done in v0.544.0). Keep `TestReadExactBytesTruncated`
    in `msgp/`.
@@ -376,9 +375,16 @@ vectors.
   field shape, named types, `struct{}`, `msg:"-"`, 101 fields for
   three-digit zids, no-zid structs, time extremes) and of every deleg3
   type.
-- `lenient.txt`: about 7,000 mutations of those (bit flips, interesting
-  bytes, truncations, deletions, insertions, splices), each with Go's
-  verdict and, if accepted, its trailing count and re-encoding.
+- `lenient.txt`: about 11,600 mutations of those, each with Go's verdict
+  and, if accepted, its trailing count and re-encoding. Byte mutations
+  (bit flips, interesting bytes, truncations, deletions, insertions,
+  splices), and structural ones (`genvectors/structmut.go`: parse the
+  msgpack tree, then widen an integer or length, swap, repeat or delete
+  a field, empty it, nil it, or add an unknown key), which make
+  well-formed inputs that only the strict rules reject.
+- `strict.txt`: Go's strict verdict on each input of `golden.txt` then
+  `lenient.txt`, one line each: `ok =` (re-encodes to the input), `ok
+  <hex>` (to that), or `err <kind> <offset>`.
 
 **Tests** (`compat/tests/`):
 - `vectors.rs`:
@@ -388,6 +394,8 @@ vectors.
   - strict acceptance implies Go's acceptance, no trailing bytes, and a
     canonical encoding (the input is the re-encoding minus or plus whole
     fields, at any depth), and the re-encoding is a fixed point;
+  - the strict reader gives Go's strict verdict (`strict.txt`) on every
+    input: the same value, or the same error kind at the same offset;
   - every prefix of every golden vector is rejected in both modes;
   - the type registry covers the vectors.
 - `strict_rules.rs`: hand-built cases for each strict rule, with Go's
@@ -398,13 +406,16 @@ vectors.
 
 **Rust → Go:** Rust builds its own values (runtime feature `random`;
 generated with `greenpack-rs -random`) and writes
-`test_vectors/greenpack/rust_golden.txt` and `rust_lenient.txt` (same
-formats, Rust's encodings and Rust's lenient verdicts on its own
-mutations), via `cargo run -p greenpack-compat --example rust_vectors`.
-`compat/tests/rust_vectors.rs` fails if they are stale, and
+`test_vectors/greenpack/rust_golden.txt`, `rust_lenient.txt` and
+`rust_strict.txt` (same formats: Rust's encodings, and Rust's lenient and
+strict verdicts on its own byte and structural mutations,
+`compat/src/structmut.rs`), via `cargo run -p greenpack-compat --example
+rust_vectors`. `compat/tests/rust_vectors.rs` fails if they are stale, and
 `gocompat/registry/reverse_test.go` (`go test ./gocompat/...`) checks that
-Go decodes every Rust encoding and re-encodes the same bytes, and gives
-Rust's verdict, trailing count and value on every mutation. This found
+Go decodes every Rust encoding and re-encodes the same bytes, gives Rust's
+lenient verdict, trailing count and value on every mutation, and gives
+Rust's strict verdict (value, or error kind and offset) on every input.
+It also checks that `strict.txt` is current. This found
 that Rust's lenient reader stopped at invalid UTF-8 where Go read on to a
 later error (§4.5, item 1, now fixed).
 
@@ -415,18 +426,15 @@ strict ⇒ lenient with the same value, and fixed points.
 **wasm:** the tests also pass on `wasm32-wasip1` under wasmtime (README).
 
 **Still to do:**
-- a Go replay of the strict vectors once Go has the strict profile, so
-  that Go strict and Rust strict are compared directly;
 - port each row of rpc_hybrid's `TestGoLenientDecoding` as a vector.
 
 ## 8. Milestones
 
 1. **The runtime crate:** done.
-2. **Go greenpack strict profile:** to do (section 6); the user tags.
+2. **Go greenpack strict profile:** done in v0.545.0 (section 6).
 3. **The generator:** done, in Rust (section 5).
-4. **Vectors and differential tests:** both directions done for encoding
-   and lenient decoding (section 7); comparing the two strict decoders
-   waits for 2.
+4. **Vectors and differential tests:** done in both directions, for
+   encoding and for lenient and strict decoding (section 7).
 5. **Integration:**
    - crusty depends on this crate and generates `wire3` from the schema;
    - the old `wire.rs` (cryptobyte) is deleted. There is no back-compat

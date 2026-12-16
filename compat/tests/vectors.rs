@@ -1,4 +1,4 @@
-//! Rust greenpack against what Go greenpack v0.544.0 wrote and accepted
+//! Rust greenpack against what Go greenpack v0.545.0 wrote and accepted
 //! (test_vectors/greenpack, made by gocompat/genvectors).
 
 mod common;
@@ -232,4 +232,29 @@ fn every_prefix_rejected() {
 
 fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
+/// Go → Rust, strict: on every input of golden.txt and lenient.txt, Rust's
+/// strict decoder gives Go's verdict (strict.txt, from greenpack -strict):
+/// the same value, or the same error kind at the same offset.
+#[test]
+fn strict_matches_go() {
+    let read = |f: &str| {
+        std::fs::read_to_string(format!(
+            "{}/../test_vectors/greenpack/{f}",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap()
+    };
+    let inputs = greenpack_compat::rust_vectors::vector_inputs(&[&read("golden.txt"), &read("lenient.txt")]);
+    let want = read("strict.txt");
+    let want: Vec<&str> = want.lines().collect();
+    assert_eq!(inputs.len(), want.len(), "strict.txt is stale: run genvectors");
+    let mut ok = 0;
+    for ((name, input), want) in inputs.iter().zip(want) {
+        let got = greenpack_compat::rust_vectors::strict_verdict(name, input);
+        assert!(got == want, "{name} {}\n go   {want}\n rust {got}", hex(input));
+        ok += want.starts_with("ok") as usize;
+    }
+    assert!(ok > 1000 && inputs.len() - ok > 5000, "corpus too small");
 }

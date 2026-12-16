@@ -67,6 +67,25 @@ func BenchmarkUnmarshalBranchEnrollAuthTBS(b *testing.B) {
 	}
 }
 
+func TestStrictBranchEnrollAuthTBS(t *testing.T) {
+	v := BranchEnrollAuthTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w BranchEnrollAuthTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeBranchEnrollAuthTBS(t *testing.T) {
 	v := BranchEnrollAuthTBS{}
 	var buf bytes.Buffer
@@ -180,6 +199,25 @@ func BenchmarkUnmarshalBranchEnrollConfirmTBS(b *testing.B) {
 	}
 }
 
+func TestStrictBranchEnrollConfirmTBS(t *testing.T) {
+	v := BranchEnrollConfirmTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w BranchEnrollConfirmTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeBranchEnrollConfirmTBS(t *testing.T) {
 	v := BranchEnrollConfirmTBS{}
 	var buf bytes.Buffer
@@ -293,6 +331,25 @@ func BenchmarkUnmarshalCallAttestationTBS(b *testing.B) {
 	}
 }
 
+func TestStrictCallAttestationTBS(t *testing.T) {
+	v := CallAttestationTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w CallAttestationTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeCallAttestationTBS(t *testing.T) {
 	v := CallAttestationTBS{}
 	var buf bytes.Buffer
@@ -406,6 +463,25 @@ func BenchmarkUnmarshalCallEndTBS(b *testing.B) {
 	}
 }
 
+func TestStrictCallEndTBS(t *testing.T) {
+	v := CallEndTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w CallEndTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeCallEndTBS(t *testing.T) {
 	v := CallEndTBS{}
 	var buf bytes.Buffer
@@ -519,6 +595,25 @@ func BenchmarkUnmarshalCallRef(b *testing.B) {
 	}
 }
 
+func TestStrictCallRef(t *testing.T) {
+	v := CallRef{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w CallRef
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeCallRef(t *testing.T) {
 	v := CallRef{}
 	var buf bytes.Buffer
@@ -632,6 +727,25 @@ func BenchmarkUnmarshalCapabilityEntry(b *testing.B) {
 	}
 }
 
+func TestStrictCapabilityEntry(t *testing.T) {
+	v := CapabilityEntry{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w CapabilityEntry
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeCapabilityEntry(t *testing.T) {
 	v := CapabilityEntry{}
 	var buf bytes.Buffer
@@ -745,6 +859,25 @@ func BenchmarkUnmarshalClientFinish(b *testing.B) {
 	}
 }
 
+func TestStrictClientFinish(t *testing.T) {
+	v := ClientFinish{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ClientFinish
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeClientFinish(t *testing.T) {
 	v := ClientFinish{}
 	var buf bytes.Buffer
@@ -858,6 +991,25 @@ func BenchmarkUnmarshalClientFinishBody(b *testing.B) {
 	}
 }
 
+func TestStrictClientFinishBody(t *testing.T) {
+	v := ClientFinishBody{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ClientFinishBody
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeClientFinishBody(t *testing.T) {
 	v := ClientFinishBody{}
 	var buf bytes.Buffer
@@ -971,6 +1123,25 @@ func BenchmarkUnmarshalClientHello(b *testing.B) {
 	}
 }
 
+func TestStrictClientHello(t *testing.T) {
+	v := ClientHello{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ClientHello
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeClientHello(t *testing.T) {
 	v := ClientHello{}
 	var buf bytes.Buffer
@@ -1084,6 +1255,25 @@ func BenchmarkUnmarshalConsistencyProof(b *testing.B) {
 	}
 }
 
+func TestStrictConsistencyProof(t *testing.T) {
+	v := ConsistencyProof{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ConsistencyProof
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeConsistencyProof(t *testing.T) {
 	v := ConsistencyProof{}
 	var buf bytes.Buffer
@@ -1197,6 +1387,25 @@ func BenchmarkUnmarshalControlMsg(b *testing.B) {
 	}
 }
 
+func TestStrictControlMsg(t *testing.T) {
+	v := ControlMsg{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ControlMsg
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeControlMsg(t *testing.T) {
 	v := ControlMsg{}
 	var buf bytes.Buffer
@@ -1310,6 +1519,25 @@ func BenchmarkUnmarshalDaEvidenceTBS(b *testing.B) {
 	}
 }
 
+func TestStrictDaEvidenceTBS(t *testing.T) {
+	v := DaEvidenceTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DaEvidenceTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDaEvidenceTBS(t *testing.T) {
 	v := DaEvidenceTBS{}
 	var buf bytes.Buffer
@@ -1423,6 +1651,25 @@ func BenchmarkUnmarshalDeviceCredential(b *testing.B) {
 	}
 }
 
+func TestStrictDeviceCredential(t *testing.T) {
+	v := DeviceCredential{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DeviceCredential
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDeviceCredential(t *testing.T) {
 	v := DeviceCredential{}
 	var buf bytes.Buffer
@@ -1536,6 +1783,25 @@ func BenchmarkUnmarshalDeviceEnrollment(b *testing.B) {
 	}
 }
 
+func TestStrictDeviceEnrollment(t *testing.T) {
+	v := DeviceEnrollment{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DeviceEnrollment
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDeviceEnrollment(t *testing.T) {
 	v := DeviceEnrollment{}
 	var buf bytes.Buffer
@@ -1649,6 +1915,25 @@ func BenchmarkUnmarshalDeviceList(b *testing.B) {
 	}
 }
 
+func TestStrictDeviceList(t *testing.T) {
+	v := DeviceList{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DeviceList
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDeviceList(t *testing.T) {
 	v := DeviceList{}
 	var buf bytes.Buffer
@@ -1762,6 +2047,25 @@ func BenchmarkUnmarshalDeviceRevoke(b *testing.B) {
 	}
 }
 
+func TestStrictDeviceRevoke(t *testing.T) {
+	v := DeviceRevoke{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DeviceRevoke
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDeviceRevoke(t *testing.T) {
 	v := DeviceRevoke{}
 	var buf bytes.Buffer
@@ -1875,6 +2179,25 @@ func BenchmarkUnmarshalDeviceRevokeTBS(b *testing.B) {
 	}
 }
 
+func TestStrictDeviceRevokeTBS(t *testing.T) {
+	v := DeviceRevokeTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DeviceRevokeTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDeviceRevokeTBS(t *testing.T) {
 	v := DeviceRevokeTBS{}
 	var buf bytes.Buffer
@@ -1988,6 +2311,25 @@ func BenchmarkUnmarshalDeviceSigned(b *testing.B) {
 	}
 }
 
+func TestStrictDeviceSigned(t *testing.T) {
+	v := DeviceSigned{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w DeviceSigned
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeDeviceSigned(t *testing.T) {
 	v := DeviceSigned{}
 	var buf bytes.Buffer
@@ -2101,6 +2443,25 @@ func BenchmarkUnmarshalEnrollApprovalTBS(b *testing.B) {
 	}
 }
 
+func TestStrictEnrollApprovalTBS(t *testing.T) {
+	v := EnrollApprovalTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w EnrollApprovalTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeEnrollApprovalTBS(t *testing.T) {
 	v := EnrollApprovalTBS{}
 	var buf bytes.Buffer
@@ -2214,6 +2575,25 @@ func BenchmarkUnmarshalEnrollFinishBody(b *testing.B) {
 	}
 }
 
+func TestStrictEnrollFinishBody(t *testing.T) {
+	v := EnrollFinishBody{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w EnrollFinishBody
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeEnrollFinishBody(t *testing.T) {
 	v := EnrollFinishBody{}
 	var buf bytes.Buffer
@@ -2327,6 +2707,25 @@ func BenchmarkUnmarshalEnrollPrompt(b *testing.B) {
 	}
 }
 
+func TestStrictEnrollPrompt(t *testing.T) {
+	v := EnrollPrompt{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w EnrollPrompt
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeEnrollPrompt(t *testing.T) {
 	v := EnrollPrompt{}
 	var buf bytes.Buffer
@@ -2440,6 +2839,25 @@ func BenchmarkUnmarshalEnrollQR(b *testing.B) {
 	}
 }
 
+func TestStrictEnrollQR(t *testing.T) {
+	v := EnrollQR{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w EnrollQR
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeEnrollQR(t *testing.T) {
 	v := EnrollQR{}
 	var buf bytes.Buffer
@@ -2553,6 +2971,25 @@ func BenchmarkUnmarshalEvidence(b *testing.B) {
 	}
 }
 
+func TestStrictEvidence(t *testing.T) {
+	v := Evidence{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w Evidence
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeEvidence(t *testing.T) {
 	v := Evidence{}
 	var buf bytes.Buffer
@@ -2666,6 +3103,25 @@ func BenchmarkUnmarshalEvidenceMac(b *testing.B) {
 	}
 }
 
+func TestStrictEvidenceMac(t *testing.T) {
+	v := EvidenceMac{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w EvidenceMac
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeEvidenceMac(t *testing.T) {
 	v := EvidenceMac{}
 	var buf bytes.Buffer
@@ -2779,6 +3235,25 @@ func BenchmarkUnmarshalFetchRequest(b *testing.B) {
 	}
 }
 
+func TestStrictFetchRequest(t *testing.T) {
+	v := FetchRequest{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w FetchRequest
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeFetchRequest(t *testing.T) {
 	v := FetchRequest{}
 	var buf bytes.Buffer
@@ -2892,6 +3367,25 @@ func BenchmarkUnmarshalFingerprintSet(b *testing.B) {
 	}
 }
 
+func TestStrictFingerprintSet(t *testing.T) {
+	v := FingerprintSet{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w FingerprintSet
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeFingerprintSet(t *testing.T) {
 	v := FingerprintSet{}
 	var buf bytes.Buffer
@@ -3005,6 +3499,25 @@ func BenchmarkUnmarshalHeartbeatRequest(b *testing.B) {
 	}
 }
 
+func TestStrictHeartbeatRequest(t *testing.T) {
+	v := HeartbeatRequest{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w HeartbeatRequest
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeHeartbeatRequest(t *testing.T) {
 	v := HeartbeatRequest{}
 	var buf bytes.Buffer
@@ -3118,6 +3631,25 @@ func BenchmarkUnmarshalIdpEvidenceTBS(b *testing.B) {
 	}
 }
 
+func TestStrictIdpEvidenceTBS(t *testing.T) {
+	v := IdpEvidenceTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w IdpEvidenceTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeIdpEvidenceTBS(t *testing.T) {
 	v := IdpEvidenceTBS{}
 	var buf bytes.Buffer
@@ -3231,6 +3763,25 @@ func BenchmarkUnmarshalInclusionProof(b *testing.B) {
 	}
 }
 
+func TestStrictInclusionProof(t *testing.T) {
+	v := InclusionProof{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w InclusionProof
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeInclusionProof(t *testing.T) {
 	v := InclusionProof{}
 	var buf bytes.Buffer
@@ -3344,6 +3895,25 @@ func BenchmarkUnmarshalLogEntry(b *testing.B) {
 	}
 }
 
+func TestStrictLogEntry(t *testing.T) {
+	v := LogEntry{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w LogEntry
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeLogEntry(t *testing.T) {
 	v := LogEntry{}
 	var buf bytes.Buffer
@@ -3457,6 +4027,25 @@ func BenchmarkUnmarshalLogged(b *testing.B) {
 	}
 }
 
+func TestStrictLogged(t *testing.T) {
+	v := Logged{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w Logged
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeLogged(t *testing.T) {
 	v := Logged{}
 	var buf bytes.Buffer
@@ -3570,6 +4159,25 @@ func BenchmarkUnmarshalNodeSig(b *testing.B) {
 	}
 }
 
+func TestStrictNodeSig(t *testing.T) {
+	v := NodeSig{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w NodeSig
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeNodeSig(t *testing.T) {
 	v := NodeSig{}
 	var buf bytes.Buffer
@@ -3683,6 +4291,25 @@ func BenchmarkUnmarshalPseudonymCommit(b *testing.B) {
 	}
 }
 
+func TestStrictPseudonymCommit(t *testing.T) {
+	v := PseudonymCommit{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w PseudonymCommit
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodePseudonymCommit(t *testing.T) {
 	v := PseudonymCommit{}
 	var buf bytes.Buffer
@@ -3796,6 +4423,25 @@ func BenchmarkUnmarshalQuorumSigned(b *testing.B) {
 	}
 }
 
+func TestStrictQuorumSigned(t *testing.T) {
+	v := QuorumSigned{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w QuorumSigned
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeQuorumSigned(t *testing.T) {
 	v := QuorumSigned{}
 	var buf bytes.Buffer
@@ -3909,6 +4555,25 @@ func BenchmarkUnmarshalReleaseManifest(b *testing.B) {
 	}
 }
 
+func TestStrictReleaseManifest(t *testing.T) {
+	v := ReleaseManifest{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ReleaseManifest
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeReleaseManifest(t *testing.T) {
 	v := ReleaseManifest{}
 	var buf bytes.Buffer
@@ -4022,6 +4687,25 @@ func BenchmarkUnmarshalReleaseManifestTBS(b *testing.B) {
 	}
 }
 
+func TestStrictReleaseManifestTBS(t *testing.T) {
+	v := ReleaseManifestTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ReleaseManifestTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeReleaseManifestTBS(t *testing.T) {
 	v := ReleaseManifestTBS{}
 	var buf bytes.Buffer
@@ -4135,6 +4819,25 @@ func BenchmarkUnmarshalRootRotation(b *testing.B) {
 	}
 }
 
+func TestStrictRootRotation(t *testing.T) {
+	v := RootRotation{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w RootRotation
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeRootRotation(t *testing.T) {
 	v := RootRotation{}
 	var buf bytes.Buffer
@@ -4248,6 +4951,25 @@ func BenchmarkUnmarshalRootRotationTBS(b *testing.B) {
 	}
 }
 
+func TestStrictRootRotationTBS(t *testing.T) {
+	v := RootRotationTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w RootRotationTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeRootRotationTBS(t *testing.T) {
 	v := RootRotationTBS{}
 	var buf bytes.Buffer
@@ -4361,6 +5083,25 @@ func BenchmarkUnmarshalRootSigned(b *testing.B) {
 	}
 }
 
+func TestStrictRootSigned(t *testing.T) {
+	v := RootSigned{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w RootSigned
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeRootSigned(t *testing.T) {
 	v := RootSigned{}
 	var buf bytes.Buffer
@@ -4474,6 +5215,25 @@ func BenchmarkUnmarshalSLHSigned(b *testing.B) {
 	}
 }
 
+func TestStrictSLHSigned(t *testing.T) {
+	v := SLHSigned{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w SLHSigned
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeSLHSigned(t *testing.T) {
 	v := SLHSigned{}
 	var buf bytes.Buffer
@@ -4587,6 +5347,25 @@ func BenchmarkUnmarshalSasMismatch(b *testing.B) {
 	}
 }
 
+func TestStrictSasMismatch(t *testing.T) {
+	v := SasMismatch{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w SasMismatch
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeSasMismatch(t *testing.T) {
 	v := SasMismatch{}
 	var buf bytes.Buffer
@@ -4700,6 +5479,25 @@ func BenchmarkUnmarshalSasMismatchTBS(b *testing.B) {
 	}
 }
 
+func TestStrictSasMismatchTBS(t *testing.T) {
+	v := SasMismatchTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w SasMismatchTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeSasMismatchTBS(t *testing.T) {
 	v := SasMismatchTBS{}
 	var buf bytes.Buffer
@@ -4813,6 +5611,25 @@ func BenchmarkUnmarshalServerFinish(b *testing.B) {
 	}
 }
 
+func TestStrictServerFinish(t *testing.T) {
+	v := ServerFinish{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ServerFinish
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeServerFinish(t *testing.T) {
 	v := ServerFinish{}
 	var buf bytes.Buffer
@@ -4926,6 +5743,25 @@ func BenchmarkUnmarshalServerFinishBody(b *testing.B) {
 	}
 }
 
+func TestStrictServerFinishBody(t *testing.T) {
+	v := ServerFinishBody{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ServerFinishBody
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeServerFinishBody(t *testing.T) {
 	v := ServerFinishBody{}
 	var buf bytes.Buffer
@@ -5039,6 +5875,25 @@ func BenchmarkUnmarshalServerHello(b *testing.B) {
 	}
 }
 
+func TestStrictServerHello(t *testing.T) {
+	v := ServerHello{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ServerHello
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeServerHello(t *testing.T) {
 	v := ServerHello{}
 	var buf bytes.Buffer
@@ -5152,6 +6007,25 @@ func BenchmarkUnmarshalServerHelloBody(b *testing.B) {
 	}
 }
 
+func TestStrictServerHelloBody(t *testing.T) {
+	v := ServerHelloBody{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ServerHelloBody
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeServerHelloBody(t *testing.T) {
 	v := ServerHelloBody{}
 	var buf bytes.Buffer
@@ -5265,6 +6139,25 @@ func BenchmarkUnmarshalServiceCertTBS(b *testing.B) {
 	}
 }
 
+func TestStrictServiceCertTBS(t *testing.T) {
+	v := ServiceCertTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w ServiceCertTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeServiceCertTBS(t *testing.T) {
 	v := ServiceCertTBS{}
 	var buf bytes.Buffer
@@ -5378,6 +6271,25 @@ func BenchmarkUnmarshalSignedTreeHead(b *testing.B) {
 	}
 }
 
+func TestStrictSignedTreeHead(t *testing.T) {
+	v := SignedTreeHead{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w SignedTreeHead
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeSignedTreeHead(t *testing.T) {
 	v := SignedTreeHead{}
 	var buf bytes.Buffer
@@ -5491,6 +6403,25 @@ func BenchmarkUnmarshalStartCall(b *testing.B) {
 	}
 }
 
+func TestStrictStartCall(t *testing.T) {
+	v := StartCall{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w StartCall
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeStartCall(t *testing.T) {
 	v := StartCall{}
 	var buf bytes.Buffer
@@ -5604,6 +6535,25 @@ func BenchmarkUnmarshalTelEvidenceTBS(b *testing.B) {
 	}
 }
 
+func TestStrictTelEvidenceTBS(t *testing.T) {
+	v := TelEvidenceTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TelEvidenceTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTelEvidenceTBS(t *testing.T) {
 	v := TelEvidenceTBS{}
 	var buf bytes.Buffer
@@ -5717,6 +6667,25 @@ func BenchmarkUnmarshalTreeHeadTBS(b *testing.B) {
 	}
 }
 
+func TestStrictTreeHeadTBS(t *testing.T) {
+	v := TreeHeadTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TreeHeadTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTreeHeadTBS(t *testing.T) {
 	v := TreeHeadTBS{}
 	var buf bytes.Buffer
@@ -5830,6 +6799,25 @@ func BenchmarkUnmarshalTrustBundleTBS(b *testing.B) {
 	}
 }
 
+func TestStrictTrustBundleTBS(t *testing.T) {
+	v := TrustBundleTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TrustBundleTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTrustBundleTBS(t *testing.T) {
 	v := TrustBundleTBS{}
 	var buf bytes.Buffer
@@ -5943,6 +6931,25 @@ func BenchmarkUnmarshalTrustState(b *testing.B) {
 	}
 }
 
+func TestStrictTrustState(t *testing.T) {
+	v := TrustState{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TrustState
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTrustState(t *testing.T) {
 	v := TrustState{}
 	var buf bytes.Buffer
@@ -6056,6 +7063,25 @@ func BenchmarkUnmarshalTxnApprovalTBS(b *testing.B) {
 	}
 }
 
+func TestStrictTxnApprovalTBS(t *testing.T) {
+	v := TxnApprovalTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TxnApprovalTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTxnApprovalTBS(t *testing.T) {
 	v := TxnApprovalTBS{}
 	var buf bytes.Buffer
@@ -6169,6 +7195,25 @@ func BenchmarkUnmarshalTxnCommit(b *testing.B) {
 	}
 }
 
+func TestStrictTxnCommit(t *testing.T) {
+	v := TxnCommit{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TxnCommit
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTxnCommit(t *testing.T) {
 	v := TxnCommit{}
 	var buf bytes.Buffer
@@ -6282,6 +7327,25 @@ func BenchmarkUnmarshalTxnEvidenceTBS(b *testing.B) {
 	}
 }
 
+func TestStrictTxnEvidenceTBS(t *testing.T) {
+	v := TxnEvidenceTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TxnEvidenceTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTxnEvidenceTBS(t *testing.T) {
 	v := TxnEvidenceTBS{}
 	var buf bytes.Buffer
@@ -6395,6 +7459,25 @@ func BenchmarkUnmarshalTxnOffer(b *testing.B) {
 	}
 }
 
+func TestStrictTxnOffer(t *testing.T) {
+	v := TxnOffer{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TxnOffer
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTxnOffer(t *testing.T) {
 	v := TxnOffer{}
 	var buf bytes.Buffer
@@ -6508,6 +7591,25 @@ func BenchmarkUnmarshalTxnRequestTBS(b *testing.B) {
 	}
 }
 
+func TestStrictTxnRequestTBS(t *testing.T) {
+	v := TxnRequestTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w TxnRequestTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeTxnRequestTBS(t *testing.T) {
 	v := TxnRequestTBS{}
 	var buf bytes.Buffer
@@ -6621,6 +7723,25 @@ func BenchmarkUnmarshalWitnessEntry(b *testing.B) {
 	}
 }
 
+func TestStrictWitnessEntry(t *testing.T) {
+	v := WitnessEntry{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w WitnessEntry
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeWitnessEntry(t *testing.T) {
 	v := WitnessEntry{}
 	var buf bytes.Buffer
@@ -6734,6 +7855,25 @@ func BenchmarkUnmarshalWitnessSet(b *testing.B) {
 	}
 }
 
+func TestStrictWitnessSet(t *testing.T) {
+	v := WitnessSet{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w WitnessSet
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeWitnessSet(t *testing.T) {
 	v := WitnessSet{}
 	var buf bytes.Buffer
@@ -6847,6 +7987,25 @@ func BenchmarkUnmarshalWitnessSetTBS(b *testing.B) {
 	}
 }
 
+func TestStrictWitnessSetTBS(t *testing.T) {
+	v := WitnessSetTBS{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w WitnessSetTBS
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeWitnessSetTBS(t *testing.T) {
 	v := WitnessSetTBS{}
 	var buf bytes.Buffer
@@ -6960,6 +8119,25 @@ func BenchmarkUnmarshalWitnessSig(b *testing.B) {
 	}
 }
 
+func TestStrictWitnessSig(t *testing.T) {
+	v := WitnessSig{}
+	bts, err := v.MarshalMsg(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var w WitnessSig
+	if err := w.UnmarshalMsgStrict(bts); err != nil {
+		t.Fatal(err)
+	}
+	for i := range bts {
+		if w.UnmarshalMsgStrict(bts[:i]) == nil {
+			t.Fatalf("strict accepted the first %d of %d bytes", i, len(bts))
+		}
+	}
+	if w.UnmarshalMsgStrict(append(bts, 0)) == nil {
+		t.Fatal("strict accepted a trailing byte")
+	}
+}
 func TestEncodeDecodeWitnessSig(t *testing.T) {
 	v := WitnessSig{}
 	var buf bytes.Buffer

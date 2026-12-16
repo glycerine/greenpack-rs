@@ -3,14 +3,63 @@
 package registry
 
 import (
+	"bytes"
+	"errors"
+	"fmt"
 	"reflect"
+	"strings"
 	"unicode/utf8"
+
+	"github.com/glycerine/greenpack/msgp"
 )
 
-// Msg is what greenpack generates for each type.
+// Msg is what greenpack -strict generates for each type.
 type Msg interface {
 	MarshalMsg([]byte) ([]byte, error)
 	UnmarshalMsg([]byte) ([]byte, error)
+	UnmarshalMsgStrict([]byte) error
+}
+
+// StrictVerdict is the strict decoder's verdict on in, as strict.txt and
+// rust_strict.txt record it: "ok =" (it re-encodes to in), "ok <hex>" (to
+// that), or "err <kind> <offset>". greenpack-rs's
+// compat/src/rust_vectors.rs formats Rust's verdicts the same way.
+func StrictVerdict(e Entry, in []byte) string {
+	v := e.Make()
+	if err := v.UnmarshalMsgStrict(in); err != nil {
+		var se *msgp.StrictError
+		if !errors.As(err, &se) {
+			panic(fmt.Sprintf("%s: not a StrictError: %v", e.Name, err))
+		}
+		return fmt.Sprintf("err %v %d", se.Kind, se.Offset)
+	}
+	re, err := v.MarshalMsg(nil)
+	if err != nil {
+		panic(err)
+	}
+	if bytes.Equal(re, in) {
+		return "ok ="
+	}
+	return fmt.Sprintf("ok %x", re)
+}
+
+// VectorInputs returns the (type name, input) of each line of vector
+// files in the golden/lenient format, in order.
+func VectorInputs(bodies ...string) (names []string, inputs [][]byte) {
+	for _, body := range bodies {
+		for _, l := range strings.Split(strings.TrimRight(body, "\n"), "\n") {
+			f := strings.Split(l, " ")
+			b := make([]byte, len(f[1])/2)
+			if _, err := fmt.Sscanf(f[1], "%x", &b); err != nil && f[1] != "" {
+				panic(err)
+			}
+			if f[1] == "" {
+				b = nil
+			}
+			names, inputs = append(names, f[0]), append(inputs, b)
+		}
+	}
+	return
 }
 
 // Entry is one type: its vector name and a constructor.

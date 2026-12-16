@@ -2,3 +2,11 @@ github.com/glycerine/fwd v1.1.4-beta.jea h1:penEwsXMBPCMCH+iUj/HKRIuRzfESzLIk99O
 github.com/glycerine/fwd v1.1.4-beta.jea/go.mod h1:N5KPZnp8z9AaPcR/9r5u2BcdqnlfcTcEGbX1In/yyIE=
 github.com/glycerine/greenpack v0.544.0 h1:eijTNQHoYU7tw7vKRMT+tEf7Ss4jTl63pyvOF8rwVew=
 github.com/glycerine/greenpack v0.544.0/go.mod h1:OVnamyvEem8s+400++oE+KT4EDDSZMSeNnkNjky1piE=
+github.com/glycerine/greenpack v0.545.0 h1:jxM9SjJRQgEaClpjcWUbEIge5zG20wARMReB7RsqZY8=
+github.com/glycerine/greenpack v0.545.0/go.mod h1:OVnamyvEem8s+400++oE+KT4EDDSZMSeNnkNjky1piE=
+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
+golang.org/x/tools v0.53.0/go.mod h1:vg+Vrb7y5mTTtxZLTdbTK8G745wcaLcsCtgCWgQONCI=

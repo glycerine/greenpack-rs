@@ -1,5 +1,5 @@
 // Package gocompat holds Go types whose greenpack encoding the Rust port
-// must match. go generate (greenpack v0.544.0) makes the Go codec;
+// must match. go generate (greenpack -strict, v0.545.0) makes the Go codec;
 // greenpack-rs makes the Rust one from this same file
 // (compat/src/gocompat_gen.rs). genvectors records what Go writes and
 // accepts, for the Rust tests.
@@ -7,7 +7,7 @@ package gocompat
 
 import "time"
 
-//go:generate greenpack
+//go:generate greenpack -strict
 
 // Times covers the two built-in extensions: time.Time (ext 5) and
 // time.Duration (ext 7).

@@ -78,9 +78,40 @@ fn hex(b: &[u8]) -> String {
     })
 }
 
-/// (rust_golden.txt, rust_lenient.txt)
-pub fn rust_vectors() -> (String, String) {
+/// The strict decoder's verdict on `input`, formatted as strict.txt and
+/// rust_strict.txt record it: `ok =` (it re-encodes to `input`), `ok <hex>`
+/// (to that), or `err <kind> <offset>`. gocompat/registry's StrictVerdict
+/// formats Go's the same way.
+pub fn strict_verdict(name: &str, input: &[u8]) -> String {
+    match (ops(name).unwrap().strict)(input) {
+        Ok(re) if re == input => "ok =".into(),
+        Ok(re) => format!("ok {}", hex(&re)),
+        Err(e) => format!("err {:?} {}", e.kind, e.offset),
+    }
+}
+
+/// The inputs of vector files in the golden/lenient format, in order.
+pub fn vector_inputs(bodies: &[&str]) -> Vec<(String, Vec<u8>)> {
+    let unhex = |s: &str| {
+        (0..s.len() / 2)
+            .map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).unwrap())
+            .collect()
+    };
+    bodies
+        .iter()
+        .flat_map(|b| b.lines())
+        .map(|l| {
+            let mut f = l.split(' ');
+            (f.next().unwrap().to_string(), unhex(f.next().unwrap()))
+        })
+        .collect()
+}
+
+/// The Rust → Go vectors: (rust_golden.txt, rust_lenient.txt,
+/// rust_strict.txt).
+pub fn rust_vectors() -> (String, String, String) {
     let mut rng = Rng::new(0x2026_1216);
+    let mut srng = Rng::new(0x2026_1217); // structural mutations
     let (mut golden, mut lenient) = (String::new(), String::new());
     for name in ALL {
         let ops = ops(name).unwrap();
@@ -99,30 +130,43 @@ pub fn rust_vectors() -> (String, String) {
         for b in &inputs {
             let _ = writeln!(golden, "{name} {}", hex(b));
         }
+        let mut record = |m: &[u8]| match (ops.lenient)(m) {
+            Ok((rest, re)) => {
+                let _ = writeln!(lenient, "{name} {} ok {rest} {}", hex(m), hex(&re));
+            }
+            Err(e) if e.kind == ErrorKind::Utf8 => {
+                let _ = writeln!(lenient, "{name} {} utf8", hex(m));
+            }
+            // Rust's own resource limits (PLAN.md §4.5): Go has none.
+            Err(e) if matches!(e.kind, ErrorKind::TooLarge | ErrorKind::Depth) => {}
+            Err(_) => {
+                let _ = writeln!(lenient, "{name} {} err", hex(m));
+            }
+        };
         for b in inputs.iter().filter(|b| b.len() <= 2048) {
             for _ in 0..60 {
                 let mut m = mutate(b, &mut rng);
                 if rng.below(3) == 0 {
                     m = mutate(&m, &mut rng);
                 }
-                if !sane(&m) {
-                    continue;
+                if sane(&m) {
+                    record(&m);
                 }
-                match (ops.lenient)(&m) {
-                    Ok((rest, re)) => {
-                        let _ = writeln!(lenient, "{name} {} ok {rest} {}", hex(&m), hex(&re));
-                    }
-                    Err(e) if e.kind == ErrorKind::Utf8 => {
-                        let _ = writeln!(lenient, "{name} {} utf8", hex(&m));
-                    }
-                    // Rust's own resource limits (PLAN.md §4.5): Go has none.
-                    Err(e) if matches!(e.kind, ErrorKind::TooLarge | ErrorKind::Depth) => {}
-                    Err(_) => {
-                        let _ = writeln!(lenient, "{name} {} err", hex(&m));
-                    }
+            }
+            for _ in 0..30 {
+                let mut m = crate::structmut::mutate(b, &mut srng);
+                if srng.below(3) == 0 {
+                    m = crate::structmut::mutate(&m, &mut srng);
+                }
+                if sane(&m) {
+                    record(&m);
                 }
             }
         }
     }
-    (golden, lenient)
+    let mut strict = String::new();
+    for (name, input) in vector_inputs(&[&golden, &lenient]) {
+        let _ = writeln!(strict, "{}", strict_verdict(&name, &input));
+    }
+    (golden, lenient, strict)
 }

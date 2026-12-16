@@ -4,8 +4,12 @@
 #[test]
 fn rust_vectors_are_current() {
     let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../test_vectors/greenpack");
-    let (golden, lenient) = greenpack_compat::rust_vectors::rust_vectors();
-    for (file, want) in [("rust_golden.txt", golden), ("rust_lenient.txt", lenient)] {
+    let (golden, lenient, strict) = greenpack_compat::rust_vectors::rust_vectors();
+    for (file, want) in [
+        ("rust_golden.txt", golden),
+        ("rust_lenient.txt", lenient),
+        ("rust_strict.txt", strict),
+    ] {
         let have = std::fs::read_to_string(format!("{dir}/{file}")).unwrap_or_default();
         assert!(
             have == want,

@@ -647,6 +647,146 @@ func (z *BranchEnrollAuthTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaBranchEnrollAuthTBS is BranchEnrollAuthTBS's field table for strict decoding.
+var zstrictSchemaBranchEnrollAuthTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "EnrollRef_zid03_ary", "CustomerRef_zid04_ary", "DeviceKind_zid05_u08", "OfficerPseudonym_zid06_ary", "IssuedAt_zid07_u64", "ExpiresAt_zid08_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 9,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one BranchEnrollAuthTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *BranchEnrollAuthTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one BranchEnrollAuthTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *BranchEnrollAuthTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = BranchEnrollAuthTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaBranchEnrollAuthTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.EnrollRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.EnrollRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.CustomerRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.CustomerRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.DeviceKind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.DeviceKind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.OfficerPseudonym[:])
+			if err != nil {
+				return
+			}
+			if len(z.OfficerPseudonym) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.ExpiresAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ExpiresAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 9); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *BranchEnrollConfirmTBS) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -1168,6 +1308,119 @@ func (z *BranchEnrollConfirmTBS) Gstring() (r string) {
 	r += fmt.Sprintf(" KeysHash: %v,\n", z.KeysHash)
 	r += fmt.Sprintf(" IssuedAt: %v,\n", z.IssuedAt)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaBranchEnrollConfirmTBS is BranchEnrollConfirmTBS's field table for strict decoding.
+var zstrictSchemaBranchEnrollConfirmTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "EnrollRef_zid03_ary", "KeysHash_zid04_ary", "IssuedAt_zid05_u64"},
+	Skip:    []bool{false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 6,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one BranchEnrollConfirmTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *BranchEnrollConfirmTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one BranchEnrollConfirmTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *BranchEnrollConfirmTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = BranchEnrollConfirmTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaBranchEnrollConfirmTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.EnrollRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.EnrollRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.KeysHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.KeysHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 6); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -2085,6 +2338,206 @@ func (z *CallAttestationTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaCallAttestationTBS is CallAttestationTBS's field table for strict decoding.
+var zstrictSchemaCallAttestationTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Serial_zid02_ary", "InitialSerial_zid03_ary", "HeartbeatSeq_zid04_u32", "BankID_zid05_ary", "CallID_zid06_ary", "CallOrigin_zid07_u08", "Medium_zid08_u08", "SessionBinding_zid09_ary", "Pseudonym_zid10_ary", "AppNonce_zid11_ary", "Capabilities_zid12_slc", "IssuedAt_zid13_u64", "NotAfter_zid14_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 15,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one CallAttestationTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *CallAttestationTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one CallAttestationTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *CallAttestationTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = CallAttestationTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaCallAttestationTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Serial[:])
+			if err != nil {
+				return
+			}
+			if len(z.Serial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.InitialSerial[:])
+			if err != nil {
+				return
+			}
+			if len(z.InitialSerial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.HeartbeatSeq, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.HeartbeatSeq == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.CallOrigin, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.CallOrigin == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.Medium, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Medium == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			bts, err = st.Exact(bts, z.SessionBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.SessionBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			bts, err = st.Exact(bts, z.Pseudonym[:])
+			if err != nil {
+				return
+			}
+			if len(z.Pseudonym) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			bts, err = st.Exact(bts, z.AppNonce[:])
+			if err != nil {
+				return
+			}
+			if len(z.AppNonce) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 12:
+			z.Capabilities, bts, err = msgp.MakeSlice[[]uint32](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Capabilities {
+				z.Capabilities[zi2], bts, err = st.Uint32(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Capabilities) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 13:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 14:
+			z.NotAfter, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.NotAfter == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 15); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *CallEndTBS) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -2688,6 +3141,137 @@ func (z *CallEndTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaCallEndTBS is CallEndTBS's field table for strict decoding.
+var zstrictSchemaCallEndTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Serial_zid02_ary", "BankID_zid03_ary", "CallID_zid04_ary", "SessionBinding_zid05_ary", "Reason_zid06_u08", "IssuedAt_zid07_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 8,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one CallEndTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *CallEndTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one CallEndTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *CallEndTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = CallEndTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaCallEndTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Serial[:])
+			if err != nil {
+				return
+			}
+			if len(z.Serial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.SessionBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.SessionBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.Reason, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Reason == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 8); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *CallRef) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -3051,6 +3635,83 @@ func (z *CallRef) Gstring() (r string) {
 	r += fmt.Sprintf("Critical: %v,\n", z.Critical)
 	r += fmt.Sprintf("  CallID: %v,\n", z.CallID)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaCallRef is CallRef's field table for strict decoding.
+var zstrictSchemaCallRef = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "CallID_zid01_ary"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one CallRef, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *CallRef) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one CallRef from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *CallRef) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = CallRef{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaCallRef, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 2); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -3518,6 +4179,110 @@ func (z *CapabilityEntry) Gstring() (r string) {
 	r += fmt.Sprintf("       Name: \"%v\",\n", z.Name)
 	r += fmt.Sprintf("DisplayText: \"%v\",\n", z.DisplayText)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaCapabilityEntry is CapabilityEntry's field table for strict decoding.
+var zstrictSchemaCapabilityEntry = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "ID_zid01_u32", "Sensitive_zid02_boo", "Name_zid03_str", "DisplayText_zid04_str"},
+	Skip:    []bool{false, false, false, false, false},
+	HasZids: true,
+	NumZids: 5,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one CapabilityEntry, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *CapabilityEntry) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one CapabilityEntry from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *CapabilityEntry) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = CapabilityEntry{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaCapabilityEntry, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.ID, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.ID == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Sensitive, bts, err = st.Bool(bts)
+			if err != nil {
+				return
+			}
+			if !z.Sensitive {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Name, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Name) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.DisplayText, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.DisplayText) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 5); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -4022,6 +4787,110 @@ func (z *ClientFinish) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaClientFinish is ClientFinish's field table for strict decoding.
+var zstrictSchemaClientFinish = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Body_zid01_bin", "SigDSA_zid02_ary", "SigSLH_zid03_bin", "Mac_zid04_ary"},
+	Skip:    []bool{false, false, false, false, false},
+	HasZids: true,
+	NumZids: 5,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ClientFinish, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ClientFinish) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ClientFinish from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ClientFinish) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ClientFinish{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaClientFinish, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Body, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Body) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.SigDSA[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigDSA) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.SigSLH, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.SigSLH) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.Mac[:])
+			if err != nil {
+				return
+			}
+			if len(z.Mac) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 5); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *ClientFinishBody) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -4457,6 +5326,101 @@ func (z *ClientFinishBody) Gstring() (r string) {
 	r += fmt.Sprintf("DeviceID: %v,\n", z.DeviceID)
 	r += fmt.Sprintf("   Epoch: %v,\n", z.Epoch)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaClientFinishBody is ClientFinishBody's field table for strict decoding.
+var zstrictSchemaClientFinishBody = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "DeviceID_zid02_ary", "Epoch_zid03_u32"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ClientFinishBody, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ClientFinishBody) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ClientFinishBody from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ClientFinishBody) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ClientFinishBody{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaClientFinishBody, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.DeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.DeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Epoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Epoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -5207,6 +6171,173 @@ func (z *ClientHello) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaClientHello is ClientHello's field table for strict decoding.
+var zstrictSchemaClientHello = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Protocol_zid02_u16", "Suite_zid03_u16", "Purpose_zid04_u08", "NonceC_zid05_ary", "BankID_zid06_ary", "RootEpoch_zid07_u32", "BundleSeq_zid08_u64", "LastTreeSize_zid09_u64", "EkMLKEM_zid10_ary", "PkFrodo_zid11_ary"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 12,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ClientHello, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ClientHello) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ClientHello from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ClientHello) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ClientHello{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaClientHello, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Protocol, bts, err = st.Uint16(bts)
+			if err != nil {
+				return
+			}
+			if z.Protocol == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Suite, bts, err = st.Uint16(bts)
+			if err != nil {
+				return
+			}
+			if z.Suite == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.Purpose, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Purpose == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.NonceC[:])
+			if err != nil {
+				return
+			}
+			if len(z.NonceC) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.RootEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.RootEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.BundleSeq, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.BundleSeq == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.LastTreeSize, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.LastTreeSize == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			bts, err = st.Exact(bts, z.EkMLKEM[:])
+			if err != nil {
+				return
+			}
+			if len(z.EkMLKEM) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			bts, err = st.Exact(bts, z.PkFrodo[:])
+			if err != nil {
+				return
+			}
+			if len(z.PkFrodo) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 12); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *ConsistencyProof) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -5689,6 +6820,107 @@ func (z *ConsistencyProof) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaConsistencyProof is ConsistencyProof's field table for strict decoding.
+var zstrictSchemaConsistencyProof = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "FirstSize_zid01_u64", "SecondSize_zid02_u64", "Path_zid03_slc"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ConsistencyProof, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ConsistencyProof) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ConsistencyProof from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ConsistencyProof) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ConsistencyProof{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaConsistencyProof, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.FirstSize, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.FirstSize == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.SecondSize, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.SecondSize == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Path, bts, err = msgp.MakeSlice[[][]byte](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Path {
+				z.Path[zi2], bts, err = st.Bytes(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Path) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *ControlMsg) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -6127,6 +7359,101 @@ func (z *ControlMsg) Gstring() (r string) {
 	r += fmt.Sprintf("      Op: %v,\n", z.Op)
 	r += fmt.Sprintf(" Payload: %v,\n", z.Payload)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaControlMsg is ControlMsg's field table for strict decoding.
+var zstrictSchemaControlMsg = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Op_zid02_u08", "Payload_zid03_bin"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ControlMsg, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ControlMsg) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ControlMsg from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ControlMsg) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ControlMsg{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaControlMsg, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Op, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Op == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Payload, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Payload) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -6805,6 +8132,155 @@ func (z *DaEvidenceTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaDaEvidenceTBS is DaEvidenceTBS's field table for strict decoding.
+var zstrictSchemaDaEvidenceTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "RequestID_zid02_ary", "IssuedAt_zid03_u64", "ExpiresAt_zid04_u64", "SessionBinding_zid05_ary", "CustomerRef_zid06_ary", "DeviceID_zid07_ary", "Epoch_zid08_u32", "Live_zid09_boo"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 10,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DaEvidenceTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DaEvidenceTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DaEvidenceTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DaEvidenceTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DaEvidenceTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDaEvidenceTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.RequestID[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.ExpiresAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ExpiresAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.SessionBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.SessionBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.CustomerRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.CustomerRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			bts, err = st.Exact(bts, z.DeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.DeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.Epoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Epoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.Live, bts, err = st.Bool(bts)
+			if err != nil {
+				return
+			}
+			if !z.Live {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 10); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *DeviceCredential) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -7448,6 +8924,146 @@ func (z *DeviceCredential) Gstring() (r string) {
 	r += fmt.Sprintf("ApproveSeeds: %v,\n", z.ApproveSeeds)
 	r += fmt.Sprintf("         PSK: %v,\n", z.PSK)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaDeviceCredential is DeviceCredential's field table for strict decoding.
+var zstrictSchemaDeviceCredential = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "DeviceKind_zid02_u08", "BankID_zid03_ary", "DeviceID_zid04_ary", "Epoch_zid05_u32", "SignSeed_zid06_ary", "ApproveSeeds_zid07_ary", "PSK_zid08_ary"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 9,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DeviceCredential, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DeviceCredential) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DeviceCredential from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DeviceCredential) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DeviceCredential{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDeviceCredential, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.DeviceKind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.DeviceKind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.DeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.DeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.Epoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Epoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.SignSeed[:])
+			if err != nil {
+				return
+			}
+			if len(z.SignSeed) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			bts, err = st.Exact(bts, z.ApproveSeeds[:])
+			if err != nil {
+				return
+			}
+			if len(z.ApproveSeeds) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			bts, err = st.Exact(bts, z.PSK[:])
+			if err != nil {
+				return
+			}
+			if len(z.PSK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 9); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -8212,6 +9828,173 @@ func (z *DeviceEnrollment) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaDeviceEnrollment is DeviceEnrollment's field table for strict decoding.
+var zstrictSchemaDeviceEnrollment = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "CustomerRef_zid03_ary", "DeviceKind_zid04_u08", "DeviceID_zid05_ary", "Epoch_zid06_u32", "SignPK_zid07_ary", "ApprovePK_zid08_ary", "Path_zid09_u08", "AuthorizationHash_zid10_ary", "ActiveFrom_zid11_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 12,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DeviceEnrollment, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DeviceEnrollment) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DeviceEnrollment from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DeviceEnrollment) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DeviceEnrollment{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDeviceEnrollment, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.CustomerRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.CustomerRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.DeviceKind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.DeviceKind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.DeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.DeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.Epoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Epoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			bts, err = st.Exact(bts, z.SignPK[:])
+			if err != nil {
+				return
+			}
+			if len(z.SignPK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			bts, err = st.Exact(bts, z.ApprovePK[:])
+			if err != nil {
+				return
+			}
+			if len(z.ApprovePK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.Path, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Path == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			bts, err = st.Exact(bts, z.AuthorizationHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.AuthorizationHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			z.ActiveFrom, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ActiveFrom == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 12); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *DeviceList) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -8611,6 +10394,89 @@ func (z *DeviceList) Gstring() (r string) {
 	r += fmt.Sprintf("Critical: %v,\n", z.Critical)
 	r += fmt.Sprintf(" Entries: %v,\n", z.Entries)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaDeviceList is DeviceList's field table for strict decoding.
+var zstrictSchemaDeviceList = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Entries_zid01_slc"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DeviceList, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DeviceList) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DeviceList from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DeviceList) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DeviceList{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDeviceList, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Entries, bts, err = msgp.MakeSlice[[]Logged](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Entries {
+				bts, err = z.Entries[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Entries) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 2); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -9069,6 +10935,101 @@ func (z *DeviceRevoke) Gstring() (r string) {
 	r += fmt.Sprintf("  SigDSA: %v,\n", z.SigDSA)
 	r += fmt.Sprintf("  SigSLH: %v,\n", z.SigSLH)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaDeviceRevoke is DeviceRevoke's field table for strict decoding.
+var zstrictSchemaDeviceRevoke = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "SigDSA_zid02_bin", "SigSLH_zid03_ary"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DeviceRevoke, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DeviceRevoke) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DeviceRevoke from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DeviceRevoke) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DeviceRevoke{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDeviceRevoke, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.SigDSA, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.SigDSA) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.SigSLH[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigSLH) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -9711,6 +11672,146 @@ func (z *DeviceRevokeTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaDeviceRevokeTBS is DeviceRevokeTBS's field table for strict decoding.
+var zstrictSchemaDeviceRevokeTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "CustomerRef_zid03_ary", "TargetDeviceID_zid04_ary", "TargetEpoch_zid05_u32", "Reason_zid06_u08", "ByDeviceID_zid07_ary", "ByEpoch_zid08_u32"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 9,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DeviceRevokeTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DeviceRevokeTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DeviceRevokeTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DeviceRevokeTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DeviceRevokeTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDeviceRevokeTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.CustomerRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.CustomerRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.TargetDeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.TargetDeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.TargetEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.TargetEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.Reason, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Reason == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			bts, err = st.Exact(bts, z.ByDeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.ByDeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.ByEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.ByEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 9); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *DeviceSigned) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -10163,6 +12264,101 @@ func (z *DeviceSigned) Gstring() (r string) {
 	r += fmt.Sprintf("  SigDSA: %v,\n", z.SigDSA)
 	r += fmt.Sprintf("  SigSLH: %v,\n", z.SigSLH)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaDeviceSigned is DeviceSigned's field table for strict decoding.
+var zstrictSchemaDeviceSigned = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "SigDSA_zid02_ary", "SigSLH_zid03_ary"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one DeviceSigned, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *DeviceSigned) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one DeviceSigned from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *DeviceSigned) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = DeviceSigned{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaDeviceSigned, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.SigDSA[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigDSA) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.SigSLH[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigSLH) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -10769,6 +12965,137 @@ func (z *EnrollApprovalTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaEnrollApprovalTBS is EnrollApprovalTBS's field table for strict decoding.
+var zstrictSchemaEnrollApprovalTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "EnrollBinding_zid03_ary", "KeysHash_zid04_ary", "DeviceLabel_zid05_str", "ApproverDeviceID_zid06_ary", "ApproverEpoch_zid07_u32"},
+	Skip:    []bool{false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 8,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one EnrollApprovalTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *EnrollApprovalTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one EnrollApprovalTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *EnrollApprovalTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = EnrollApprovalTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEnrollApprovalTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.EnrollBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.EnrollBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.KeysHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.KeysHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.DeviceLabel, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.DeviceLabel) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.ApproverDeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.ApproverDeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.ApproverEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.ApproverEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 8); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *EnrollFinishBody) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -11254,6 +13581,110 @@ func (z *EnrollFinishBody) Gstring() (r string) {
 	r += fmt.Sprintf("   SignPK: %v,\n", z.SignPK)
 	r += fmt.Sprintf("ApprovePK: %v,\n", z.ApprovePK)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaEnrollFinishBody is EnrollFinishBody's field table for strict decoding.
+var zstrictSchemaEnrollFinishBody = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "EnrollRef_zid02_ary", "SignPK_zid03_ary", "ApprovePK_zid04_ary"},
+	Skip:    []bool{false, false, false, false, false},
+	HasZids: true,
+	NumZids: 5,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one EnrollFinishBody, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *EnrollFinishBody) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one EnrollFinishBody from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *EnrollFinishBody) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = EnrollFinishBody{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEnrollFinishBody, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.EnrollRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.EnrollRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.SignPK[:])
+			if err != nil {
+				return
+			}
+			if len(z.SignPK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.ApprovePK[:])
+			if err != nil {
+				return
+			}
+			if len(z.ApprovePK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 5); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -11817,6 +14248,125 @@ func (z *EnrollPrompt) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaEnrollPrompt is EnrollPrompt's field table for strict decoding.
+var zstrictSchemaEnrollPrompt = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "EnrollBinding_zid01_ary", "KeysHash_zid02_ary", "DeviceLabel_zid03_str", "ApproxLocation_zid04_str", "Candidates_zid05_slc"},
+	Skip:    []bool{false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 6,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one EnrollPrompt, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *EnrollPrompt) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one EnrollPrompt from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *EnrollPrompt) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = EnrollPrompt{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEnrollPrompt, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = st.Exact(bts, z.EnrollBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.EnrollBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.KeysHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.KeysHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.DeviceLabel, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.DeviceLabel) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.ApproxLocation, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.ApproxLocation) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.Candidates, bts, err = msgp.MakeSlice[[]FingerprintSet](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Candidates {
+				bts, err = z.Candidates[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Candidates) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 6); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *EnrollQR) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -12341,6 +14891,119 @@ func (z *EnrollQR) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaEnrollQR is EnrollQR's field table for strict decoding.
+var zstrictSchemaEnrollQR = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Path_zid02_u08", "BankID_zid03_ary", "EnrollRef_zid04_ary", "ES_zid05_ary"},
+	Skip:    []bool{false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 6,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one EnrollQR, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *EnrollQR) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one EnrollQR from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *EnrollQR) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = EnrollQR{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEnrollQR, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Path, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Path == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.EnrollRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.EnrollRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.ES[:])
+			if err != nil {
+				return
+			}
+			if len(z.ES) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 6); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *Evidence) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -12789,6 +15452,98 @@ func (z *Evidence) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaEvidence is Evidence's field table for strict decoding.
+var zstrictSchemaEvidence = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "Macs_zid02_slc"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Evidence, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Evidence) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Evidence from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Evidence) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Evidence{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEvidence, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Macs, bts, err = msgp.MakeSlice[[]EvidenceMac](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Macs {
+				bts, err = z.Macs[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Macs) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *EvidenceMac) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -13191,6 +15946,92 @@ func (z *EvidenceMac) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaEvidenceMac is EvidenceMac's field table for strict decoding.
+var zstrictSchemaEvidenceMac = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Recipient_zid01_u08", "Mac_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one EvidenceMac, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *EvidenceMac) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one EvidenceMac from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *EvidenceMac) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = EvidenceMac{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaEvidenceMac, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Recipient, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Recipient == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Mac[:])
+			if err != nil {
+				return
+			}
+			if len(z.Mac) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *FetchRequest) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -13547,6 +16388,83 @@ func (z *FetchRequest) Gstring() (r string) {
 	r += fmt.Sprintf("Critical: %v,\n", z.Critical)
 	r += fmt.Sprintf("    What: %v,\n", z.What)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaFetchRequest is FetchRequest's field table for strict decoding.
+var zstrictSchemaFetchRequest = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "What_zid01_u08"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one FetchRequest, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *FetchRequest) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one FetchRequest from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *FetchRequest) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = FetchRequest{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaFetchRequest, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.What, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.What == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 2); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -13944,6 +16862,89 @@ func (z *FingerprintSet) Gstring() (r string) {
 	r += fmt.Sprintf("Critical: %v,\n", z.Critical)
 	r += fmt.Sprintf("   Words: %v,\n", z.Words)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaFingerprintSet is FingerprintSet's field table for strict decoding.
+var zstrictSchemaFingerprintSet = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Words_zid01_slc"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one FingerprintSet, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *FingerprintSet) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one FingerprintSet from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *FingerprintSet) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = FingerprintSet{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaFingerprintSet, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Words, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Words {
+				z.Words[zi2], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Words) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 2); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -14353,6 +17354,92 @@ func (z *HeartbeatRequest) Gstring() (r string) {
 	r += fmt.Sprintf("  CallID: %v,\n", z.CallID)
 	r += fmt.Sprintf("AppNonce: %v,\n", z.AppNonce)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaHeartbeatRequest is HeartbeatRequest's field table for strict decoding.
+var zstrictSchemaHeartbeatRequest = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "CallID_zid01_ary", "AppNonce_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one HeartbeatRequest, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *HeartbeatRequest) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one HeartbeatRequest from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *HeartbeatRequest) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = HeartbeatRequest{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaHeartbeatRequest, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.AppNonce[:])
+			if err != nil {
+				return
+			}
+			if len(z.AppNonce) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -15177,6 +18264,188 @@ func (z *IdpEvidenceTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaIdpEvidenceTBS is IdpEvidenceTBS's field table for strict decoding.
+var zstrictSchemaIdpEvidenceTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "RequestID_zid02_ary", "IssuedAt_zid03_u64", "ExpiresAt_zid04_u64", "EmpTag_zid05_ary", "Pseudonym_zid06_ary", "DeviceClass_zid07_u08", "EmployeeDeviceID_zid08_ary", "LastStrongAuth_zid09_u64", "Status_zid10_u08", "OnShift_zid11_boo", "RoleMaxCapabilities_zid12_slc"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 13,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one IdpEvidenceTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *IdpEvidenceTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one IdpEvidenceTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *IdpEvidenceTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = IdpEvidenceTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaIdpEvidenceTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.RequestID[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.ExpiresAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ExpiresAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.EmpTag[:])
+			if err != nil {
+				return
+			}
+			if len(z.EmpTag) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.Pseudonym[:])
+			if err != nil {
+				return
+			}
+			if len(z.Pseudonym) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.DeviceClass, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.DeviceClass == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			bts, err = st.Exact(bts, z.EmployeeDeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.EmployeeDeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.LastStrongAuth, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.LastStrongAuth == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			z.Status, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Status == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			z.OnShift, bts, err = st.Bool(bts)
+			if err != nil {
+				return
+			}
+			if !z.OnShift {
+				err = st.Present(key)
+				return
+			}
+		case 12:
+			z.RoleMaxCapabilities, bts, err = msgp.MakeSlice[[]uint32](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.RoleMaxCapabilities {
+				z.RoleMaxCapabilities[zi2], bts, err = st.Uint32(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.RoleMaxCapabilities) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 13); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *InclusionProof) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -15659,6 +18928,107 @@ func (z *InclusionProof) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaInclusionProof is InclusionProof's field table for strict decoding.
+var zstrictSchemaInclusionProof = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "LeafIndex_zid01_u64", "TreeSize_zid02_u64", "Path_zid03_slc"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one InclusionProof, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *InclusionProof) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one InclusionProof from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *InclusionProof) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = InclusionProof{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaInclusionProof, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.LeafIndex, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.LeafIndex == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.TreeSize, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.TreeSize == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Path, bts, err = msgp.MakeSlice[[][]byte](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Path {
+				z.Path[zi2], bts, err = st.Bytes(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Path) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *LogEntry) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -16133,6 +19503,110 @@ func (z *LogEntry) Gstring() (r string) {
 	r += fmt.Sprintf(" LoggedAt: %v,\n", z.LoggedAt)
 	r += fmt.Sprintf("     Body: %v,\n", z.Body)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaLogEntry is LogEntry's field table for strict decoding.
+var zstrictSchemaLogEntry = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "EntryType_zid02_u08", "LoggedAt_zid03_u64", "Body_zid04_bin"},
+	Skip:    []bool{false, false, false, false, false},
+	HasZids: true,
+	NumZids: 5,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one LogEntry, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *LogEntry) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one LogEntry from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *LogEntry) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = LogEntry{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaLogEntry, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.EntryType, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.EntryType == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.LoggedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.LoggedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.Body, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Body) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 5); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -16619,6 +20093,98 @@ func (z *Logged) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaLogged is Logged's field table for strict decoding.
+var zstrictSchemaLogged = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Entry_zid01_bin", "Proof_zid02_rct", "STH_zid03_rct", "Cons_zid04_rct"},
+	Skip:    []bool{false, false, false, false, false},
+	HasZids: true,
+	NumZids: 5,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one Logged, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *Logged) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one Logged from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *Logged) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = Logged{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaLogged, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Entry, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Entry) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = z.Proof.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 3:
+			bts, err = z.STH.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 4:
+			bts, err = z.Cons.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 5); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *NodeSig) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -17025,6 +20591,92 @@ func (z *NodeSig) Gstring() (r string) {
 	r += fmt.Sprintf("AZCertSerial: %v,\n", z.AZCertSerial)
 	r += fmt.Sprintf("         Sig: %v,\n", z.Sig)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaNodeSig is NodeSig's field table for strict decoding.
+var zstrictSchemaNodeSig = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "AZCertSerial_zid01_ary", "Sig_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one NodeSig, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *NodeSig) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one NodeSig from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *NodeSig) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = NodeSig{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaNodeSig, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = st.Exact(bts, z.AZCertSerial[:])
+			if err != nil {
+				return
+			}
+			if len(z.AZCertSerial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Sig[:])
+			if err != nil {
+				return
+			}
+			if len(z.Sig) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -17473,6 +21125,101 @@ func (z *PseudonymCommit) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaPseudonymCommit is PseudonymCommit's field table for strict decoding.
+var zstrictSchemaPseudonymCommit = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Pseudonym_zid02_ary", "Commitment_zid03_ary"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one PseudonymCommit, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *PseudonymCommit) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one PseudonymCommit from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *PseudonymCommit) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = PseudonymCommit{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaPseudonymCommit, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Pseudonym[:])
+			if err != nil {
+				return
+			}
+			if len(z.Pseudonym) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.Commitment[:])
+			if err != nil {
+				return
+			}
+			if len(z.Commitment) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *QuorumSigned) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -17918,6 +21665,93 @@ func (z *QuorumSigned) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaQuorumSigned is QuorumSigned's field table for strict decoding.
+var zstrictSchemaQuorumSigned = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "SigA_zid02_rct", "SigB_zid03_rct"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one QuorumSigned, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *QuorumSigned) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one QuorumSigned from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *QuorumSigned) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = QuorumSigned{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaQuorumSigned, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = z.SigA.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 3:
+			bts, err = z.SigB.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *ReleaseManifest) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -18327,6 +22161,92 @@ func (z *ReleaseManifest) Gstring() (r string) {
 	r += fmt.Sprintf("     TBS: %v,\n", z.TBS)
 	r += fmt.Sprintf("     Sig: %v,\n", z.Sig)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaReleaseManifest is ReleaseManifest's field table for strict decoding.
+var zstrictSchemaReleaseManifest = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "Sig_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ReleaseManifest, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ReleaseManifest) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ReleaseManifest from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ReleaseManifest) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ReleaseManifest{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaReleaseManifest, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Sig[:])
+			if err != nil {
+				return
+			}
+			if len(z.Sig) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -18926,6 +22846,137 @@ func (z *ReleaseManifestTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaReleaseManifestTBS is ReleaseManifestTBS's field table for strict decoding.
+var zstrictSchemaReleaseManifestTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "Component_zid03_str", "Version_zid04_str", "ModuleSHA3_zid05_ary", "SBOMSHA3_zid06_ary", "IssuedAt_zid07_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 8,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ReleaseManifestTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ReleaseManifestTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ReleaseManifestTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ReleaseManifestTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ReleaseManifestTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaReleaseManifestTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Component, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Component) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.Version, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Version) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.ModuleSHA3[:])
+			if err != nil {
+				return
+			}
+			if len(z.ModuleSHA3) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.SBOMSHA3[:])
+			if err != nil {
+				return
+			}
+			if len(z.SBOMSHA3) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 8); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *RootRotation) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -19470,6 +23521,119 @@ func (z *RootRotation) Gstring() (r string) {
 	r += fmt.Sprintf("OldSigMLDSA87: %v,\n", z.OldSigMLDSA87)
 	r += fmt.Sprintf("OldSigSLH192s: %v,\n", z.OldSigSLH192s)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaRootRotation is RootRotation's field table for strict decoding.
+var zstrictSchemaRootRotation = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "NewSigMLDSA87_zid02_ary", "NewSigSLH192s_zid03_ary", "OldSigMLDSA87_zid04_bin", "OldSigSLH192s_zid05_bin"},
+	Skip:    []bool{false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 6,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one RootRotation, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *RootRotation) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one RootRotation from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *RootRotation) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = RootRotation{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaRootRotation, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.NewSigMLDSA87[:])
+			if err != nil {
+				return
+			}
+			if len(z.NewSigMLDSA87) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.NewSigSLH192s[:])
+			if err != nil {
+				return
+			}
+			if len(z.NewSigSLH192s) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.OldSigMLDSA87, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.OldSigMLDSA87) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.OldSigSLH192s, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.OldSigSLH192s) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 6); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -20076,6 +24240,137 @@ func (z *RootRotationTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaRootRotationTBS is RootRotationTBS's field table for strict decoding.
+var zstrictSchemaRootRotationTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "NewRootEpoch_zid03_u32", "NewMLDSA87PK_zid04_ary", "NewSLH192sPK_zid05_ary", "NewNextRootHash_zid06_ary", "IssuedAt_zid07_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 8,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one RootRotationTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *RootRotationTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one RootRotationTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *RootRotationTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = RootRotationTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaRootRotationTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.NewRootEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.NewRootEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.NewMLDSA87PK[:])
+			if err != nil {
+				return
+			}
+			if len(z.NewMLDSA87PK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.NewSLH192sPK[:])
+			if err != nil {
+				return
+			}
+			if len(z.NewSLH192sPK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.NewNextRootHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.NewNextRootHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 8); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *RootSigned) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -20531,6 +24826,101 @@ func (z *RootSigned) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaRootSigned is RootSigned's field table for strict decoding.
+var zstrictSchemaRootSigned = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "SigMLDSA87_zid02_ary", "SigSLH192s_zid03_ary"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one RootSigned, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *RootSigned) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one RootSigned from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *RootSigned) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = RootSigned{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaRootSigned, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.SigMLDSA87[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigMLDSA87) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.SigSLH192s[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigSLH192s) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *SLHSigned) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -20943,6 +25333,92 @@ func (z *SLHSigned) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaSLHSigned is SLHSigned's field table for strict decoding.
+var zstrictSchemaSLHSigned = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "Sig_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one SLHSigned, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *SLHSigned) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one SLHSigned from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *SLHSigned) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = SLHSigned{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaSLHSigned, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Sig[:])
+			if err != nil {
+				return
+			}
+			if len(z.Sig) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *SasMismatch) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -21352,6 +25828,92 @@ func (z *SasMismatch) Gstring() (r string) {
 	r += fmt.Sprintf("     TBS: %v,\n", z.TBS)
 	r += fmt.Sprintf("  SigDSA: %v,\n", z.SigDSA)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaSasMismatch is SasMismatch's field table for strict decoding.
+var zstrictSchemaSasMismatch = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "SigDSA_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one SasMismatch, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *SasMismatch) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one SasMismatch from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *SasMismatch) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = SasMismatch{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaSasMismatch, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.SigDSA[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigDSA) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -21843,6 +26405,110 @@ func (z *SasMismatchTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaSasMismatchTBS is SasMismatchTBS's field table for strict decoding.
+var zstrictSchemaSasMismatchTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "CallID_zid02_ary", "InitialSerial_zid03_ary", "SessionBinding_zid04_ary"},
+	Skip:    []bool{false, false, false, false, false},
+	HasZids: true,
+	NumZids: 5,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one SasMismatchTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *SasMismatchTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one SasMismatchTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *SasMismatchTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = SasMismatchTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaSasMismatchTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.InitialSerial[:])
+			if err != nil {
+				return
+			}
+			if len(z.InitialSerial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.SessionBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.SessionBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 5); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *ServerFinish) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -22252,6 +26918,92 @@ func (z *ServerFinish) Gstring() (r string) {
 	r += fmt.Sprintf("    Body: %v,\n", z.Body)
 	r += fmt.Sprintf("     Mac: %v,\n", z.Mac)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaServerFinish is ServerFinish's field table for strict decoding.
+var zstrictSchemaServerFinish = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Body_zid01_bin", "Mac_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ServerFinish, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ServerFinish) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ServerFinish from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ServerFinish) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ServerFinish{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaServerFinish, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Body, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Body) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Mac[:])
+			if err != nil {
+				return
+			}
+			if len(z.Mac) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -22690,6 +27442,101 @@ func (z *ServerFinishBody) Gstring() (r string) {
 	r += fmt.Sprintf("DeviceID: %v,\n", z.DeviceID)
 	r += fmt.Sprintf("   Epoch: %v,\n", z.Epoch)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaServerFinishBody is ServerFinishBody's field table for strict decoding.
+var zstrictSchemaServerFinishBody = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "DeviceID_zid02_ary", "Epoch_zid03_u32"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ServerFinishBody, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ServerFinishBody) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ServerFinishBody from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ServerFinishBody) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ServerFinishBody{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaServerFinishBody, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.DeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.DeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Epoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Epoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -23145,6 +27992,101 @@ func (z *ServerHello) Gstring() (r string) {
 	r += fmt.Sprintf("   SigFE: %v,\n", z.SigFE)
 	r += fmt.Sprintf("   MacFE: %v,\n", z.MacFE)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaServerHello is ServerHello's field table for strict decoding.
+var zstrictSchemaServerHello = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Body_zid01_bin", "SigFE_zid02_ary", "MacFE_zid03_ary"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ServerHello, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ServerHello) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ServerHello from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ServerHello) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ServerHello{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaServerHello, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Body, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Body) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.SigFE[:])
+			if err != nil {
+				return
+			}
+			if len(z.SigFE) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.MacFE[:])
+			if err != nil {
+				return
+			}
+			if len(z.MacFE) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -23819,6 +28761,143 @@ func (z *ServerHelloBody) Gstring() (r string) {
 	r += fmt.Sprintf("      STH: %v,\n", z.STH)
 	r += fmt.Sprintf("     Cons: %v,\n", z.Cons)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaServerHelloBody is ServerHelloBody's field table for strict decoding.
+var zstrictSchemaServerHelloBody = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "NonceB_zid02_ary", "CtMLKEM_zid03_ary", "CtFrodo_zid04_ary", "FECert_zid05_rct", "RootEpoch_zid06_u32", "BundleSeq_zid07_u64", "STH_zid08_rct", "Cons_zid09_rct"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 10,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ServerHelloBody, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ServerHelloBody) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ServerHelloBody from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ServerHelloBody) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ServerHelloBody{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaServerHelloBody, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.NonceB[:])
+			if err != nil {
+				return
+			}
+			if len(z.NonceB) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.CtMLKEM[:])
+			if err != nil {
+				return
+			}
+			if len(z.CtMLKEM) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.CtFrodo[:])
+			if err != nil {
+				return
+			}
+			if len(z.CtFrodo) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = z.FECert.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 6:
+			z.RootEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.RootEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.BundleSeq, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.BundleSeq == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			bts, err = z.STH.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 9:
+			bts, err = z.Cons.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 10); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -24536,6 +29615,164 @@ func (z *ServiceCertTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaServiceCertTBS is ServiceCertTBS's field table for strict decoding.
+var zstrictSchemaServiceCertTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "Role_zid02_u08", "NodeIndex_zid03_u08", "Serial_zid04_ary", "BankID_zid05_ary", "IssuerRootID_zid06_ary", "NotBefore_zid07_u64", "NotAfter_zid08_u64", "KeyAlg_zid09_u08", "PublicKey_zid10_bin"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 11,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one ServiceCertTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *ServiceCertTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one ServiceCertTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *ServiceCertTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = ServiceCertTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaServiceCertTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Role, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Role == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.NodeIndex, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.NodeIndex == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.Serial[:])
+			if err != nil {
+				return
+			}
+			if len(z.Serial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.IssuerRootID[:])
+			if err != nil {
+				return
+			}
+			if len(z.IssuerRootID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.NotBefore, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.NotBefore == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.NotAfter, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.NotAfter == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.KeyAlg, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.KeyAlg == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			z.PublicKey, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.PublicKey) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 11); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *SignedTreeHead) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -25027,6 +30264,107 @@ func (z *SignedTreeHead) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaSignedTreeHead is SignedTreeHead's field table for strict decoding.
+var zstrictSchemaSignedTreeHead = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "TBS_zid01_bin", "LogSig_zid02_ary", "Cosigs_zid03_slc"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one SignedTreeHead, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *SignedTreeHead) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one SignedTreeHead from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *SignedTreeHead) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = SignedTreeHead{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaSignedTreeHead, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.TBS, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.TBS) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.LogSig[:])
+			if err != nil {
+				return
+			}
+			if len(z.LogSig) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Cosigs, bts, err = msgp.MakeSlice[[]WitnessSig](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Cosigs {
+				bts, err = z.Cosigs[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Cosigs) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *StartCall) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -25383,6 +30721,83 @@ func (z *StartCall) Gstring() (r string) {
 	r += fmt.Sprintf("Critical: %v,\n", z.Critical)
 	r += fmt.Sprintf("  Medium: %v,\n", z.Medium)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaStartCall is StartCall's field table for strict decoding.
+var zstrictSchemaStartCall = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Medium_zid01_u08"},
+	Skip:    []bool{false, false},
+	HasZids: true,
+	NumZids: 2,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one StartCall, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *StartCall) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one StartCall from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *StartCall) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = StartCall{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaStartCall, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Medium, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Medium == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 2); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -26171,6 +31586,179 @@ func (z *TelEvidenceTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaTelEvidenceTBS is TelEvidenceTBS's field table for strict decoding.
+var zstrictSchemaTelEvidenceTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "RequestID_zid02_ary", "IssuedAt_zid03_u64", "ExpiresAt_zid04_u64", "CallID_zid05_ary", "EmpTag_zid06_ary", "CallOrigin_zid07_u08", "Medium_zid08_u08", "CustomerRef_zid09_ary", "State_zid10_u08", "CallAllowance_zid11_slc"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 12,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TelEvidenceTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TelEvidenceTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TelEvidenceTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TelEvidenceTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TelEvidenceTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTelEvidenceTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.RequestID[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.ExpiresAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ExpiresAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.EmpTag[:])
+			if err != nil {
+				return
+			}
+			if len(z.EmpTag) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.CallOrigin, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.CallOrigin == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.Medium, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Medium == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			bts, err = st.Exact(bts, z.CustomerRef[:])
+			if err != nil {
+				return
+			}
+			if len(z.CustomerRef) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			z.State, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.State == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			z.CallAllowance, bts, err = msgp.MakeSlice[[]uint32](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.CallAllowance {
+				z.CallAllowance[zi2], bts, err = st.Uint32(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.CallAllowance) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 12); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *TreeHeadTBS) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -26728,6 +32316,128 @@ func (z *TreeHeadTBS) Gstring() (r string) {
 	r += fmt.Sprintf("     RootHash: %v,\n", z.RootHash)
 	r += fmt.Sprintf("     BankTime: %v,\n", z.BankTime)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaTreeHeadTBS is TreeHeadTBS's field table for strict decoding.
+var zstrictSchemaTreeHeadTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "LogCertSerial_zid03_ary", "TreeSize_zid04_u64", "RootHash_zid05_ary", "BankTime_zid06_u64"},
+	Skip:    []bool{false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 7,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TreeHeadTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TreeHeadTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TreeHeadTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TreeHeadTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TreeHeadTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTreeHeadTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.LogCertSerial[:])
+			if err != nil {
+				return
+			}
+			if len(z.LogCertSerial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.TreeSize, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.TreeSize == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.RootHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.RootHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.BankTime, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.BankTime == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 7); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -27611,6 +33321,191 @@ func (z *TrustBundleTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaTrustBundleTBS is TrustBundleTBS's field table for strict decoding.
+var zstrictSchemaTrustBundleTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "RootID_zid03_ary", "RootEpoch_zid04_u32", "BundleSeq_zid05_u64", "IssuedAt_zid06_u64", "BankName_zid07_str", "Certs_zid08_slc", "RevokedSerials_zid09_slc", "Capabilities_zid10_slc", "WordlistHash_zid11_ary"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 12,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TrustBundleTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TrustBundleTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TrustBundleTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TrustBundleTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TrustBundleTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTrustBundleTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.RootID[:])
+			if err != nil {
+				return
+			}
+			if len(z.RootID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.RootEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.RootEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.BundleSeq, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.BundleSeq == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.BankName, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.BankName) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.Certs, bts, err = msgp.MakeSlice[[]RootSigned](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Certs {
+				bts, err = z.Certs[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Certs) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.RevokedSerials, bts, err = msgp.MakeSlice[[][]byte](st, bts)
+			if err != nil {
+				return
+			}
+			for zi3 := range z.RevokedSerials {
+				z.RevokedSerials[zi3], bts, err = st.Bytes(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.RevokedSerials) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			z.Capabilities, bts, err = msgp.MakeSlice[[]CapabilityEntry](st, bts)
+			if err != nil {
+				return
+			}
+			for zi4 := range z.Capabilities {
+				bts, err = z.Capabilities[zi4].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Capabilities) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			bts, err = st.Exact(bts, z.WordlistHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.WordlistHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 12); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *TrustState) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -28338,6 +34233,152 @@ func (z *TrustState) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaTrustState is TrustState's field table for strict decoding.
+var zstrictSchemaTrustState = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "RootEpoch_zid03_u32", "RootMLDSA87PK_zid04_ary", "RootSLH192sPK_zid05_ary", "NextRootHash_zid06_ary", "WitnessSet_zid07_rct", "Bundle_zid08_rct", "LastTreeHead_zid09_rct", "PendingRotation_zid10_bin"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 11,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TrustState, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TrustState) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TrustState from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TrustState) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TrustState{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTrustState, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.RootEpoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.RootEpoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.RootMLDSA87PK[:])
+			if err != nil {
+				return
+			}
+			if len(z.RootMLDSA87PK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.RootSLH192sPK[:])
+			if err != nil {
+				return
+			}
+			if len(z.RootSLH192sPK) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.NextRootHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.NextRootHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			bts, err = z.WitnessSet.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 8:
+			bts, err = z.Bundle.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 9:
+			bts, err = z.LastTreeHead.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 10:
+			z.PendingRotation, bts, err = st.Bytes(bts)
+			if err != nil {
+				return
+			}
+			if len(z.PendingRotation) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 11); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *TxnApprovalTBS) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -28898,6 +34939,128 @@ func (z *TxnApprovalTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaTxnApprovalTBS is TxnApprovalTBS's field table for strict decoding.
+var zstrictSchemaTxnApprovalTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "RequestHash_zid02_ary", "Decision_zid03_u08", "DeviceID_zid04_ary", "Epoch_zid05_u32", "SessionBinding_zid06_ary"},
+	Skip:    []bool{false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 7,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TxnApprovalTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TxnApprovalTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TxnApprovalTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TxnApprovalTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TxnApprovalTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTxnApprovalTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.RequestHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.Decision, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Decision == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.DeviceID[:])
+			if err != nil {
+				return
+			}
+			if len(z.DeviceID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.Epoch, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.Epoch == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.SessionBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.SessionBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 7); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *TxnCommit) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -29416,6 +35579,111 @@ func (z *TxnCommit) Gstring() (r string) {
 	r += fmt.Sprintf("       SigA: %v,\n", z.SigA)
 	r += fmt.Sprintf("       SigB: %v,\n", z.SigB)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaTxnCommit is TxnCommit's field table for strict decoding.
+var zstrictSchemaTxnCommit = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "TxnID_zid02_ary", "RequestHash_zid03_ary", "SigA_zid04_rct", "SigB_zid05_rct"},
+	Skip:    []bool{false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 6,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TxnCommit, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TxnCommit) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TxnCommit from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TxnCommit) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TxnCommit{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTxnCommit, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.TxnID[:])
+			if err != nil {
+				return
+			}
+			if len(z.TxnID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.RequestHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = z.SigA.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 5:
+			bts, err = z.SigB.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 6); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -30022,6 +36290,137 @@ func (z *TxnEvidenceTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaTxnEvidenceTBS is TxnEvidenceTBS's field table for strict decoding.
+var zstrictSchemaTxnEvidenceTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "RequestID_zid02_ary", "IssuedAt_zid03_u64", "ExpiresAt_zid04_u64", "RequestHash_zid05_ary", "CallID_zid06_ary", "TxnID_zid07_ary"},
+	Skip:    []bool{false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 8,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TxnEvidenceTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TxnEvidenceTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TxnEvidenceTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TxnEvidenceTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TxnEvidenceTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTxnEvidenceTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.RequestID[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.IssuedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.IssuedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.ExpiresAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ExpiresAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.RequestHash[:])
+			if err != nil {
+				return
+			}
+			if len(z.RequestHash) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			bts, err = st.Exact(bts, z.TxnID[:])
+			if err != nil {
+				return
+			}
+			if len(z.TxnID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 8); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *TxnOffer) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -30418,6 +36817,84 @@ func (z *TxnOffer) Gstring() (r string) {
 	r += fmt.Sprintf("  Logged: %v,\n", z.Logged)
 	r += fmt.Sprintf(" Request: %v,\n", z.Request)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaTxnOffer is TxnOffer's field table for strict decoding.
+var zstrictSchemaTxnOffer = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Logged_zid01_rct", "Request_zid02_rct"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TxnOffer, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TxnOffer) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TxnOffer from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TxnOffer) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TxnOffer{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTxnOffer, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = z.Logged.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 2:
+			bts, err = z.Request.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -31362,6 +37839,218 @@ func (z *TxnRequestTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaTxnRequestTBS is TxnRequestTBS's field table for strict decoding.
+var zstrictSchemaTxnRequestTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "TxnID_zid02_ary", "BankID_zid03_ary", "CallID_zid04_ary", "AttestationInitialSerial_zid05_ary", "SessionBinding_zid06_ary", "TxnKind_zid07_u08", "AccountMasked_zid08_str", "AmountMinor_zid09_u64", "Currency_zid10_str", "PayeeName_zid11_str", "PayeeAccount_zid12_str", "Purpose_zid13_str", "CreatedAt_zid14_u64", "ExpiresAt_zid15_u64", "Nonce_zid16_ary"},
+	Skip:    []bool{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 17,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one TxnRequestTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *TxnRequestTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one TxnRequestTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *TxnRequestTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = TxnRequestTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaTxnRequestTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.TxnID[:])
+			if err != nil {
+				return
+			}
+			if len(z.TxnID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			bts, err = st.Exact(bts, z.CallID[:])
+			if err != nil {
+				return
+			}
+			if len(z.CallID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			bts, err = st.Exact(bts, z.AttestationInitialSerial[:])
+			if err != nil {
+				return
+			}
+			if len(z.AttestationInitialSerial) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 6:
+			bts, err = st.Exact(bts, z.SessionBinding[:])
+			if err != nil {
+				return
+			}
+			if len(z.SessionBinding) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 7:
+			z.TxnKind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.TxnKind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 8:
+			z.AccountMasked, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.AccountMasked) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 9:
+			z.AmountMinor, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.AmountMinor == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 10:
+			z.Currency, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Currency) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 11:
+			z.PayeeName, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.PayeeName) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 12:
+			z.PayeeAccount, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.PayeeAccount) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 13:
+			z.Purpose, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Purpose) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 14:
+			z.CreatedAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.CreatedAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 15:
+			z.ExpiresAt, bts, err = st.Uint64(bts)
+			if err != nil {
+				return
+			}
+			if z.ExpiresAt == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 16:
+			bts, err = st.Exact(bts, z.Nonce[:])
+			if err != nil {
+				return
+			}
+			if len(z.Nonce) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 17); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *WitnessEntry) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -31807,6 +38496,101 @@ func (z *WitnessEntry) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaWitnessEntry is WitnessEntry's field table for strict decoding.
+var zstrictSchemaWitnessEntry = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "WitnessID_zid01_ary", "Operator_zid02_str", "PublicKey_zid03_ary"},
+	Skip:    []bool{false, false, false, false},
+	HasZids: true,
+	NumZids: 4,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one WitnessEntry, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *WitnessEntry) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one WitnessEntry from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *WitnessEntry) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = WitnessEntry{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaWitnessEntry, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = st.Exact(bts, z.WitnessID[:])
+			if err != nil {
+				return
+			}
+			if len(z.WitnessID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			z.Operator, bts, err = st.String(bts)
+			if err != nil {
+				return
+			}
+			if len(z.Operator) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			bts, err = st.Exact(bts, z.PublicKey[:])
+			if err != nil {
+				return
+			}
+			if len(z.PublicKey) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 4); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *WitnessSet) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -32244,6 +39028,94 @@ func (z *WitnessSet) Gstring() (r string) {
 	r += fmt.Sprintf("    Root: %v,\n", z.Root)
 	r += fmt.Sprintf("  Cosigs: %v,\n", z.Cosigs)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaWitnessSet is WitnessSet's field table for strict decoding.
+var zstrictSchemaWitnessSet = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Root_zid01_rct", "Cosigs_zid02_slc"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one WitnessSet, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *WitnessSet) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one WitnessSet from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *WitnessSet) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = WitnessSet{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaWitnessSet, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = z.Root.UnmarshalMsgStrictState(st, bts)
+			if err != nil {
+				return
+			}
+		case 2:
+			z.Cosigs, bts, err = msgp.MakeSlice[[]WitnessSig](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Cosigs {
+				bts, err = z.Cosigs[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Cosigs) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
 
@@ -32800,6 +39672,125 @@ func (z *WitnessSetTBS) Gstring() (r string) {
 	return
 }
 
+// zstrictSchemaWitnessSetTBS is WitnessSetTBS's field table for strict decoding.
+var zstrictSchemaWitnessSetTBS = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "Kind_zid01_u08", "BankID_zid02_ary", "SetSeq_zid03_u32", "K_zid04_u08", "Witnesses_zid05_slc"},
+	Skip:    []bool{false, false, false, false, false, false},
+	HasZids: true,
+	NumZids: 6,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one WitnessSetTBS, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *WitnessSetTBS) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one WitnessSetTBS from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *WitnessSetTBS) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = WitnessSetTBS{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaWitnessSetTBS, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			z.Kind, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.Kind == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.BankID[:])
+			if err != nil {
+				return
+			}
+			if len(z.BankID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 3:
+			z.SetSeq, bts, err = st.Uint32(bts)
+			if err != nil {
+				return
+			}
+			if z.SetSeq == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 4:
+			z.K, bts, err = st.Uint8(bts)
+			if err != nil {
+				return
+			}
+			if z.K == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 5:
+			z.Witnesses, bts, err = msgp.MakeSlice[[]WitnessEntry](st, bts)
+			if err != nil {
+				return
+			}
+			for zi2 := range z.Witnesses {
+				bts, err = z.Witnesses[zi2].UnmarshalMsgStrictState(st, bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Witnesses) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 6); err != nil {
+		return
+	}
+	o = bts
+	return
+}
+
 // DecodeMsg implements msgp.Decodable
 // We treat empty fields as if we read a Nil from the wire.
 func (z *WitnessSig) DecodeMsg(dc *msgp.Reader) (err error) {
@@ -33206,5 +40197,91 @@ func (z *WitnessSig) Gstring() (r string) {
 	r += fmt.Sprintf("WitnessID: %v,\n", z.WitnessID)
 	r += fmt.Sprintf("      Sig: %v,\n", z.Sig)
 	r += "}\n"
+	return
+}
+
+// zstrictSchemaWitnessSig is WitnessSig's field table for strict decoding.
+var zstrictSchemaWitnessSig = msgp.StrictSchema{
+	Keys:    []string{"Critical_zid00_slc", "WitnessID_zid01_ary", "Sig_zid02_ary"},
+	Skip:    []bool{false, false, false},
+	HasZids: true,
+	NumZids: 3,
+}
+
+// UnmarshalMsgStrict decodes bts, which must hold exactly one WitnessSig, under
+// the strict profile (msgp/strict.go): it accepts only what MarshalMsg
+// writes, apart from fields an older writer left out or a newer one added.
+func (z *WitnessSig) UnmarshalMsgStrict(bts []byte) error {
+	st := msgp.NewStrict(bts)
+	o, err := z.UnmarshalMsgStrictState(st, bts)
+	if err != nil {
+		return err
+	}
+	return st.Finish(o)
+}
+
+// UnmarshalMsgStrictState decodes one WitnessSig from the front of bts, as part
+// of the strict decode st, and returns the rest.
+func (z *WitnessSig) UnmarshalMsgStrictState(st *msgp.Strict, bts []byte) (o []byte, err error) {
+	*z = WitnessSig{}
+	var n uint32
+	n, bts, err = st.BeginStruct(bts)
+	if err != nil {
+		return
+	}
+	var order msgp.ZidOrder
+	for ; n > 0; n-- {
+		key := bts
+		var i int
+		i, bts, err = st.Key(bts, &zstrictSchemaWitnessSig, &order)
+		if err != nil {
+			return
+		}
+		switch i {
+		case 0:
+			z.Critical, bts, err = msgp.MakeSlice[[]uint16](st, bts)
+			if err != nil {
+				return
+			}
+			for zi1 := range z.Critical {
+				z.Critical[zi1], bts, err = st.Uint16(bts)
+				if err != nil {
+					return
+				}
+			}
+			if len(z.Critical) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 1:
+			bts, err = st.Exact(bts, z.WitnessID[:])
+			if err != nil {
+				return
+			}
+			if len(z.WitnessID) == 0 {
+				err = st.Present(key)
+				return
+			}
+		case 2:
+			bts, err = st.Exact(bts, z.Sig[:])
+			if err != nil {
+				return
+			}
+			if len(z.Sig) == 0 {
+				err = st.Present(key)
+				return
+			}
+		default:
+			bts, err = st.Skip(bts)
+			if err != nil {
+				return
+			}
+		}
+	}
+	st.EndStruct()
+	if err = msgp.CheckCritical(st, bts, z.Critical, 3); err != nil {
+		return
+	}
+	o = bts
 	return
 }
