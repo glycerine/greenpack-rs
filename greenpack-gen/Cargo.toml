@@ -1,0 +1,14 @@
+[package]
+name = "greenpack-gen"
+description = "Generates Rust greenpack code from a Go greenpack schema file"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "greenpack-rs"
+path = "src/main.rs"
+
+[dependencies]

@@ -1,0 +1,14 @@
+[package]
+name = "greenpack-compat"
+description = "Compatibility tests: Rust greenpack against vectors written by Go greenpack v0.544.0"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+greenpack = { path = "../greenpack" }
+
+[dev-dependencies]
+greenpack-gen = { path = "../greenpack-gen" }

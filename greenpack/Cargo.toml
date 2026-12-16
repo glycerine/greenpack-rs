@@ -1,0 +1,15 @@
+[package]
+name = "greenpack"
+description = "greenpack (msgpack2 with zid/clue field names) for Rust: no_std, byte-identical to Go greenpack v0.544.0"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[features]
+default = []
+# Conversions between GoTime and std::time::SystemTime.
+std = []
