@@ -196,12 +196,13 @@ requirements. Each violation is an error, never a skip:
 8. a `str` value that is not valid UTF-8;
 9. `ext`, except the exact form that rule 12 allows; `float`; a msgpack
    standard timestamp; or a `map` where a scalar is expected;
-10. nesting deeper than 64 levels, a top-level object over 1 MiB, or a
-    declared length (map, array, string or binary) larger than the
+10. nesting deeper than 64 levels, or a declared length (map, array, string or binary) larger than the
     remaining input. The last check must happen before any allocation.
     Slices are also charged against an allocation budget (both modes): 64
     bytes of element storage per input byte, plus 1 MiB; a slice whose
-    elements would exceed it fails with `TooLarge` before allocating.
+    elements would exceed it fails with `TooLarge` before allocating. So
+    memory use stays proportional to the input, and there is no limit on
+    the input's size.
 11. a non-shortest encoding of an integer, or of a map, array, `str` or
     `bin` length. The writer always uses the shortest form (section 3), so
     every value has exactly one accepted encoding.

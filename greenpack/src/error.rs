@@ -39,8 +39,8 @@ pub enum ErrorKind {
     Utf8,
     /// Nesting deeper than the limit (strict rule 10).
     Depth,
-    /// Strict rule 10: input over 1 MiB; or, in either mode, slices whose
-    /// elements would need more memory than the allocation budget.
+    /// Slices whose elements would need more memory than the allocation
+    /// budget (either mode).
     TooLarge,
     /// Strict rule 1: bytes after the top-level object.
     Trailing,
@@ -76,7 +76,7 @@ impl fmt::Display for Error {
             ErrorKind::KeyMismatch => "key does not match the schema for its zid",
             ErrorKind::Utf8 => "invalid UTF-8",
             ErrorKind::Depth => "nesting too deep",
-            ErrorKind::TooLarge => "input or allocation too large",
+            ErrorKind::TooLarge => "allocation too large",
             ErrorKind::Trailing => "trailing bytes",
             ErrorKind::Version => "critical field unknown to this reader",
         };

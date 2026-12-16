@@ -188,9 +188,12 @@ fn rule10_limits() {
     assert_eq!(lenient_ok::<Pair>(&m(&[("X_zid05_slc", &v)])).a, 0);
     let mut big = vec![0x81];
     write_str(&mut big, "X_zid05_bin");
-    big.extend([0xc6, 0, 0x10, 0, 0]);
-    big.extend(vec![0u8; 1 << 20]);
-    assert_eq!(strict_err::<Pair>(&big), ErrorKind::TooLarge);
+    big.extend([0xc6, 0, 0x20, 0, 0]);
+    big.extend(vec![0u8; 2 << 20]);
+    assert!(
+        decode_strict::<Pair>(&big).is_ok(),
+        "no limit on the input's size"
+    );
     // A declared length past the input fails before allocating.
     assert_eq!(
         strict_err::<Every>(&m(&[("Ps_zid16_slc", &[0xdd, 0xff, 0xff, 0xff, 0xff])])),

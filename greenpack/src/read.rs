@@ -17,8 +17,6 @@ pub const STRICT_MAX_DEPTH: u32 = 64;
 /// Lenient nesting limit. Go has none (its stack grows); Rust needs one,
 /// and only absurd inputs reach it.
 pub const LENIENT_MAX_DEPTH: u32 = 512;
-/// Strict rule 10: largest accepted top-level object.
-pub const STRICT_MAX_INPUT: usize = 1 << 20;
 
 const NIL: u8 = 0xc0;
 

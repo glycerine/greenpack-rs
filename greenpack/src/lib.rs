@@ -32,8 +32,7 @@ pub use alloc::{string::String, vec::Vec};
 pub use error::{Error, ErrorKind};
 pub use key::{Key, parse_key};
 pub use read::{
-    LENIENT_MAX_DEPTH, Reader, STRICT_MAX_DEPTH, STRICT_MAX_INPUT, Step, StructDecoder, StructSchema,
-    check_critical,
+    LENIENT_MAX_DEPTH, Reader, STRICT_MAX_DEPTH, Step, StructDecoder, StructSchema, check_critical,
 };
 pub use time::{GoDuration, GoTime};
 pub use write::{
@@ -63,15 +62,9 @@ pub fn encode<T: Msg>(v: &T) -> Vec<u8> {
     out
 }
 
-/// Decodes all of `input` under the strict profile: at most
-/// [`STRICT_MAX_INPUT`] bytes, nothing after the object.
+/// Decodes all of `input` under the strict profile: nothing may follow
+/// the object.
 pub fn decode_strict<T: Msg>(input: &[u8]) -> Result<T, Error> {
-    if input.len() > STRICT_MAX_INPUT {
-        return Err(Error {
-            kind: ErrorKind::TooLarge,
-            offset: 0,
-        });
-    }
     let mut r = Reader::new(input, true);
     let mut v = T::default();
     v.decode_into(&mut r)?;
