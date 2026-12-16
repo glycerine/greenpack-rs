@@ -66,9 +66,10 @@ named types of these, and slices of any of them. `struct{}` keeps a retired
 field's zid. Others (signed integers, floats, pointers, maps) are refused
 with an error naming the field.
 
-A `Critical []uint16` field at zid 0 lists zids a reader must know: strict
-decoding fails with `ErrorKind::Version` if one is beyond the struct's
-fields.
+A `Critical []uint16` field at zid 0 lists zids a reader must know. Under
+the strict profile only, decoding fails with `ErrorKind::Version` if one is
+beyond the struct's fields. Lenient decoding, like Go greenpack, reads
+`Critical` as an ordinary field and does not enforce it.
 
 ## Test
 
