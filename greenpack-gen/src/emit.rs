@@ -359,14 +359,13 @@ fn emit_struct(o: &mut String, s: &Struct, opts: Options) -> Result<(), String> 
     );
     let _ = writeln!(o, "        let mut d = r.begin_struct(Self::SCHEMA)?;");
     let _ = writeln!(o, "        loop {{");
-    let _ = writeln!(o, "            let at = r.position();");
     let _ = writeln!(o, "            match d.next(r)? {{");
     let _ = writeln!(o, "                ::greenpack::Step::Done => break,");
     let _ = writeln!(o, "                ::greenpack::Step::Field(i) => {{");
     let _ = writeln!(o, "                    self.greenpack_read(i, r)?;");
     let _ = writeln!(
         o,
-        "                    d.check_present(r, self.greenpack_empty(i), at)?;"
+        "                    d.check_present(r, self.greenpack_empty(i))?;"
     );
     let _ = writeln!(o, "                }}");
     let _ = writeln!(

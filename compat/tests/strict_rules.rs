@@ -290,3 +290,12 @@ fn evolution() {
     assert_eq!(strict_err::<NoZids>(&m(&[("Q__u08", &[1])])), ErrorKind::BadKey);
     assert!(decode_strict::<NoZids>(&m(&[("A__u08", &[1])])).is_ok());
 }
+
+#[test]
+fn present_but_empty_offset_is_the_fields_key() {
+    // A placeholder (skipped) field, then a present-but-empty one: the
+    // error is at the empty field's key (offset 20), as Go reports it.
+    let b = m(&[("Retired_zid25_rct", &[0x80]), ("other_zid26_u32", &[0])]);
+    let e = decode_strict::<Every>(&b).unwrap_err();
+    assert_eq!((e.kind, e.offset), (ErrorKind::NonCanonical, 20));
+}

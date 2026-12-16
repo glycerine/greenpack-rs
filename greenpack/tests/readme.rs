@@ -66,12 +66,11 @@ impl Msg for Hello {
     fn decode_into(&mut self, r: &mut Reader<'_>) -> Result<(), Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 Step::Done => return Ok(()),
                 Step::Field(i) => {
                     self.read(i, r)?;
-                    d.check_present(r, self.empty(i), at)?;
+                    d.check_present(r, self.empty(i))?;
                 }
                 Step::Missing(i) => self.read(i, r)?,
             }

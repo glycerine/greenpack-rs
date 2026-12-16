@@ -183,12 +183,11 @@ impl ::greenpack::Msg for RootSigned {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -287,12 +286,11 @@ impl ::greenpack::Msg for NodeSig {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -388,12 +386,11 @@ impl ::greenpack::Msg for QuorumSigned {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -501,12 +498,11 @@ impl ::greenpack::Msg for DeviceSigned {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -605,12 +601,11 @@ impl ::greenpack::Msg for SLHSigned {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -762,12 +757,11 @@ impl ::greenpack::Msg for ServiceCertTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -879,12 +873,11 @@ impl ::greenpack::Msg for CapabilityEntry {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1046,12 +1039,11 @@ impl ::greenpack::Msg for TrustBundleTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1156,12 +1148,11 @@ impl ::greenpack::Msg for WitnessEntry {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1274,12 +1265,11 @@ impl ::greenpack::Msg for WitnessSetTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1380,12 +1370,11 @@ impl ::greenpack::Msg for WitnessSig {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1473,12 +1462,11 @@ impl ::greenpack::Msg for WitnessSet {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1621,12 +1609,11 @@ impl ::greenpack::Msg for RootRotationTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1756,12 +1743,11 @@ impl ::greenpack::Msg for RootRotation {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -1934,12 +1920,11 @@ impl ::greenpack::Msg for TrustState {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2051,12 +2036,11 @@ impl ::greenpack::Msg for LogEntry {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2154,12 +2138,11 @@ impl ::greenpack::Msg for InclusionProof {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2256,12 +2239,11 @@ impl ::greenpack::Msg for ConsistencyProof {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2382,12 +2364,11 @@ impl ::greenpack::Msg for TreeHeadTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2498,12 +2479,11 @@ impl ::greenpack::Msg for SignedTreeHead {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2608,12 +2588,11 @@ impl ::greenpack::Msg for Logged {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2794,12 +2773,11 @@ impl ::greenpack::Msg for ClientHello {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -2969,12 +2947,11 @@ impl ::greenpack::Msg for ServerHelloBody {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3088,12 +3065,11 @@ impl ::greenpack::Msg for ServerHello {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3190,12 +3166,11 @@ impl ::greenpack::Msg for ClientFinishBody {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3312,12 +3287,11 @@ impl ::greenpack::Msg for EnrollFinishBody {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3435,12 +3409,11 @@ impl ::greenpack::Msg for ClientFinish {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3538,12 +3511,11 @@ impl ::greenpack::Msg for ServerFinishBody {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3632,12 +3604,11 @@ impl ::greenpack::Msg for ServerFinish {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3733,12 +3704,11 @@ impl ::greenpack::Msg for ControlMsg {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3819,12 +3789,11 @@ impl ::greenpack::Msg for FetchRequest {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3911,12 +3880,11 @@ impl ::greenpack::Msg for HeartbeatRequest {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -3996,12 +3964,11 @@ impl ::greenpack::Msg for CallRef {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4080,12 +4047,11 @@ impl ::greenpack::Msg for StartCall {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4196,12 +4162,11 @@ impl ::greenpack::Msg for EnrollPrompt {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4284,12 +4249,11 @@ impl ::greenpack::Msg for FingerprintSet {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4472,12 +4436,11 @@ impl ::greenpack::Msg for CallAttestationTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4617,12 +4580,11 @@ impl ::greenpack::Msg for CallEndTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4827,12 +4789,11 @@ impl ::greenpack::Msg for TxnRequestTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -4958,12 +4919,11 @@ impl ::greenpack::Msg for TxnCommit {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5086,12 +5046,11 @@ impl ::greenpack::Msg for TxnApprovalTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5183,12 +5142,11 @@ impl ::greenpack::Msg for TxnOffer {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5340,12 +5298,11 @@ impl ::greenpack::Msg for DeviceCredential {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5463,12 +5420,11 @@ impl ::greenpack::Msg for EnrollQR {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5599,12 +5555,11 @@ impl ::greenpack::Msg for EnrollApprovalTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5745,12 +5700,11 @@ impl ::greenpack::Msg for BranchEnrollAuthTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -5868,12 +5822,11 @@ impl ::greenpack::Msg for BranchEnrollConfirmTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6055,12 +6008,11 @@ impl ::greenpack::Msg for DeviceEnrollment {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6205,12 +6157,11 @@ impl ::greenpack::Msg for DeviceRevokeTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6323,12 +6274,11 @@ impl ::greenpack::Msg for DeviceRevoke {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6409,12 +6359,11 @@ impl ::greenpack::Msg for DeviceList {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6517,12 +6466,11 @@ impl ::greenpack::Msg for SasMismatchTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6622,12 +6570,11 @@ impl ::greenpack::Msg for SasMismatch {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6723,12 +6670,11 @@ impl ::greenpack::Msg for PseudonymCommit {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6857,12 +6803,11 @@ impl ::greenpack::Msg for ReleaseManifestTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -6965,12 +6910,11 @@ impl ::greenpack::Msg for ReleaseManifest {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -7058,12 +7002,11 @@ impl ::greenpack::Msg for EvidenceMac {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -7151,12 +7094,11 @@ impl ::greenpack::Msg for Evidence {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -7324,12 +7266,11 @@ impl ::greenpack::Msg for IdpEvidenceTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -7499,12 +7440,11 @@ impl ::greenpack::Msg for TelEvidenceTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -7657,12 +7597,11 @@ impl ::greenpack::Msg for DaEvidenceTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }
@@ -7797,12 +7736,11 @@ impl ::greenpack::Msg for TxnEvidenceTBS {
     fn decode_into(&mut self, r: &mut ::greenpack::Reader<'_>) -> ::core::result::Result<(), ::greenpack::Error> {
         let mut d = r.begin_struct(Self::SCHEMA)?;
         loop {
-            let at = r.position();
             match d.next(r)? {
                 ::greenpack::Step::Done => break,
                 ::greenpack::Step::Field(i) => {
                     self.greenpack_read(i, r)?;
-                    d.check_present(r, self.greenpack_empty(i), at)?;
+                    d.check_present(r, self.greenpack_empty(i))?;
                 }
                 ::greenpack::Step::Missing(i) => self.greenpack_read(i, r)?,
             }

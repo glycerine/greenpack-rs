@@ -454,6 +454,7 @@ impl<'a> Reader<'a> {
             next_miss: None,
             found: [0; 4],
             last_zid: None,
+            key_at: 0,
         })
     }
 
@@ -685,6 +686,8 @@ pub struct StructDecoder {
     next_miss: Option<usize>,
     found: [u64; 4],
     last_zid: Option<u64>,
+    /// Where the key of the field last returned starts.
+    key_at: usize,
 }
 
 impl StructDecoder {
@@ -717,6 +720,7 @@ impl StructDecoder {
                 match idx {
                     Some(i) if !schema.skip[i] => {
                         self.set_found(i);
+                        self.key_at = kstart;
                         return Ok(Step::Field(i));
                     }
                     _ => r.skip()?,
@@ -788,10 +792,10 @@ impl StructDecoder {
     }
 
     /// Strict rule 13: called after decoding a present field, with whether
-    /// its value is one the writer omits.
-    pub fn check_present(&self, r: &Reader<'_>, empty: bool, at: usize) -> Result<(), Error> {
+    /// its value is one the writer omits. The error is at the field's key.
+    pub fn check_present(&self, r: &Reader<'_>, empty: bool) -> Result<(), Error> {
         if r.strict && empty {
-            Err(r.err_at(ErrorKind::NonCanonical, at))
+            Err(r.err_at(ErrorKind::NonCanonical, self.key_at))
         } else {
             Ok(())
         }
