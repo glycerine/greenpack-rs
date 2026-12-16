@@ -1,4 +1,46 @@
-// Every generated struct; tests/vectors.rs checks this against the vectors.
+//! Type-erased access to every generated type by name ("gocompat.Every",
+//! "deleg3.ClientHello"), for the vector tests and the fuzz target.
+
+use greenpack::{Error, Msg, decode_lenient, decode_strict, encode};
+
+/// Lenient decode: trailing byte count and re-encoding.
+pub type LenientFn = fn(&[u8]) -> Result<(usize, Vec<u8>), Error>;
+
+/// Operations on one generated type.
+pub struct Ops {
+    /// Strict decode, then re-encode.
+    pub strict: fn(&[u8]) -> Result<Vec<u8>, Error>,
+    /// Lenient decode: trailing byte count and re-encoding.
+    pub lenient: LenientFn,
+}
+
+fn strict<T: Msg>(b: &[u8]) -> Result<Vec<u8>, Error> {
+    decode_strict::<T>(b).map(|v| encode(&v))
+}
+
+fn lenient<T: Msg>(b: &[u8]) -> Result<(usize, Vec<u8>), Error> {
+    decode_lenient::<T>(b).map(|(v, rest)| (rest.len(), encode(&v)))
+}
+
+macro_rules! registry {
+    ($($m:ident :: $t:ident),* $(,)?) => {
+        /// Every generated type's name, as the vectors spell it.
+        pub const ALL: &[&str] = &[$(concat!(stringify!($m), ".", stringify!($t))),*];
+
+        /// The operations for a type, by name.
+        pub fn ops(name: &str) -> Option<Ops> {
+            $(
+                if name == concat!(stringify!($m), ".", stringify!($t)) {
+                    return Some(Ops { strict: strict::<crate::$m::$t>, lenient: lenient::<crate::$m::$t> });
+                }
+            )*
+            None
+        }
+    };
+}
+
+// Every generated struct. tests/vectors.rs checks this list against the
+// vectors; regenerate it when the schemas gain or lose a struct.
 registry! {
     gocompat::Times,
     gocompat::Pair,

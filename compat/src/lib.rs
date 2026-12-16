@@ -17,3 +17,5 @@ pub mod gocompat {
 pub mod deleg3 {
     include!("deleg3_gen.rs");
 }
+
+pub mod registry;
