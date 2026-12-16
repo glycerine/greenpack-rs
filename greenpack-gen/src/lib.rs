@@ -3,6 +3,7 @@
 //! Go greenpack v0.544.0.
 
 pub mod emit;
+pub mod emit_js;
 pub mod lexer;
 pub mod model;
 pub mod parser;
@@ -16,17 +17,44 @@ pub fn generate_from_sources(
     label: &str,
     opts: emit::Options,
 ) -> Result<String, String> {
+    emit::emit(&schema_from_sources(sources)?, label, opts)
+}
+
+/// Generates JavaScript for greenpack-js from Go sources, importing the
+/// runtime from `import` (usually "greenpack-js").
+pub fn generate_js_from_sources(
+    sources: &[(&str, &str)],
+    label: &str,
+    import: &str,
+) -> Result<String, String> {
+    Ok(emit_js::emit(&schema_from_sources(sources)?, label, import))
+}
+
+fn schema_from_sources(sources: &[(&str, &str)]) -> Result<model::Schema, String> {
     let mut files = Vec::new();
     for (name, src) in sources {
         files.push(parser::parse(src).map_err(|e| format!("{name}: {e}"))?);
     }
-    let schema = model::build(&files)?;
-    emit::emit(&schema, label, opts)
+    model::build(&files)
 }
 
 /// Generates Rust from a Go file, or from every non-test, non-generated
 /// `.go` file of a directory.
 pub fn generate(path: &Path, opts: emit::Options) -> Result<String, String> {
+    let (texts, label) = read_sources(path)?;
+    let refs: Vec<(&str, &str)> = texts.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
+    generate_from_sources(&refs, &label, opts)
+}
+
+/// Generates JavaScript as [`generate`] generates Rust.
+pub fn generate_js(path: &Path, import: &str) -> Result<String, String> {
+    let (texts, label) = read_sources(path)?;
+    let refs: Vec<(&str, &str)> = texts.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
+    generate_js_from_sources(&refs, &label, import)
+}
+
+/// The sources of a file or directory, and the label naming them.
+fn read_sources(path: &Path) -> Result<(Vec<(String, String)>, String), String> {
     let mut names = Vec::new();
     if path.is_dir() {
         for e in std::fs::read_dir(path).map_err(|e| format!("{}: {e}", path.display()))? {
@@ -47,7 +75,6 @@ pub fn generate(path: &Path, opts: emit::Options) -> Result<String, String> {
             std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?,
         ));
     }
-    let refs: Vec<(&str, &str)> = texts.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
     let label = path.file_name().and_then(|n| n.to_str()).unwrap_or("schema");
-    generate_from_sources(&refs, label, opts)
+    Ok((texts, label.to_string()))
 }
