@@ -1,4 +1,4 @@
-//! Emits JavaScript for greenpack-js (rpc_hybrid crusty/greenpack-js): its
+//! Emits JavaScript for greenpack-js (github.com/glycerine/greenpack-js): its
 //! data-driven struct tables. The output is byte for byte what
 //! greenpack-js's own generator and Go `greenpack -js` emit; tests check it
 //! against test_vectors/js/.
