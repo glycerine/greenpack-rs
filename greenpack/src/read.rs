@@ -35,6 +35,8 @@ pub struct Reader<'a> {
     /// goes on, as in Go, so that any other error is found first; the
     /// string is reported only if nothing else fails.
     bad_utf8: Option<usize>,
+    pub(crate) may_overwrite: bool,
+    pub(crate) replacement: &'static str,
 }
 
 impl<'a> Reader<'a> {
@@ -49,6 +51,8 @@ impl<'a> Reader<'a> {
             depth: 0,
             budget: buf.len().saturating_mul(64).saturating_add(1 << 20),
             bad_utf8: None,
+            may_overwrite: false,
+            replacement: "",
         }
     }
 
@@ -294,7 +298,7 @@ impl<'a> Reader<'a> {
             Err(_) if self.strict => Err(self.err_at(ErrorKind::Utf8, start)),
             Err(_) => {
                 self.bad_utf8.get_or_insert(start);
-                Ok(String::new())
+                Ok(String::from(self.replacement))
             }
         }
     }
@@ -719,6 +723,9 @@ impl StructDecoder {
                 };
                 match idx {
                     Some(i) if !schema.skip[i] => {
+                        if r.bad_utf8.is_some() && self.found(i) {
+                            r.may_overwrite = true;
+                        }
                         self.set_found(i);
                         self.key_at = kstart;
                         return Ok(Step::Field(i));

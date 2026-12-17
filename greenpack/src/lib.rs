@@ -83,6 +83,21 @@ pub fn decode_lenient<T: Msg>(input: &[u8]) -> Result<(T, &[u8]), Error> {
     let mut r = Reader::new(input, false);
     let mut v = T::default();
     v.decode_into(&mut r)?;
-    r.finish()?;
+    if let Err(err) = r.finish() {
+        if !r.may_overwrite {
+            return Err(err);
+        }
+        // Go tests the final value for UTF-8. A duplicate field or a shorter
+        // slice can discard a malformed string. On this error path only,
+        // decode with a different replacement. A surviving string necessarily
+        // changes the encoding, even when it is nested in a slice.
+        let mut probe = Reader::new(input, false);
+        probe.replacement = "x";
+        let mut other = T::default();
+        other.decode_into(&mut probe)?;
+        if encode(&v) != encode(&other) {
+            return Err(err);
+        }
+    }
     Ok((v, r.rest()))
 }

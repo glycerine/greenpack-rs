@@ -299,3 +299,17 @@ fn present_but_empty_offset_is_the_fields_key() {
     let e = decode_strict::<Every>(&b).unwrap_err();
     assert_eq!((e.kind, e.offset), (ErrorKind::NonCanonical, 20));
 }
+
+#[test]
+fn lenient_utf8_checks_the_final_value() {
+    let bad = &[0xa1, 0xff];
+    let good = &[0xa1, b'x'];
+    let b = m(&[(S, bad), (S, good)]);
+    assert_eq!(lenient_ok::<Pair>(&b).s, "x");
+    assert_eq!(strict_err::<Pair>(&b), ErrorKind::Utf8);
+    let b = m(&[(S, good), (S, bad)]);
+    assert_eq!(decode_lenient::<Pair>(&b).unwrap_err().kind, ErrorKind::Utf8);
+    let key = "Strs_zid19_slc";
+    let b = m(&[(key, &[0x91, 0xa1, 0xff]), (key, &[0x90])]);
+    assert!(lenient_ok::<Every>(&b).strs.is_empty());
+}
