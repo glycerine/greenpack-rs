@@ -25,6 +25,7 @@ pub enum Ty {
     /// A struct declared in the schema.
     Struct(String),
     Slice(Box<Ty>),
+    Map(String, Box<Ty>),
     /// A named non-struct type: encoded as its underlying type, keyed `rct`.
     Named(String, Box<Ty>),
     /// `struct{}`: holds a zid, never written.
@@ -44,6 +45,7 @@ impl Ty {
             Ty::Duration => "dur",
             Ty::Struct(_) | Ty::Named(..) | Ty::Placeholder => "rct",
             Ty::Slice(_) => "slc",
+            Ty::Map(..) => "map",
         }
     }
 
@@ -460,7 +462,33 @@ impl<'a> Ctx<'a> {
             TypeExpr::Struct(f) if f.is_empty() => Ok(Ty::Placeholder),
             TypeExpr::Struct(_) => unsupported("an anonymous struct"),
             TypeExpr::Ptr(_) => unsupported("a pointer"),
-            TypeExpr::Map(..) => unsupported("a map"),
+            TypeExpr::Map(k, v) => {
+                let TypeExpr::Name(name) = &**k else {
+                    return unsupported("a map key");
+                };
+                if !matches!(
+                    name.as_str(),
+                    "string"
+                        | "byte"
+                        | "int"
+                        | "int8"
+                        | "int16"
+                        | "int32"
+                        | "int64"
+                        | "uint"
+                        | "uint8"
+                        | "uint16"
+                        | "uint32"
+                        | "uint64"
+                ) {
+                    return unsupported("a map key");
+                }
+                let value = self.resolve(v, at, depth + 1)?;
+                if matches!(value.underlying(), Ty::Placeholder) {
+                    return unsupported("a map value");
+                }
+                Ok(Ty::Map(name.clone(), Box::new(value)))
+            }
             TypeExpr::Other(w) => unsupported(w),
         }
     }

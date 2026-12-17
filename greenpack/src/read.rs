@@ -408,6 +408,64 @@ impl<'a> Reader<'a> {
 
     // ---- composites ----
 
+    pub(crate) fn signed_key<T: TryFrom<i64>>(&mut self) -> Result<T, Error> {
+        let at = self.pos;
+        let v = if self.nil()? {
+            0
+        } else {
+            let lead = self.peek()?;
+            let v = read_int64_in(&self.buf[at..]).map_err(|k| self.err_at(k, at))?;
+            let width = if (0xd0..=0xd3).contains(&lead) {
+                1 << (lead - 0xd0)
+            } else {
+                0
+            };
+            self.noncanonical(width == crate::map::signed_width(v), at)?;
+            self.pos += width + 1;
+            v
+        };
+        T::try_from(v).map_err(|_| self.err_at(ErrorKind::Overflow, at))
+    }
+
+    /// Decode fresh entries. In lenient mode a repeated key replaces its value.
+    pub fn read_map<K: crate::MapKey, V>(
+        &mut self,
+        map: &mut crate::BTreeMap<K, V>,
+        mut value: impl FnMut(&mut Self) -> Result<V, Error>,
+    ) -> Result<(), Error> {
+        let at = self.pos;
+        if self.depth
+            >= if self.strict {
+                STRICT_MAX_DEPTH
+            } else {
+                LENIENT_MAX_DEPTH
+            }
+        {
+            return Err(self.err(ErrorKind::Depth));
+        }
+        let n = self.read_map_header()? as usize;
+        let charge = n.saturating_mul(core::mem::size_of::<(K, V)>() + 16);
+        self.budget = self
+            .budget
+            .checked_sub(charge)
+            .ok_or(self.err_at(ErrorKind::TooLarge, at))?;
+        self.depth += 1;
+        map.clear();
+        for _ in 0..n {
+            let at = self.pos;
+            let key = K::read_key(self)?;
+            if self.strict && map.last_key_value().is_some_and(|(prev, _)| prev >= &key) {
+                return Err(self.err_at(ErrorKind::NonCanonical, at));
+            }
+            let item = value(self)?;
+            if map.insert(key, item).is_some() && self.bad_utf8.is_some() {
+                self.may_overwrite = true;
+            }
+        }
+        self.depth -= 1;
+        Ok(())
+    }
+
     /// A slice. Elements are decoded in place: like Go, a slice that is
     /// not longer than before keeps (and decodes into) its first elements;
     /// a longer one starts from fresh zero values.
@@ -487,7 +545,7 @@ impl<'a> Reader<'a> {
     /// rules (applied to everything inside it) in strict mode.
     pub fn skip(&mut self) -> Result<(), Error> {
         if self.strict {
-            self.skip_strict()
+            self.skip_strict(false)
         } else {
             self.skip_lenient()
         }
@@ -548,7 +606,7 @@ impl<'a> Reader<'a> {
         Ok(())
     }
 
-    fn skip_strict(&mut self) -> Result<(), Error> {
+    fn skip_strict(&mut self, ordinary: bool) -> Result<(), Error> {
         if self.depth >= STRICT_MAX_DEPTH {
             return Err(self.err(ErrorKind::Depth));
         }
@@ -568,27 +626,63 @@ impl<'a> Reader<'a> {
                 let n = self.read_array_header()?;
                 self.depth += 1;
                 for _ in 0..n {
-                    self.skip_strict()?;
+                    self.skip_strict(false)?;
                 }
                 self.depth -= 1;
                 Ok(())
             }
             0x80..=0x8f | 0xde | 0xdf => {
-                // An unknown struct: keys well formed and in zid order.
                 let n = self.read_map_header()?;
                 self.depth += 1;
-                let mut last: Option<u64> = None;
-                for _ in 0..n {
-                    let kstart = self.pos;
-                    let key = self.read_key()?;
-                    let zid = parse_key(key)
-                        .and_then(|k| k.zid)
-                        .ok_or(self.err_at(ErrorKind::BadKey, kstart))?;
-                    if last.is_some_and(|l| zid <= l) {
-                        return Err(self.err_at(ErrorKind::NonCanonical, kstart));
+                let mut text: Option<&[u8]> = None;
+                let mut zid: Option<u64> = None;
+                let mut number: Option<i128> = None;
+                let mut signed = None;
+                for i in 0..n {
+                    let at = self.pos;
+                    let lead = self.peek()?;
+                    let mut clue = false;
+                    if matches!(lead,0xa0..=0xbf|0xd9..=0xdb) {
+                        if number.is_some() {
+                            return Err(self.err(ErrorKind::Type));
+                        }
+                        let raw = self.str_bytes()?;
+                        core::str::from_utf8(raw).map_err(|_| self.err_at(ErrorKind::Utf8, at))?;
+                        let id = parse_key(raw).and_then(|k| k.zid);
+                        if zid.is_some() || (i == 0 && !ordinary && id.is_some()) {
+                            let z = id.ok_or(self.err_at(ErrorKind::BadKey, at))?;
+                            self.noncanonical(zid.is_none_or(|p| z > p), at)?;
+                            zid = Some(z);
+                            clue = raw.ends_with(b"_map");
+                        } else {
+                            self.noncanonical(text.is_none_or(|p| raw > p), at)?;
+                            text = Some(raw);
+                        }
+                    } else {
+                        if text.is_some() || zid.is_some() {
+                            return Err(self.err(ErrorKind::Type));
+                        }
+                        let key = match lead {
+                            0xd0..=0xd3 | 0xe0..=0xff => {
+                                if signed == Some(false) {
+                                    return Err(self.err(ErrorKind::Type));
+                                }
+                                signed = Some(true);
+                                self.signed_key::<i64>()? as i128
+                            }
+                            0xcc..=0xcf => {
+                                if signed == Some(true) {
+                                    return Err(self.err(ErrorKind::Type));
+                                }
+                                signed = Some(false);
+                                self.read_u64()? as i128
+                            }
+                            _ => self.read_u64()? as i128,
+                        };
+                        self.noncanonical(number.is_none_or(|p| key > p), at)?;
+                        number = Some(key);
                     }
-                    last = Some(zid);
-                    self.skip_strict()?;
+                    self.skip_strict(clue)?;
                 }
                 self.depth -= 1;
                 Ok(())
@@ -730,7 +824,8 @@ impl StructDecoder {
                         self.key_at = kstart;
                         return Ok(Step::Field(i));
                     }
-                    _ => r.skip()?,
+                    _ if r.strict => r.skip_strict(key.ends_with(b"_map"))?,
+                    _ => r.skip_lenient()?,
                 }
             } else {
                 let mut m = match self.next_miss {

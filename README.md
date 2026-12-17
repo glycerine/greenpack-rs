@@ -63,14 +63,35 @@ let back: Hello = decode_strict(&bytes)?;
 
 Field types supported: `uint8`–`uint64`, `byte`, `bool`, `string`,
 `[]byte`, `[N]byte`, `time.Time`, `time.Duration`, structs of the schema,
-named types of these, and slices of any of them. `struct{}` keeps a retired
-field's zid. Others (signed integers, floats, pointers, maps) are refused
+named types of these, slices and maps. `struct{}` keeps a retired
+field's zid. Other field values (signed integers, floats, pointers) are refused
 with an error naming the field.
 
 A `Critical []uint16` field at zid 0 lists zids a reader must know. Under
 the strict profile only, decoding fails with `ErrorKind::Version` if one is
 beyond the struct's fields. Lenient decoding, like Go greenpack, reads
 `Critical` as an ordinary field and does not enforce it.
+
+## Maps and canonical encoding
+
+Map fields are supported, including nested maps and maps in slices.
+Keys may be strings, `byte`, or signed or unsigned integers of 8, 16,
+32 or 64 bits. The ports treat `int` and `uint` as 64-bit keys.
+Use explicit widths for portable schemas.
+
+The generator uses `BTreeMap`. For example, `map[string]uint64` becomes
+`BTreeMap<String, u64>`. The tree maintains sorted order as entries are
+inserted, so `encode(&value)` already writes the canonical representation
+required by strict mode without sorting or copying keys during encoding.
+
+Strict mode requires a canonical representation at every nesting level.
+String keys sort lexicographically by UTF-8 bytes and integer keys sort
+numerically. Strict readers reject duplicate and out-of-order keys.
+Lenient readers accept any order and keep the last value for a repeated
+key. Empty map fields are omitted. Zero values inside maps are preserved.
+
+For matching Go output, generate the Go codec with `greenpack -strict`.
+Ordinary Go generation keeps native map iteration order and avoids sorting.
 
 ## Test
 

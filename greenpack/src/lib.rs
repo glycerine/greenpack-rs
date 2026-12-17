@@ -22,6 +22,9 @@ extern crate std;
 
 mod error;
 mod key;
+mod map;
+pub use alloc::collections::BTreeMap;
+pub use map::MapKey;
 #[cfg(feature = "random")]
 pub mod random;
 mod read;

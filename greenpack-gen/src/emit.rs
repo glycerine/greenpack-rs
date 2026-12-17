@@ -54,6 +54,16 @@ fn ident(name: String) -> String {
     }
 }
 
+fn key_type(k: &str) -> String {
+    match k {
+        "string" => "::greenpack::String".into(),
+        "byte" => "u8".into(),
+        "int" => "i64".into(),
+        "uint" => "u64".into(),
+        _ => k.replace("uint", "u").replace("int", "i"),
+    }
+}
+
 fn rust_ty(t: &Ty) -> String {
     match t {
         Ty::Uint { bits, .. } => format!("u{bits}"),
@@ -64,6 +74,7 @@ fn rust_ty(t: &Ty) -> String {
         Ty::Time => "::greenpack::GoTime".into(),
         Ty::Duration => "::greenpack::GoDuration".into(),
         Ty::Struct(n) | Ty::Named(n, _) => n.clone(),
+        Ty::Map(k, v) => format!("::greenpack::BTreeMap<{}, {}>", key_type(k), rust_ty(v)),
         Ty::Slice(e) => format!("::greenpack::Vec<{}>", rust_ty(e)),
         Ty::Placeholder => "()".into(),
     }
@@ -91,6 +102,16 @@ fn write_code(t: &Ty, v: &str, is_ref: bool) -> String {
         Ty::Time => format!("::greenpack::write_time(out, {v});"),
         Ty::Duration => format!("::greenpack::write_duration(out, {v});"),
         Ty::Struct(_) => format!("::greenpack::Msg::encode({r}, out);"),
+        Ty::Map(_, elem) => {
+            let copy = matches!(
+                elem.underlying(),
+                Ty::Uint { .. } | Ty::Bool | Ty::Time | Ty::Duration
+            );
+            let inner = write_code(elem, if copy { "*e" } else { "e" }, !copy);
+            format!(
+                "::greenpack::write_map_header(out, {v}.len() as u32); for (k,e) in {v}.iter() {{ ::greenpack::MapKey::write_key(k,out); {inner} }}"
+            )
+        }
         Ty::Slice(e) => {
             let copy = matches!(
                 e.underlying(),
@@ -120,6 +141,17 @@ fn read_code(t: &Ty, p: &str) -> String {
         Ty::Time => format!("{p} = r.read_time()?;"),
         Ty::Duration => format!("{p} = r.read_duration()?;"),
         Ty::Struct(_) => format!("::greenpack::Msg::decode_into(&mut {p}, r)?;"),
+        Ty::Map(_, elem) => {
+            let ty = rust_ty(elem);
+            let binding = match elem.underlying() {
+                Ty::Struct(_) | Ty::ByteArray(_) | Ty::Slice(_) | Ty::Map(..) => {
+                    format!("let mut item: {ty} = {};", default_expr(elem))
+                }
+                _ => format!("let item: {ty};"),
+            };
+            let inner = read_code(elem, "item");
+            format!("r.read_map(&mut {p}, |r| {{ {binding} {inner} Ok(item) }})?;")
+        }
         Ty::Slice(e) => format!(
             "r.read_slice(&mut {p}, |r, e| {{ {} Ok(()) }})?;",
             read_code(e, "*e")
@@ -133,7 +165,7 @@ fn empty_expr(t: &Ty, v: &str) -> String {
     match t.underlying() {
         Ty::Uint { .. } => format!("{v} == 0"),
         Ty::Bool => format!("!{v}"),
-        Ty::Str | Ty::Bin | Ty::Slice(_) => format!("{v}.is_empty()"),
+        Ty::Str | Ty::Bin | Ty::Slice(_) | Ty::Map(..) => format!("{v}.is_empty()"),
         Ty::ByteArray(n) => (*n == 0).to_string(),
         Ty::Time => format!("{v}.is_zero()"),
         Ty::Duration | Ty::Struct(_) => "false".into(),
@@ -190,9 +222,20 @@ pub struct Options {
 /// An expression making a random value of type `t`, from `rng` and shape `s`.
 fn random_expr(t: &Ty) -> String {
     match t.underlying() {
+        Ty::Map(k, elem) => {
+            let key = if k == "string" {
+                "<::greenpack::String as ::greenpack::random::Random>::random(rng,s)".into()
+            } else {
+                format!("rng.next_u64() as {}", key_type(k))
+            };
+            format!(
+                "::greenpack::random::random_vec(rng,s,|rng,s| ({key},{})).into_iter().collect()",
+                random_expr(elem)
+            )
+        }
         Ty::Slice(e) => {
             let elem = match e.underlying() {
-                Ty::Slice(_) => format!("|rng, s| {}", random_expr(e)),
+                Ty::Slice(_) | Ty::Map(..) => format!("|rng, s| {}", random_expr(e)),
                 _ => format!("<{} as ::greenpack::random::Random>::random", rust_ty(e)),
             };
             format!("::greenpack::random::random_vec(rng, s, {elem})")

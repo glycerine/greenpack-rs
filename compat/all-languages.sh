@@ -8,6 +8,21 @@ export GREENPACK="$root/greenpack"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# Check every port against the same map schemas, bytes and verdicts.
+bash "$GREENPACK/testdata/maps/check.sh"
+cmp "$GREENPACK/testdata/maps/types.go" compat/maps/types.go
+cmp "$GREENPACK/testdata/maps/vectors.txt" compat/maps/vectors.txt
+cmp compat/maps/types.go "$root/greenpack-js/_schemas/mapcases/types.go"
+cmp compat/maps/vectors.txt "$root/greenpack-js/test/maps.txt"
+for port in java swift; do
+    cmp compat/maps/types.go "$root/greenpack-$port/test/schemas/mapcases/types.go"
+    cmp compat/maps/vectors.txt "$root/greenpack-$port/test/maps.txt"
+done
+go -C "$GREENPACK" run . -js -file testdata/maps/types.go -js-import ../src/index.js -o "$tmp/go.js"
+cargo run --locked -q -p greenpack-gen -- -js -file compat/maps/types.go -import ../src/index.js -o "$tmp/rs.js"
+cmp "$tmp/go.js" "$tmp/rs.js"
+cmp "$tmp/go.js" "$root/greenpack-js/generated/mapcases_gen.js"
+
 # Use the sibling Go runtime without editing this module or its sums.
 cp go.mod go.sum "$tmp/"
 go mod edit -modfile="$tmp/go.mod" -replace="github.com/glycerine/greenpack=$GREENPACK"

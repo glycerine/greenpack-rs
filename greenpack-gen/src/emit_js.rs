@@ -38,6 +38,7 @@ pub fn js_type(t: &Ty) -> String {
         Ty::ByteArray(n) => format!("t.bytes({n})"),
         Ty::Time => "t.time".into(),
         Ty::Duration => "t.dur".into(),
+        Ty::Map(k, v) => format!("t.map({k:?}, {})", js_type(v)),
         Ty::Slice(e) => format!("t.slice({})", js_type(e)),
         Ty::Struct(n) => n.clone(),
         Ty::Placeholder => "t.skip".into(),
