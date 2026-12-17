@@ -74,6 +74,13 @@ beyond the struct's fields. Lenient decoding, like Go greenpack, reads
 
 ## Test
 
+For five-language compatibility, check out greenpack, greenpack-rs,
+greenpack-js, greenpack-java and greenpack-swift as siblings and run
+`bash compat/all-languages.sh`. It uses the local Go runtime, checks
+the recorded Go, Rust and JavaScript fixtures and compares a second
+Go corpus generated in a temporary directory. This command requires Go,
+Cargo, Node.js 18+, Java 17+, Swift 5.3+, make and gzip.
+
 ```sh
 cargo test                       # everything, no Go needed
 go test ./gocompat/...           # Go reads Rust's vectors (Rust -> Go)

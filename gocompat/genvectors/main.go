@@ -188,13 +188,15 @@ func main() {
 	mutations := flag.Int("mutations", 60, "mutations per small golden vector")
 	maxMutate := flag.Int("max-mutate-len", 2048, "mutate golden vectors up to this length")
 	structural := flag.Int("structural", 30, "structural mutations per small golden vector")
+	seed := flag.Int64("seed", 20261216, "seed for values and byte mutations")
+	structuralSeed := flag.Int64("structural-seed", 20261217, "seed for structural mutations")
 	flag.Parse()
 	if err := os.MkdirAll(*out, 0o755); err != nil {
 		panic(err)
 	}
 	var golden, lenient strings.Builder
-	r := rand.New(rand.NewSource(20261216))
-	rs := rand.New(rand.NewSource(20261217)) // structural mutations
+	r := rand.New(rand.NewSource(*seed))
+	rs := rand.New(rand.NewSource(*structuralSeed)) // structural mutations
 	record := func(e registry.Entry, m []byte) {
 		v := e.Make()
 		rest, err := v.UnmarshalMsg(m)
