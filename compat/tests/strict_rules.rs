@@ -313,3 +313,59 @@ fn lenient_utf8_checks_the_final_value() {
     let b = m(&[(key, &[0x91, 0xa1, 0xff]), (key, &[0x90])]);
     assert!(lenient_ok::<Every>(&b).strs.is_empty());
 }
+
+#[test]
+fn unknown_zid_holding_maps() {
+    // An unknown zid's value is skipped, but the strict reader still checks
+    // it. A map whose first key is a zid key is an unknown struct (rule
+    // 2); otherwise it is a map with string or integer keys, which must be
+    // ascending and of one kind (rule 11). Verdicts are Go greenpack
+    // v0.548.0's; the lenient reader skips them all.
+    let b = |v: &[u8]| m(&[(A, &[5]), ("New_zid02_rct", v)]);
+    let k = |s: &str| {
+        let mut o = Vec::new();
+        write_str(&mut o, s);
+        o
+    };
+    let cat = |parts: &[&[u8]]| parts.concat();
+    let ok = [
+        ("string keys", cat(&[&[0x81], &k("a"), &[1]])),
+        ("integer keys", vec![0x82, 0x00, 0x01, 0x01, 0x01]),
+        ("negative integer keys", vec![0x82, 0xff, 0x01, 0x00, 0x01]),
+    ];
+    for (name, v) in ok {
+        let p = decode_strict::<Pair>(&b(&v)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!(p.a, 5, "{name}");
+    }
+    let bad = [
+        (
+            "unordered string keys",
+            cat(&[&[0x82], &k("b"), &[1], &k("a"), &[1]]),
+            ErrorKind::NonCanonical,
+        ),
+        (
+            "duplicate string keys",
+            cat(&[&[0x82], &k("a"), &[1], &k("a"), &[2]]),
+            ErrorKind::NonCanonical,
+        ),
+        (
+            "unordered integer keys",
+            vec![0x82, 0x01, 0x01, 0x00, 0x01],
+            ErrorKind::NonCanonical,
+        ),
+        (
+            "a string key, then an integer key",
+            cat(&[&[0x82], &k("a"), &[1, 0x00, 0x01]]),
+            ErrorKind::Type,
+        ),
+        (
+            "a struct whose second key is not a zid key",
+            cat(&[&[0x82], &k(A), &[1], &k("b"), &[1]]),
+            ErrorKind::BadKey,
+        ),
+    ];
+    for (name, v, want) in bad {
+        assert_eq!(strict_err::<Pair>(&b(&v)), want, "{name}");
+        assert_eq!(lenient_ok::<Pair>(&b(&v)).a, 5, "{name}: lenient");
+    }
+}
